@@ -1,5 +1,5 @@
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
-import storybook from "eslint-plugin-storybook";
+import storybook from 'eslint-plugin-storybook';
 
 import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
@@ -11,7 +11,19 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default defineConfig([
-  { ignores: ['dist', 'node_modules', 'build'] },
+  {
+    ignores: [
+      'dist',
+      'node_modules',
+      'build',
+      'coverage',
+      '.storybook',
+      '*.config.*',
+      '.vscode',
+      '.github',
+      'public',
+    ],
+  },
   {
     extends: [
       js.configs.recommended,
