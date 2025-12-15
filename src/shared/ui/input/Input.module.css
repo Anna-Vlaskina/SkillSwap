@@ -1,0 +1,41 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.input {
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: #000;
+  font-family: inherit;
+  width: 100%;
+}
+
+.input.inputWithIcon {
+  padding-left: 40px;
+}
+
+.iconWrapper {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.error {
+  border-color: #ff4d4f;
+}
+
+.disabled {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
