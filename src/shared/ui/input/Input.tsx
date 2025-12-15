@@ -1,15 +1,6 @@
 import React from 'react';
 import styles from './Input.module.css';
-
-interface InputProps {
-  placeholder?: string;
-  value: string;
-  onChange: (value: string) => void;
-  error?: boolean;
-  disabled?: boolean;
-  icon?: React.ReactNode;
-  fullWidth?: boolean;
-}
+import { InputProps } from './type';
 
 const Input: React.FC<InputProps> = ({
   placeholder = '',
