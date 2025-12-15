@@ -3,7 +3,7 @@ import { AvatarProps } from './type';
 import styles from './Avatar.module.css';
 
 const AvatarUI: React.FC<AvatarProps> = ({
-  src, // из JSON будет передаваться URL
+  src, // из JSON будет передаваться url
   size = 'small',
   alt = 'User Avatar',
 }) => {
