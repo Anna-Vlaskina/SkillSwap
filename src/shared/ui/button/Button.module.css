@@ -4,6 +4,8 @@
   --color-text: #253017;
   --color-text-disabled: #69735D;
   --color-border-outlined: #ABD27A;
+  --color-filled-hover: #6fc76f;
+  --color-outlined-hover: rgba(76, 175, 80, 0.1);
   --transition-speed: 0.2s;
 }
 
@@ -34,7 +36,7 @@
 }
 
 .filled:not([disabled]):hover {
-  background-color: #6fc76f;
+  background-color: var(--color-filled-hover)
 }
 
 .fullWidth {
@@ -46,10 +48,10 @@
   border-color: var(--color-border-outlined);
 }
 .outlined:not([disabled]):hover {
-  background-color: rgba(76, 175, 80, 0.1);
+  background-color: var(--color-outlined-hover);
 }
 
-.disabled{
+.button[disabled]{
   background-color: var(--color-disabled);
   cursor:not-allowed;
   color: var(--color-text-disabled);
