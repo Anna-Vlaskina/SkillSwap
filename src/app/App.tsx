@@ -5,4 +5,5 @@ export default function App() {
       <p>Application is running!</p>
     </div>
   );
+
 }
