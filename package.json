@@ -28,7 +28,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-redux": "^9.2.0",
-    "react-router-dom": "^7.10.1"
+    "react-router-dom": "^7.10.1",
+    "vite-plugin-svgr": "^4.5.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^4.1.3",
