@@ -1,8 +1,8 @@
 @font-face {
+  font-weight: 500;
   font-family: 'Jost';
   font-style: normal;
   font-display: swap;
-  font-weight: 500;
   src:
     local('Jost Medium'),
     local('Jost-Medium'),
@@ -11,10 +11,10 @@
 }
 
 @font-face {
+  font-weight: 400;
   font-family: 'Roboto';
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
   src:
     local('Roboto Regular'),
     local('Roboto-Regular'),
@@ -23,10 +23,10 @@
 }
 
 @font-face {
+  font-weight: 500;
   font-family: 'Roboto';
   font-style: normal;
   font-display: swap;
-  font-weight: 500;
   src:
     local('Roboto Medium'),
     local('Roboto-Medium'),
