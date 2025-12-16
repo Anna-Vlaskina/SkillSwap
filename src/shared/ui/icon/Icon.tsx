@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { IconProps, ICON_SIZES } from './types';
-
+import { iconComponents, IconName } from './index';
 
 const IconFallback = ({ size = 24}: {size?: number}) => (
     <div 
@@ -8,7 +8,11 @@ const IconFallback = ({ size = 24}: {size?: number}) => (
         width: size,
         height: size,
         backgroundColor: '#cccccc',
-        color: '#666666'
+        color: '#666666',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: '4px',
     }}
     >?</div>
 );
@@ -21,10 +25,6 @@ export const Icon: React.FC<IconProps> = ({
     style, 
     ...props
 }) => {
-    const [IconComponent, setIconComponents] = useState<React.FC<React.SVGProps<SVGSVGElement>> | null>(null);
-    const [error, setError] = useState<boolean>(false);
-
-
     const calculatedSize = useMemo(() => {
         if (typeof size === 'string') {
             return ICON_SIZES[size] || 24;
@@ -32,32 +32,10 @@ export const Icon: React.FC<IconProps> = ({
         return size;
     }, [size]);
 
-    useEffect(() => {
-        let isMounted = true;
+    const IconComponent = iconComponents[name as IconName];
 
-        const loadIcon = async () => {
-            try {
-                const iconModule = await import(`@/assets/icons/${name}.svg?react`);
-                if (isMounted) {
-                    setIconComponents(() => iconModule.default);
-                    setError(false);
-                }
-            }
-            catch (err) {
-                console.error(`Ошибка загрузки иконки "${name}"`, err);
-                if (isMounted) {
-                    setError(true);
-                    setIconComponents(null);
-                }
-            }
-        };
-        loadIcon();
-        return () => {
-            isMounted = false;
-        }
-    }, [name]);
-
-    if (error || !IconComponent) {
+    if (!IconComponent) {
+        console.log(`Иконка "${name}" не найдена`);
         return <IconFallback size={calculatedSize} />
     }
 
@@ -69,14 +47,14 @@ export const Icon: React.FC<IconProps> = ({
     }
 
     return (
-        <div className={className} style={iconStyle}>
-            <IconComponent 
+        <IconComponent 
+            className={className}
+            style={iconStyle}
             width={calculatedSize}
             height={calculatedSize}
             {...props}
-            />
-        </div>
-    )
-}
+        />
+    );
+};
 
 export default Icon;

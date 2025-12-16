@@ -27,7 +27,9 @@ export default defineConfig({
               params: {
                 currentColor: true,
               }
-            }
+            },
+            'removeDimensions',
+            'removeStyleElement'
           ],
         },
       },
@@ -37,5 +39,10 @@ export default defineConfig({
   server: {
     port: 5175,
     host: true,
+  },
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
   },
 });
