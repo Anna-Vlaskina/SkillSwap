@@ -1,0 +1,22 @@
+:root {
+  /* шрифты */
+  --font-family-text: 'Roboto', 'Segoe UI', Arial, sans-serif;
+  --font-family-title: 'Jost', 'Segoe UI', Arial, sans-serif;
+  
+  /* размер шрифтов */
+  --font-size-title: 32px;
+  --font-size-heading: 24px;
+  --font-size-subheading: 20px;
+  --font-size-text: 16px;
+  --font-size-caption: 12px;
+
+  /* высота строки */
+  --line-height-title: 40px;
+  --line-height-heading: 28px;
+  --line-height-body: 24px;
+  --line-caption: 16px;
+
+  /* вес шрифта */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+}
