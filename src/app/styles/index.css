@@ -1,12 +1,4 @@
-@import '_normalize.css';
-@import './_fonts.css';
-@import '_typography.css';  
-@import './_variables.css';
-
-
-body {
-    font-family: var(--font-family-text);
-    font-weight: var(--font-weight-regular);
-    font-size: var(--font-size-text);
-    line-height: var(--line-height-body);
-}
+@import url('_normalize.css');
+@import url('./_fonts.css');
+@import url('_typography.css');  
+@import url('./_variables.css');

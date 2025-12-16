@@ -1,7 +1,7 @@
 :root {
   /* шрифты */
-  --font-family-text: 'Roboto', 'Segoe UI', Arial, sans-serif;
-  --font-family-title: 'Jost', 'Segoe UI', Arial, sans-serif;
+  --font-family-text: 'Roboto', 'Segoe UI', arial, sans-serif;
+  --font-family-title: 'Jost', 'Segoe UI', arial, sans-serif;
   
   /* размер шрифтов */
   --font-size-title: 32px;
