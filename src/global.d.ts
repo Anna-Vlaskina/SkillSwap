@@ -9,6 +9,11 @@ declare module '*.png' {
 }
 
 declare module '*.svg' {
+  import React from 'react';
+  //Основной экспорт как React-компонент
+  const ReactComponent: React.FunctionComponent<React.SVGProps<SVGSVGElement> & {title?: string}>;
+  //Дополнительный экспорт (для совместимости) как строка 
   const src: string;
+  export { ReactComponent };
   export default src;
 }
