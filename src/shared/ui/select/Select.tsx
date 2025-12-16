@@ -2,7 +2,7 @@ import {useMemo, useRef, useState, FC, useEffect } from 'react';
 import styles from './select.module.css';
 import type { SelectProps } from './type';
 
-export const Select: FC<SelectProps> = ({
+const Select: FC<SelectProps> = ({
   value,
   options,
   placeholder = 'Выберите значение',
@@ -12,9 +12,9 @@ export const Select: FC<SelectProps> = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
-    const selectedOption = useMemo(() => {return options.find(o => o.value === value)},[options, value]);
+    const selectedOption = useMemo( () => options.find(o => o.value === value), [options, value] );
     const text = selectedOption ? selectedOption.label : placeholder;
-
+    
     const handleToggle = () => {
         if (disabled) return
         setIsOpen(prev => !prev);
@@ -31,7 +31,7 @@ export const Select: FC<SelectProps> = ({
     const keyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
         if (disabled) return;
         if (event.key === 'Escape')
-           if(isOpen === true) {setIsOpen(false)}
+           if(isOpen) setIsOpen(false)
         if (event.key === 'Enter'){
             event.preventDefault();
             handleToggle();
@@ -50,7 +50,15 @@ export const Select: FC<SelectProps> = ({
 
     return(
     <div ref={rootRef} className={styles.root}>
-        <button className={styles.trigger} type="button" onClick={handleToggle} disabled={disabled} onKeyDown={keyDown}>
+        <button 
+        className={styles.trigger} 
+        type="button" 
+        onClick={handleToggle} 
+        disabled={disabled} 
+        onKeyDown={keyDown} 
+        role="combobox" 
+        aria-expanded={isOpen} 
+        aria-haspopup="true">
             <span>{text}</span>
             <span className={styles.icon}></span>
         </button>
@@ -64,3 +72,5 @@ export const Select: FC<SelectProps> = ({
     </div>
     );
 };
+
+export default Select;
