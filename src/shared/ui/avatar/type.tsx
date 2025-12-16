@@ -1,5 +1,5 @@
 export interface AvatarProps {
   src?: string;
-  size: 'small' | 'large';
+  size: 'small' | 'medium' | 'large';
   alt: string;
 }
