@@ -1,5 +1,5 @@
 import React from 'react';
-import { ButtonProps } from './type'; 
+import { ButtonProps, IconPosition } from './type'; 
 import styles from './Button.module.css';
 
 /** * UI-атом "Кнопка"
@@ -14,6 +14,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
   label,
   variant,
   icon,
+  iconPosition = 'left',
   fullWidth = false,
   disabled = false,
   onClick
@@ -23,6 +24,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
   const buttonClasses = [
     styles.button,
     styles[variant],
+    iconPosition === 'right' ? styles.iconRight : null,
     fullWidth ? styles.fullWidth : null,
     disabled ? styles.disabled : null,
   ].filter(Boolean).join(' ');
