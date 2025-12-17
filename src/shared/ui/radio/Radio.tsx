@@ -1,14 +1,7 @@
 import styles from './Radio.module.css';
+import { IRadioItemUI } from './types';
 
-interface IRadioItemUI {
-  title?: string;
-  value: string;
-  name: string;
-  checked?: boolean;
-  onChange?: (value: string) => void;
-}
-
-const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioItemUI) => (
+export const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioItemUI) => (
   <label className={styles.radioItemContainer}>
 
     <input
@@ -27,5 +20,3 @@ const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioItemUI) =>
     <span className={styles.radioItemTitle}>{title}</span>
   </label>
 );
-
-export default RadioItemUI;
