@@ -1,0 +1,46 @@
+:root {
+  --checkbox-size: clamp(16px, 1.5vw, 36px);
+  --checkbox-icon-size: clamp(10px, 60%, 24px);
+  --checkbox-gap: clamp(6px, 0.8vw, 20px);
+
+  --checkbox-color: #ABD27A;
+  --checkbox-indicator-border-color: #333;
+  --checkbox-checkboxIndicator-color: white;
+}
+
+.checkbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  background-color: inherit;
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkboxIndicator {
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border-radius: 30%;
+  border: 1px solid var(--checkbox-indicator-border-color, #333);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--checkbox-checkboxIndicator-color, white);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+svg {
+  width: var(--checkbox-icon-size);
+  height: var(--checkbox-icon-size);
+}
+
+
+.checkboxInput:checked + .checkboxIndicator {
+  background-color: var(--checkbox-color, #ABD27A);
+  border: none; 
+}

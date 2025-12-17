@@ -1,0 +1,35 @@
+@font-face {
+  font-weight: 500;
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Jost Medium'),
+    local('Jost-Medium'),
+    url('../../shared/assets/fonts/Jost/Jost-Medium.woff2') format('woff2'),
+    url('../../shared/assets/fonts/Jost/Jost-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-weight: 400;
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Roboto Regular'),
+    local('Roboto-Regular'),
+    url('../../shared/assets/fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
+    url('../../shared/assets/fonts/Roboto/Roboto-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-weight: 500;
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Roboto Medium'),
+    local('Roboto-Medium'),
+    url('../../shared/assets/fonts/Roboto/Roboto-Medium.woff2') format('woff2'),
+    url('../../shared/assets/fonts/Roboto/Roboto-Medium.woff') format('woff');
+}
