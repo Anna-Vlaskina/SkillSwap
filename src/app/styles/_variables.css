@@ -25,4 +25,18 @@
 
   /* Отступ разделителся */
   --margin-divider: 4px;
+
+  /* цвета для тегов (категорий) */
+  --tag-business-color: #eee7f7;
+  --tag-art-color: #f7e7f2;
+  --tag-languages-color: #ebe5c5;
+  --tag-education-color: #e7f2f6;
+  --tag-home-color: #f7ebe5;
+  --tag-health-color: #e9f7e7;
+  --tag-another-color: #e8ecf7; /* Тэг+  */
+
+      /* цвета */
+    --text-color: #253017;
+    --caption-color: #69735D;
+
 }
