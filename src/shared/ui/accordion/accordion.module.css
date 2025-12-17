@@ -1,0 +1,126 @@
+:root {
+  /* размер иконки */
+  --accordion-icon-size: clamp(
+    16px,
+    calc(16px + (24 - 16) * ((100vw - 320px) / (1920 - 320))),
+    24px
+  );
+  /* максимальная высота содержимого контента аккордиона */
+  --accordion-max-height: clamp(
+    300px,
+    calc(300px + (800 - 300) * ((100vw - 320px) / (1920 - 320))),
+    800px
+  );
+
+  /* отступ сверху содержимого аккордиона */
+  --accordion-content-margin-top: clamp(
+    8px,
+    calc(8px + (12 - 8) * ((100vw - 320px) / (1920 - 320))),
+    12px
+  );
+  /* отступ справа триггера аккордиона */
+  --accordion-padding-inline: clamp(
+    12px,
+    calc(12px + (20 - 12) * ((100vw - 320px) / (1920 - 320))),
+    20px
+  );
+  /* расстояние между пунктами аккордиона */
+  --accordion-gap: clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  );
+
+  /* цвета */
+  --accordion-color-icon: #253017; 
+  --accordion-color-text: #69735D; 
+  --accordion-bg: white;
+}
+
+
+.accordionRoot {
+  width: 100%;
+}
+
+.accordionItem {
+  width: 100%;
+}
+
+.trigger {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  border-radius: 6px;
+  /* background: var(--accordion-bg, white); */
+  background: inherit;
+  cursor: pointer;
+
+  padding: 0;
+  padding-inline-end: var(--accordion-padding-end);
+}
+
+.iconContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--accordion-icon-size);
+  aspect-ratio: 1/1;
+
+  color: var(--accordion-color-icon, #253017);
+
+  transition: transform .5s ease;
+}
+
+.textForm {
+  color: var(--accordion-color-text, #69735D);
+  padding-inline-start: var(--accordion-padding-end);
+}
+
+.accordionContent {
+  width: 100%;
+  overflow: hidden;
+  background: inherit;
+  margin-top: var(--accordion-content-margin-top);
+  transition: max-height .5s ease;
+}
+
+.accordionViewport {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--accordion-gap);
+}
+
+.accordionPadding {
+  padding-inline-start: var(--accordion-padding-inline-start);
+}
+
+.item {
+  padding: var(--accordion-item-padding-y) var(--accordion-item-padding-x);
+  cursor: pointer;
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  gap: var(--accordion-item-gap);
+}
+
+.accordionOpen {
+  transform: rotate(180deg);
+}
+
+.accordionClose {
+  transform: rotate(0deg);
+}
+
+.accordionContentOpen {
+  max-height: var(--accordion-max-height);
+}
+
+.accordionContentClose {
+  max-height: 0;
+}

@@ -1,0 +1,19 @@
+:root {
+  --gap-accordionItemContainer: clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  );
+}
+
+.accordionItemContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  column-gap: var(--gap-accordionItemContainer, clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  ));
+}

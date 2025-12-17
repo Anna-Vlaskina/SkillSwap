@@ -1,0 +1,1 @@
+export { AccordionComponentUI } from './accordionCompoonentUI';
