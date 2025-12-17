@@ -25,22 +25,12 @@ declare module '*.png' {
   export default src;
 }
 
-declare module '*.jpg' {
-  const src: string;
-  export default src;
-}
+declare module '*.svg' {
+  import React from 'react';
+  //Основной экспорт как React-компонент
+  const ReactComponent: React.FunctionComponent<React.SVGProps<SVGSVGElement> & {title?: string}>;
+  //Дополнительный экспорт (для совместимости) как строка 
 
-declare module '*.jpeg' {
-  const src: string;
-  export default src;
-}
-
-declare module '*.gif' {
-  const src: string;
-  export default src;
-}
-
-declare module '*.webp' {
-  const src: string;
-  export default src;
+  export const src: string;
+  export default ReactComponent;
 }
