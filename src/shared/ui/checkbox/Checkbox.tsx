@@ -17,4 +17,3 @@ export const CheckBoxUI = ({ id, icon, checked = false, onChange }: ICheckBoxIte
     </label>
   );
 };
-

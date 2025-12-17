@@ -1,1 +1,1 @@
-export { CheckBoxUI } from './Checkbox'
+export { CheckBoxUI } from './Checkbox';

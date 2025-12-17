@@ -20,4 +20,3 @@ export const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioIte
     <span className={styles.radioItemTitle}>{title}</span>
   </label>
 );
-

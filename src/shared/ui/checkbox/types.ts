@@ -1,7 +1,7 @@
 export interface ICheckBoxItemUI {
-  // id связывает input и label
+  // Уникальный идентификатор чекбокса
   id: string;
-  // Опциональная иконка для состояния "отмечено"
+  // Иконка, отображаемая внутри чекбокса при его отметке
   icon?: React.ReactNode;
   // Отмечен ли чекбокс
   checked?: boolean;
