@@ -1,6 +1,7 @@
 :root{
   --color-primary: #ABD27A;
   --color-disabled: #E4E8DF;
+  --color-white: #FFFFFF;
   --color-text: #253017;
   --color-text-disabled: #69735D;
   --color-border-outlined: #ABD27A;
@@ -10,6 +11,7 @@
 }
 
 .button {
+  display: inline-flex;
   width: 284px;
   height: 48px;
   display: inline-flex;
@@ -31,6 +33,10 @@
   margin: 20px;
 }
 
+.iconRight{
+  flex-direction: row-reverse;
+}
+
 .filled{
   background-color: var(--color-primary);
 }
@@ -44,10 +50,19 @@
 }
 
 .outlined {
-  background-color: transparent;
+  background-color: var(--color-white);
   border-color: var(--color-border-outlined);
 }
 .outlined:not([disabled]):hover {
+  background-color: var(--color-outlined-hover);
+}
+
+.outlined-no-border {
+  border: transparent;
+  background-color: var(--color-white);
+}
+
+.outlined-no-border:not([disabled]):hover {
   background-color: var(--color-outlined-hover);
 }
 

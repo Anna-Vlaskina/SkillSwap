@@ -1,15 +1,19 @@
 import React from 'react';
 
+export type IconPosition = 'left' | 'right';
 /** Пропсы для UI-компонента кнопки */
 export interface ButtonProps {
   /** Текст кнопки */
   label: string;
   /** Вариант кнопки: 
    * 'filled' — зеленая кнопка без рамки
-   * 'outlined' — прозрачная с зеленой рамкой */
-  variant: 'filled' | 'outlined';
+   * 'outlined' — белая кнопка с зеленой рамкой
+   * 'outlined-no-border' - белая кнопка без рамки */
+      
+  variant: 'filled' | 'outlined' | 'outlined-no-border';
   /** Опциональная иконка слева или справа на кнопке */
   icon?: React.ReactNode;
+  iconPosition?: IconPosition;
   /** Блоковая кнопка растягивается по ширине контейнера */
   fullWidth?: boolean;
   /** Отключена ли кнопка */
