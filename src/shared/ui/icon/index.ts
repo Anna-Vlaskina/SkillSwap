@@ -1,5 +1,3 @@
-export { Icon } from './Icon';
-export type { IconProps, IconSize } from './types'
 
 import BookIcon from '../../assets/icons/book.svg';
 import AddIcon from '../../assets/icons/add.svg';
@@ -97,11 +95,8 @@ export const iconComponents = {
     'sun': Sun,
     'user-circle': UserCircle,
     'user': User,
-
-
-
-
-
 } as const;
 
 export type IconName = keyof typeof iconComponents;
+export { Icon } from './Icon';
+export type { IconProps, IconSize } from './types'
