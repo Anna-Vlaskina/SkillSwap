@@ -1,72 +1,65 @@
 :root {
-  --width-radioItem: clamp(
+  --width-radio-item: clamp(
     16px,
     calc(16px + (20 - 16) * ((100vw - 320px) / (1920 - 320))),
     20px
   );
-
-  --height-radioItem: clamp(
+  --height-radio-item: clamp(
     16px,
     calc(16px + (20 - 16) * ((100vw - 320px) / (1920 - 320))),
     20px
   );
-
-  --width-radioActive: clamp(
+  --width-radio-active: clamp(
     8px,
     calc(8px + (10 - 8) * ((100vw - 320px) / (1920 - 320))),
     10px
   );
-
-  --height-radioActive: clamp(
+  --height-radio-active: clamp(
     8px,
     calc(8px + (10 - 8) * ((100vw - 320px) / (1920 - 320))),
     10px
   );
-
-  --gap-radioItemContainer: clamp(
+  --gap-radio-item-container: clamp(
     6px,
     calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
     8px
   );
-
-  --background-radioActive: #4caf50;
+  --background-radio-active: #4caf50;
 }
 
-
 .radioItemContainer {
-  width: 100%;
   display: flex;
   align-items: center;
-  gap: var(--gap-radioItemContainer);
+  gap: var(--gap-radio-item-container);
+  width: 100%;
 }
 
 .radioItem {
-  width: var(--width-radioItem);
-  height: var(--height-radioItem);
-  border-radius: 50%;
-  cursor: pointer;
-  border: 1px solid black;
-
   display: flex;
   justify-content: center;
   align-items: center;
+  width: var(--width-radio-item);
+  height: var(--height-radio-item);
+  border: 1px solid black;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 .radioInput {
   position: absolute;
-  opacity: 0;
   width: 0;
   height: 0;
+  opacity: 0;
 }
 
 .radioInput:checked + .radioItem {
-  border: 1px solid var(--background-radioActive);
+  border: 1px solid var(--background-radio-active);
 }
 
-.radioInput:checked + .radioItem .radioItemActive {
-  width: var(--width-radioActive);
-  height: var(--height-radioActive);
-  background-color: var(--background-radioActive);
+.radioInput:checked + .radioItem > .radioItemActive {
+  width: var(--width-radio-active);
+  height: var(--height-radio-active);
+  background-color: var(--background-radio-active);
   border-radius: 50%;
   transition: 0.2s ease;
 }
