@@ -24,5 +24,4 @@ const CheckBoxUI = ({ id, icon, checked = false, onChange }: ICheckBoxItemUI) =>
   );
 };
 
-
 export default CheckBoxUI;

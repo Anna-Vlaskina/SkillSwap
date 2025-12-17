@@ -1,0 +1,72 @@
+:root {
+  --width-radioItem: clamp(
+    16px,
+    calc(16px + (20 - 16) * ((100vw - 320px) / (1920 - 320))),
+    20px
+  );
+
+  --height-radioItem: clamp(
+    16px,
+    calc(16px + (20 - 16) * ((100vw - 320px) / (1920 - 320))),
+    20px
+  );
+
+  --width-radioActive: clamp(
+    8px,
+    calc(8px + (10 - 8) * ((100vw - 320px) / (1920 - 320))),
+    10px
+  );
+
+  --height-radioActive: clamp(
+    8px,
+    calc(8px + (10 - 8) * ((100vw - 320px) / (1920 - 320))),
+    10px
+  );
+
+  --gap-radioItemContainer: clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  );
+
+  --background-radioActive: #4caf50;
+}
+
+
+.radioItemContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-radioItemContainer);
+}
+
+.radioItem {
+  width: var(--width-radioItem);
+  height: var(--height-radioItem);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radioInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radioInput:checked + .radioItem {
+  border: 1px solid var(--background-radioActive);
+}
+
+.radioInput:checked + .radioItem .radioItemActive {
+  width: var(--width-radioActive);
+  height: var(--height-radioActive);
+  background-color: var(--background-radioActive);
+  border-radius: 50%;
+  transition: 0.2s ease;
+}
