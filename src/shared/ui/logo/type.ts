@@ -3,5 +3,6 @@ export interface LogoProps {
   className?: string;
   size?: 's' | 'm' | 'l';
   showText?: boolean;
+  text: string;
   onClick?: () => void;
 }

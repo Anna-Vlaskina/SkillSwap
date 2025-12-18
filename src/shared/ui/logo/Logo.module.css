@@ -14,7 +14,6 @@
 .text {
   font-family: var(--font-family);
   font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-xl);
   line-height: 1;
   white-space: nowrap;
 }
@@ -32,13 +31,15 @@
   border: 0;
 }
 
-.size_m .icon {
-  width: 40px;
-  height: 40px;
-}
+.size_s { gap: 8px; }
 
+.size_m .icon { width: 40px; height: 40px; }
 .size_s .icon { width: 32px; height: 32px; }
 .size_l .icon { width: 48px; height: 48px; }
+
+.size_s .text { font-size: var(--font-size-l); }
+.size_m .text { font-size: var(--font-size-xl); }
+.size_l .text { font-size: var(--font-size-xxl); }
 
 .root:hover { opacity: 0.9; }
 .root:active { opacity: 0.8; }

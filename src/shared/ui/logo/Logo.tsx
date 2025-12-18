@@ -11,7 +11,8 @@ const Logo: FC<LogoProps> = ({
     href,
     onClick, 
     className, 
-    size = 'm' 
+    size = 'm',
+    text = "SkillSwap"
 }) => {
 
     const rootClassName = [
@@ -23,13 +24,13 @@ const Logo: FC<LogoProps> = ({
     .join(' ');
 
     const textNode = showText ? (
-    <span className={styles.text}>SkillSwap</span>
+    <span className={styles.text}>{text}</span>
     ) : (
-    <span className={styles.srOnly}>SkillSwap</span>
+    <span className={styles.srOnly}>{text}</span>
     );
 
     const content = (<>
-    <LogoIcon className={styles.icon} aria-hidden="true" focusable="false"/> 
+    <LogoIcon className={styles.icon} aria-hidden={showText} focusable="false"/> 
     {textNode}
     </>);
 
