@@ -1,13 +1,7 @@
 import style from './Checkbox.module.css';
+import { ICheckBoxItemUI } from './types';
 
-interface ICheckBoxItemUI {
-  id: string;
-  icon?: React.ReactNode;
-  checked?: boolean;
-  onChange?: (checked: boolean) => void;
-}
-
-const CheckBoxUI = ({ id, icon, checked = false, onChange }: ICheckBoxItemUI) => {
+export const CheckBoxUI = ({ id, icon, checked = false, onChange }: ICheckBoxItemUI) => {
   return (
     <label htmlFor={id} className={style.checkbox}>
       <input
@@ -23,6 +17,3 @@ const CheckBoxUI = ({ id, icon, checked = false, onChange }: ICheckBoxItemUI) =>
     </label>
   );
 };
-
-
-export default CheckBoxUI;
