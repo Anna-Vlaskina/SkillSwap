@@ -1,0 +1,43 @@
+:root {
+
+  --gap-accordionsGroup: clamp(
+    8px,
+    calc(8px + (12 - 8) * ((100vw - 320px) / (1920 - 320))),
+    12px
+  );
+
+  --gap-accordionsContainer: clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  );
+}
+
+.accordionsGroupContainer { 
+  display: flex; 
+  flex-direction: column; 
+  row-gap: var(--gap-accordionsGroup, 
+  clamp(
+    6px,
+    calc(8px + (12 - 8) * ((100vw - 320px) / (1920 - 320))),
+    12px
+  )); 
+}
+
+.accordionsContainer { 
+  width: 100%; 
+  display: flex; 
+  flex-direction: row; 
+  justify-content: start; 
+  column-gap: var(--gap-accordionsContainer, 
+  clamp(
+    6px,
+    calc(6px + (8 - 6) * ((100vw - 320px) / (1920 - 320))),
+    8px
+  )); 
+}
+
+.accordionLabel {
+  width: 100%;
+  z-index: 2;
+}
