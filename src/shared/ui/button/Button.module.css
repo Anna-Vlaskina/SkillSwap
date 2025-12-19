@@ -6,31 +6,30 @@
   --color-text-disabled: #69735D;
   --color-border-outlined: #ABD27A;
   --color-filled-hover: #6fc76f;
-  --color-outlined-hover: rgba(76, 175, 80, 0.1);
+  --color-outlined-hover: rgb(76 175 80 / 10%);
   --transition-speed: 0.2s;
 }
 
 .button {
   display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
   width: 284px;
   height: 48px;
-  display: inline-flex;
+  margin: 20px;
+  padding: 12px 24px;
   color: var(--color-text);
-  align-items: center;
-  justify-content: center;
+  font-size: 16px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  padding: 12px 24px;
-  font-size: 16px;
-  gap: 8px;
-  text-align: center;
-  border: 1px solid transparent;
   transition: 
     background-color var(--transition-speed), 
     border-color var(--transition-speed), 
     opacity var(--transition-speed);
-  vertical-align: middle;
-  margin: 20px;
 }
 
 .iconRight{
@@ -53,13 +52,14 @@
   background-color: var(--color-white);
   border-color: var(--color-border-outlined);
 }
+
 .outlined:not([disabled]):hover {
   background-color: var(--color-outlined-hover);
 }
 
 .outlined-no-border {
-  border: transparent;
   background-color: var(--color-white);
+  border: transparent;
 }
 
 .outlined-no-border:not([disabled]):hover {
@@ -67,9 +67,9 @@
 }
 
 .button[disabled]{
+  color: var(--color-text-disabled);
   background-color: var(--color-disabled);
   cursor:not-allowed;
-  color: var(--color-text-disabled);
 }
 
 .iconWrapper {

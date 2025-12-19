@@ -56,7 +56,7 @@
   border: 1px solid var(--background-radio-active);
 }
 
-.radioInput:checked + .radioItem > .radioItemActive {
+.radioInput:checked + .radioItem .radioItemActive {
   width: var(--width-radio-active);
   height: var(--height-radio-active);
   background-color: var(--background-radio-active);
