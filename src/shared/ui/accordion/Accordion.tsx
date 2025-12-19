@@ -28,6 +28,7 @@ export const AccordionUI = ({ children, labelText, id, value, onValueChange, ico
 
       <div className={styles.accordionItem}>
         <button
+          type="button"
           className={styles.trigger}
           onClick={toggle}
           aria-expanded={isOpen}

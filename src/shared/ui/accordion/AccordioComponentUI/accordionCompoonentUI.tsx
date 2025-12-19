@@ -1,6 +1,6 @@
 // AccordionComponentUI — рендерит список элементов аккордеона
 
-import { AccordionItemUI } from '../Acordion-itemUI';
+import { AccordionItemUI } from '../Accordion-itemUI';
 import { IAccordionComponentUI } from './types';
 
 export const AccordionComponentUI = ({ array, icon, checkedItems, onChange }: IAccordionComponentUI) => {
