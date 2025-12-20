@@ -1,0 +1,58 @@
+:root {
+  --rgb-scrollmenu: 228, 232, 223;
+  --color-scrollmenu: #e4e8df;
+  --rgb-scrollsite: 186, 189, 182;
+  --color-scrollsite: #babdb6;
+  --background-color-scroll: #ffffff;
+}
+
+.scrollsite {
+  /* Скролл для всего сайта */
+  --scroll-color-rgb: var(--rgb-scrollsite);
+  --scroll-color-hex: var(--color-scrollsite);
+  --scroll-width: 8px;
+}
+
+.scrollmenu {
+  /* Скролл для менюшек */
+  --scroll-color-rgb: var(--rgb-scrollmenu);
+  --scroll-color-hex: var(--color-scrollmenu);
+  --scroll-width: 4px;
+}
+
+.scroll {
+  overflow-y: auto;
+}
+
+.scroll:global(::-webkit-scrollbar){
+  display: block;
+  width: var(--scroll-width);
+}
+
+.scroll:global(::-webkit-scrollbar-track) {
+  background-color: transparent;
+  border-radius: 8px;
+  transition: background-color 0.8s ease-in-out;
+}
+
+.scroll:global(::-webkit-scrollbar-thumb) {
+  background-color: rgb(var(--scroll-color-rgb), 0);
+  background-clip: padding-box; /* Создаёт отступы (эффект порящего скролла) */
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  transition: background-color 0.8s ease-in-out;
+}
+
+/* ЛОГИКА ПОЯВЛЕНИЯ */
+
+.scroll:hover:global(::-webkit-scrollbar-thumb),
+.alwaysShow:global(::-webkit-scrollbar-thumb) {
+  background-color: rgb(var(--scroll-color-rgb), 1);
+}
+
+.scroll:hover:global(::-webkit-scrollbar-track),
+.alwaysShow:global(::-webkit-scrollbar-track) {
+  background-color: var(--background-color-scroll);
+}
+
+
