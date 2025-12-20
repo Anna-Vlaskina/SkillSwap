@@ -1,0 +1,382 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Анна",
+      "gender": "female",
+      "email": "anna@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Москва",
+      "birthDate": "1990-05-15"
+    },
+    {
+      "id": 2,
+      "name": "Дмитрий",
+      "gender": "male",
+      "email": "dmitry@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Санкт-Петербург",
+      "birthDate": "1985-11-22"
+    },
+    {
+      "id": 3,
+      "name": "Екатерина",
+      "gender": "female",
+      "email": "ekaterina@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Новосибирск",
+      "birthDate": "1993-03-08"
+    },
+    {
+      "id": 4,
+      "name": "Алексей",
+      "gender": "male",
+      "email": "aleksey4@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Екатеринбург",
+      "birthDate": "1988-08-12"
+    },
+    {
+      "id": 5,
+      "name": "Мария",
+      "gender": "female",
+      "email": "maria@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Казань",
+      "birthDate": "1991-12-03"
+    },
+    {
+      "id": 6,
+      "name": "Сергей",
+      "gender": "male",
+      "email": "sergey@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Краснодар",
+      "birthDate": "1987-06-18"
+    },
+    {
+      "id": 7,
+      "name": "Ольга",
+      "gender": "female",
+      "email": "olga@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Ростов-на-Дону",
+      "birthDate": "1992-09-25"
+    },
+    {
+      "id": 8,
+      "name": "Иван",
+      "gender": "male",
+      "email": "ivan@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Владивосток",
+      "birthDate": "1989-04-14"
+    },
+    {
+      "id": 9,
+      "name": "София",
+      "gender": "female",
+      "email": "sofia@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Нижний Новгород",
+      "birthDate": "1994-07-30"
+    },
+    {
+      "id": 10,
+      "name": "Михаил",
+      "gender": "male",
+      "email": "mikhail@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Калининград",
+      "birthDate": "1986-01-20"
+    },
+    {
+      "id": 11,
+      "name": "Алина",
+      "gender": "female",
+      "email": "alina@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Уфа",
+      "birthDate": "1995-02-14"
+    },
+    {
+      "id": 12,
+      "name": "Артем",
+      "gender": "male",
+      "email": "artem@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Красноярск",
+      "birthDate": "1990-10-08"
+    },
+    {
+      "id": 13,
+      "name": "Виктория",
+      "gender": "female",
+      "email": "viktoria@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Воронеж",
+      "birthDate": "1993-08-19"
+    },
+    {
+      "id": 14,
+      "name": "Павел",
+      "gender": "male",
+      "email": "pavel@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Самара",
+      "birthDate": "1988-03-25"
+    },
+    {
+      "id": 15,
+      "name": "Елена",
+      "gender": "female",
+      "email": "elena@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Пермь",
+      "birthDate": "1991-11-07"
+    },
+    {
+      "id": 16,
+      "name": "Роман",
+      "gender": "male",
+      "email": "roman@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Волгоград",
+      "birthDate": "1987-07-14"
+    },
+    {
+      "id": 17,
+      "name": "Наталья",
+      "gender": "female",
+      "email": "natalia@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Саратов",
+      "birthDate": "1994-04-22"
+    },
+    {
+      "id": 18,
+      "name": "Андрей",
+      "gender": "male",
+      "email": "andrey@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Тюмень",
+      "birthDate": "1989-12-30"
+    },
+    {
+      "id": 19,
+      "name": "Ирина",
+      "gender": "female",
+      "email": "irina@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Иркутск",
+      "birthDate": "1992-06-11"
+    },
+    {
+      "id": 20,
+      "name": "Константин",
+      "gender": "male",
+      "email": "konstantin@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Хабаровск",
+      "birthDate": "1986-09-03"
+    },
+    {
+      "id": 21,
+      "name": "Светлана",
+      "gender": "female",
+      "email": "svetlana@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Ярославль",
+      "birthDate": "1995-01-28"
+    },
+    {
+      "id": 22,
+      "name": "Владимир",
+      "gender": "male",
+      "email": "vladimir@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Владимир",
+      "birthDate": "1984-05-17"
+    },
+    {
+      "id": 23,
+      "name": "Оксана",
+      "gender": "female",
+      "email": "oksana@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Томск",
+      "birthDate": "1990-08-09"
+    },
+    {
+      "id": 24,
+      "name": "Денис",
+      "gender": "male",
+      "email": "denis@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Омск",
+      "birthDate": "1988-02-14"
+    },
+    {
+      "id": 25,
+      "name": "Юлия",
+      "gender": "female",
+      "email": "yulia@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Кемерово",
+      "birthDate": "1993-10-31"
+    },
+    {
+      "id": 26,
+      "name": "Максим",
+      "gender": "male",
+      "email": "maxim@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Новокузнецк",
+      "birthDate": "1987-04-05"
+    },
+    {
+      "id": 27,
+      "name": "Ангелина",
+      "gender": "female",
+      "email": "angelina@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Рязань",
+      "birthDate": "1994-07-22"
+    },
+    {
+      "id": 28,
+      "name": "Григорий",
+      "gender": "male",
+      "email": "grigory@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Астрахань",
+      "birthDate": "1985-12-18"
+    },
+    {
+      "id": 29,
+      "name": "Валерия",
+      "gender": "female",
+      "email": "valeria@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Пенза",
+      "birthDate": "1991-03-09"
+    },
+    {
+      "id": 30,
+      "name": "Никита",
+      "gender": "male",
+      "email": "nikita@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Липецк",
+      "birthDate": "1989-06-26"
+    },
+    {
+      "id": 31,
+      "name": "Кристина",
+      "gender": "female",
+      "email": "kristina@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Киров",
+      "birthDate": "1992-09-13"
+    },
+    {
+      "id": 32,
+      "name": "Станислав",
+      "gender": "male",
+      "email": "stanislav@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Челябинск",
+      "birthDate": "1986-11-04"
+    },
+    {
+      "id": 33,
+      "name": "Алла",
+      "gender": "female",
+      "email": "alla@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Брянск",
+      "birthDate": "1995-02-27"
+    },
+    {
+      "id": 34,
+      "name": "Аркадий",
+      "gender": "male",
+      "email": "arkady@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Смоленск",
+      "birthDate": "1984-08-16"
+    },
+    {
+      "id": 35,
+      "name": "Эльвира",
+      "gender": "female",
+      "email": "elvira@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Курск",
+      "birthDate": "1990-01-23"
+    },
+    {
+      "id": 36,
+      "name": "Борис",
+      "gender": "male",
+      "email": "boris@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Белгород",
+      "birthDate": "1987-05-08"
+    },
+    {
+      "id": 37,
+      "name": "Диана",
+      "gender": "female",
+      "email": "diana@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/ef1b0a645181d72a68f827a6b3301b34.jpg",
+      "city": "Тверь",
+      "birthDate": "1993-10-15"
+    },
+    {
+      "id": 38,
+      "name": "Евгений",
+      "gender": "male",
+      "email": "evgeny@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/bfbbbf6dc2b8ae418a50da1a56ac02b3.jpg",
+      "city": "Магнитогорск",
+      "birthDate": "1988-03-02"
+    },
+    {
+      "id": 39,
+      "name": "Жанна",
+      "gender": "female",
+      "email": "zhanna@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/d51791af3fc5d7441e0dc84de56454ca.jpg",
+      "city": "Сочи",
+      "birthDate": "1991-07-19"
+    },
+    {
+      "id": 40,
+      "name": "Захар",
+      "gender": "male",
+      "email": "zakhar@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/14942632f13f5016beb7f2be0efb9b3e.jpg",
+      "city": "Тула",
+      "birthDate": "1985-04-26"
+    },
+    {
+      "id": 41,
+      "name": "Инна",
+      "gender": "female",
+      "email": "inna@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/9f5e6efc0e915d46ec18d622b88a1298.jpg",
+      "city": "Ижевск",
+      "birthDate": "1994-11-12"
+    },
+    {
+      "id": 42,
+      "name": "Кирилл",
+      "gender": "male",
+      "email": "kirill@example.com",
+      "avatar": "https://allwebs.ru/images/2025/12/17/e3e4043aa0c6e5f382063fe2253e7fa8.jpg",
+      "city": "Оренбург",
+      "birthDate": "1989-02-07"
+    }
+  ]
+}
