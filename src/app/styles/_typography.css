@@ -1,0 +1,42 @@
+@import url('_variables.css');
+
+body {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-text);
+  font-family: var(--font-family-text);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-title);
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+}
+
+h2 {
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+}
+
+h3 {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-body);
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+caption,
+.caption {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  font-family: var(--font-family-text);
+  line-height: var(--line-caption);
+}

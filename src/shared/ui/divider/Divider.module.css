@@ -1,0 +1,15 @@
+@import url('../../../app/styles/_variables.css');
+
+.container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.container::before,
+.container::after {
+  flex: 1;
+  margin: var(--margin-divider);
+  border: 1px solid var(--color-disabled);
+  content: '';
+}

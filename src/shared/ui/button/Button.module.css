@@ -1,0 +1,87 @@
+:root{
+  --color-primary: #ABD27A;
+  --color-disabled: #E4E8DF;
+  --color-white: #FFFFFF;
+  --color-text: #253017;
+  --color-text-disabled: #69735D;
+  --color-border-outlined: #ABD27A;
+  --color-filled-hover: #6fc76f;
+  --color-outlined-hover: rgb(76 175 80 / 10%);
+  --transition-speed: 0.2s;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 284px;
+  height: 48px;
+  margin: 20px;
+  padding: 12px 24px;
+  color: var(--color-text);
+  font-size: 16px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 
+    background-color var(--transition-speed), 
+    border-color var(--transition-speed), 
+    opacity var(--transition-speed);
+}
+
+.iconRight{
+  flex-direction: row-reverse;
+}
+
+.filled{
+  background-color: var(--color-primary);
+}
+
+.filled:not([disabled]):hover {
+  background-color: var(--color-filled-hover)
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.outlined {
+  background-color: var(--color-white);
+  border-color: var(--color-border-outlined);
+}
+
+.outlined:not([disabled]):hover {
+  background-color: var(--color-outlined-hover);
+}
+
+.outlined-no-border {
+  background-color: var(--color-white);
+  border: transparent;
+}
+
+.outlined-no-border:not([disabled]):hover {
+  background-color: var(--color-outlined-hover);
+}
+
+.button[disabled]{
+  color: var(--color-text-disabled);
+  background-color: var(--color-disabled);
+  cursor:not-allowed;
+}
+
+.iconWrapper {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.button:only-child .iconWrapper {
+  margin-right: 0;
+}
+
+.button > .iconWrapper:last-child {
+  margin-right: 0;
+  margin-left: 8px;
+}

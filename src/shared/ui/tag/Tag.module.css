@@ -1,0 +1,43 @@
+.tag {
+  display: inline-block;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 12px;
+  color: var(--text-color);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  font-family: var(--font-family-text);
+  line-height: var(--line-caption);
+  white-space: nowrap;
+  border-radius: 20px;
+}
+
+/* Цвета по категориям */
+
+.business {
+  background-color: var(--tag-business-color);
+}
+
+.art {
+  background-color: var(--tag-art-color);
+}
+
+.languages {
+  background-color: var(--tag-languages-color);
+}
+
+.education {
+  background-color: var(--tag-education-color);
+}
+
+.home {
+  background-color: var(--tag-home-color);
+}
+
+.health {
+  background-color: var(--tag-health-color);
+}
+
+.another {
+  background-color: var(--tag-another-color);
+}

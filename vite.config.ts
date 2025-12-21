@@ -1,4 +1,3 @@
-// vite.config.ts
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
@@ -8,7 +7,7 @@ export default defineConfig({
     react(),
     svgr({
       svgrOptions: {
-        exportType: 'default',
+        exportType: 'default', // Экспорт как React компоненты по умолчанию
         ref: true,
         svgo: false,
         titleProp: true,
@@ -22,6 +21,7 @@ export default defineConfig({
                 },
               },
             },
+            // Заменяем цвета на currentColor
             {
               name: 'convertColors',
               params: {
@@ -33,7 +33,7 @@ export default defineConfig({
           ],
         },
       },
-      include: '**/*.svg',
+      include: '**/*.svg', // Обрабатываем все SVG файлы
     }),
   ],
   server: {
