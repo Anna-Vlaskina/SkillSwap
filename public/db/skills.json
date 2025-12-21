@@ -1,0 +1,59 @@
+{
+  "categories": [
+    { "id": 1, "name": "Бизнес и карьера" },
+    { "id": 2, "name": "Творчество и искусство" },
+    { "id": 3, "name": "Иностранные языки" },
+    { "id": 4, "name": "Образование и развитие" },
+    { "id": 5, "name": "Дом и уют" },
+    { "id": 6, "name": "Здоровье и лайфстайл" }
+  ],
+  "subcategories": [
+    { "id": 1, "name": "Управление командой", "categoryId": 1 },
+    { "id": 2, "name": "Маркетинг и реклама", "categoryId": 1 },
+    { "id": 3, "name": "Продажи и переговоры", "categoryId": 1 },
+    { "id": 4, "name": "Личный бренд", "categoryId": 1 },
+    { "id": 5, "name": "Резюме и собеседование", "categoryId": 1 },
+    { "id": 6, "name": "Тайм-менеджмент", "categoryId": 1 },
+    { "id": 7, "name": "Проектное управление", "categoryId": 1 },
+    { "id": 8, "name": "Предпринимательство", "categoryId": 1 },
+
+    { "id": 9, "name": "Рисование и иллюстрация", "categoryId": 2 },
+    { "id": 10, "name": "Фотография", "categoryId": 2 },
+    { "id": 11, "name": "Видеомонтаж", "categoryId": 2 },
+    { "id": 12, "name": "Музыка и звук", "categoryId": 2 },
+    { "id": 13, "name": "Актёрское мастерство", "categoryId": 2 },
+    { "id": 14, "name": "Креативное письмо", "categoryId": 2 },
+    { "id": 15, "name": "Арт-терапия", "categoryId": 2 },
+    { "id": 16, "name": "Декор и DIY", "categoryId": 2 },
+
+    { "id": 17, "name": "Английский язык", "categoryId": 3 },
+    { "id": 18, "name": "Французский язык", "categoryId": 3 },
+    { "id": 19, "name": "Испанский язык", "categoryId": 3 },
+    { "id": 20, "name": "Немецкий язык", "categoryId": 3 },
+    { "id": 21, "name": "Китайский язык", "categoryId": 3 },
+    { "id": 22, "name": "Японский язык", "categoryId": 3 },
+    { "id": 23, "name": "Подготовка к экзаменам", "categoryId": 3 },
+
+    { "id": 24, "name": "Личностное развитие", "categoryId": 4 },
+    { "id": 25, "name": "Навыки обучения", "categoryId": 4 },
+    { "id": 26, "name": "Когнитивные техники", "categoryId": 4 },
+    { "id": 27, "name": "Скорочтение", "categoryId": 4 },
+    { "id": 28, "name": "Навыки преподавания", "categoryId": 4 },
+    { "id": 29, "name": "Коучинг", "categoryId": 4 },
+
+    { "id": 30, "name": "Уборка и организация", "categoryId": 5 },
+    { "id": 31, "name": "Домашние финансы", "categoryId": 5 },
+    { "id": 32, "name": "Приготовление еды", "categoryId": 5 },
+    { "id": 33, "name": "Домашние растения", "categoryId": 5 },
+    { "id": 34, "name": "Ремонт своими руками", "categoryId": 5 },
+    { "id": 35, "name": "Хранение вещей", "categoryId": 5 },
+
+    { "id": 36, "name": "Йога и медитация", "categoryId": 6 },
+    { "id": 37, "name": "Питание и ЗОЖ", "categoryId": 6 },
+    { "id": 38, "name": "Ментальное здоровье", "categoryId": 6 },
+    { "id": 39, "name": "Осознанность", "categoryId": 6 },
+    { "id": 40, "name": "Физические тренировки", "categoryId": 6 },
+    { "id": 41, "name": "Сон и восстановление", "categoryId": 6 },
+    { "id": 42, "name": "Баланс жизни и работы", "categoryId": 6 }
+  ]
+}

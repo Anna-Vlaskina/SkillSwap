@@ -1,0 +1,634 @@
+{
+  "skills": [
+    {
+      "id": 1,
+      "title": "Проведение нетворкинг-сессий",
+      "description": "HR-менеджер с 5-летним опытом. Готова научить управлению командой и лидерским качествам.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 1,
+      "authorId": 1,
+      "likesCount": 45,
+      "createdAt": "2024-01-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Создание вирусного контента",
+      "description": "Маркетолог в IT-компании. Помогу разобраться в digital-маркетинге и SMM.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 2,
+      "authorId": 2,
+      "likesCount": 32,
+      "createdAt": "2024-01-02T14:30:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Переговоры по телефону",
+      "description": "Бизнес-тренер. Научу искусству продаж и ведения сложных переговоров.",
+      "images": [
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 3,
+      "authorId": 3,
+      "likesCount": 67,
+      "createdAt": "2024-01-03T16:45:00Z"
+    },
+    {
+      "id": 4,
+      "title": "Брендинг для фрилансеров",
+      "description": "Эксперт по личному бренду. Помогу создать и продвинуть ваш персональный бренд.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 4,
+      "authorId": 4,
+      "likesCount": 28,
+      "createdAt": "2024-01-04T11:20:00Z"
+    },
+    {
+      "id": 5,
+      "title": "Подготовка к собеседованию в международные компании",
+      "description": "Карьерный консультант. Помогу составить резюме и подготовиться к собеседованию.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 5,
+      "authorId": 5,
+      "likesCount": 53,
+      "createdAt": "2024-01-05T10:15:00Z"
+    },
+    {
+      "id": 6,
+      "title": "Система GTD для новичков",
+      "description": "Эксперт по продуктивности. Научу эффективно управлять временем.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 6,
+      "authorId": 6,
+      "likesCount": 41,
+      "createdAt": "2024-01-06T13:20:00Z"
+    },
+    {
+      "id": 7,
+      "title": "Agile для небольших команд",
+      "description": "Project-менеджер. Научу управлять проектами от идеи до реализации.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 7,
+      "authorId": 7,
+      "likesCount": 36,
+      "createdAt": "2024-01-07T15:40:00Z"
+    },
+    {
+      "id": 8,
+      "title": "Поиск ниши для бизнеса",
+      "description": "Предприниматель. Помогу запустить и развить собственный бизнес.",
+      "images": [
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 1,
+      "subcategoryId": 8,
+      "authorId": 8,
+      "likesCount": 59,
+      "createdAt": "2024-01-08T08:30:00Z"
+    },
+    {
+      "id": 9,
+      "title": "Цифровая иллюстрация в Procreate",
+      "description": "Художник-иллюстратор. Научу основам рисунка и композиции.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 9,
+      "authorId": 9,
+      "likesCount": 47,
+      "createdAt": "2024-01-09T12:00:00Z"
+    },
+    {
+      "id": 10,
+      "title": "Съемка на смартфон",
+      "description": "Профессиональный фотограф. Помогу освоить искусство фотографии.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 10,
+      "authorId": 10,
+      "likesCount": 38,
+      "createdAt": "2024-01-10T17:25:00Z"
+    },
+    {
+      "id": 11,
+      "title": "Монтаж для YouTube-блогеров",
+      "description": "Видеомонтажер. Научу работать с профессиональными программами для монтажа.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 11,
+      "authorId": 11,
+      "likesCount": 42,
+      "createdAt": "2024-01-11T09:15:00Z"
+    },
+    {
+      "id": 12,
+      "title": "Основы звукорежиссуры",
+      "description": "Музыкант. Научу нотной грамоте и игре на музыкальных инструментах.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 12,
+      "authorId": 12,
+      "likesCount": 51,
+      "createdAt": "2024-01-12T14:50:00Z"
+    },
+    {
+      "id": 13,
+      "title": "Импровизация на сцене",
+      "description": "Актриса театра. Научу техникам перевоплощения и сценической речи.",
+      "images": [
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 13,
+      "authorId": 13,
+      "likesCount": 34,
+      "createdAt": "2024-01-13T11:30:00Z"
+    },
+    {
+      "id": 14,
+      "title": "Написание коротких рассказов",
+      "description": "Писатель. Помогу развить писательские навыки и найти свой стиль.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 14,
+      "authorId": 14,
+      "likesCount": 29,
+      "createdAt": "2024-01-14T16:20:00Z"
+    },
+    {
+      "id": 15,
+      "title": "Мандала-терапия",
+      "description": "Арт-терапевт. Научу использовать творчество для снятия стресса.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 15,
+      "authorId": 15,
+      "likesCount": 48,
+      "createdAt": "2024-01-15T13:45:00Z"
+    },
+    {
+      "id": 16,
+      "title": "Переделка старой мебели",
+      "description": "Дизайнер. Научу создавать уютный интерьер своими руками.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
+      ],
+      "categoryId": 2,
+      "subcategoryId": 16,
+      "authorId": 16,
+      "likesCount": 37,
+      "createdAt": "2024-01-16T10:10:00Z"
+    },
+    {
+      "id": 17,
+      "title": "Деловой английский для переговоров",
+      "description": "Преподаватель английского. Помогу улучшить разговорные навыки.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 17,
+      "authorId": 17,
+      "likesCount": 55,
+      "createdAt": "2024-01-17T14:35:00Z"
+    },
+    {
+      "id": 18,
+      "title": "Французский для путешествий",
+      "description": "Преподаватель французского. Научу красивому произношению.",
+      "images": [
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 18,
+      "authorId": 18,
+      "likesCount": 43,
+      "createdAt": "2024-01-18T09:25:00Z"
+    },
+    {
+      "id": 19,
+      "title": "Испанский для работы в сфере гостеприимства",
+      "description": "Преподаватель испанского. Помогу освоить страстный испанский.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 19,
+      "authorId": 19,
+      "likesCount": 39,
+      "createdAt": "2024-01-19T15:50:00Z"
+    },
+    {
+      "id": 20,
+      "title": "Немецкий для IT-специалистов",
+      "description": "Преподаватель немецкого. Научу структурированному немецкому.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 20,
+      "authorId": 20,
+      "likesCount": 46,
+      "createdAt": "2024-01-20T12:15:00Z"
+    },
+    {
+      "id": 21,
+      "title": "Китайская каллиграфия",
+      "description": "Преподаватель китайского. Помогу освоить тоны и иероглифы.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 21,
+      "authorId": 21,
+      "likesCount": 52,
+      "createdAt": "2024-01-21T17:40:00Z"
+    },
+    {
+      "id": 22,
+      "title": "Японский для аниме-фанатов",
+      "description": "Преподаватель японского. Научу основам японского языка и культуры.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 22,
+      "authorId": 22,
+      "likesCount": 44,
+      "createdAt": "2024-01-22T08:55:00Z"
+    },
+    {
+      "id": 23,
+      "title": "Стратегия сдачи IELTS Academic",
+      "description": "Эксперт по подготовке к экзаменам. Помогу с IELTS и TOEFL.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
+      ],
+      "categoryId": 3,
+      "subcategoryId": 23,
+      "authorId": 23,
+      "likesCount": 58,
+      "createdAt": "2024-01-23T13:20:00Z"
+    },
+    {
+      "id": 24,
+      "title": "Постановка SMART-целей",
+      "description": "Коуч по личностному развитию. Помогу определить жизненные цели.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 24,
+      "authorId": 24,
+      "likesCount": 49,
+      "createdAt": "2024-01-24T16:45:00Z"
+    },
+    {
+      "id": 25,
+      "title": "Метод Фейнмана для обучения",
+      "description": "Педагог. Научу эффективным методикам обучения.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 25,
+      "authorId": 25,
+      "likesCount": 35,
+      "createdAt": "2024-01-25T11:10:00Z"
+    },
+    {
+      "id": 26,
+      "title": "Техника дворца памяти",
+      "description": "Психолог. Помогу развить память и критическое мышление.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 26,
+      "authorId": 26,
+      "likesCount": 41,
+      "createdAt": "2024-01-26T14:35:00Z"
+    },
+    {
+      "id": 27,
+      "title": "Чтение технической литературы",
+      "description": "Эксперт по скорочтению. Научу читать быстрее с лучшим пониманием.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 27,
+      "authorId": 27,
+      "likesCount": 56,
+      "createdAt": "2024-01-27T09:00:00Z"
+    },
+    {
+      "id": 28,
+      "title": "Интерактивные методы обучения",
+      "description": "Преподаватель. Помогу освоить методики эффективного преподавания.",
+      "images": [
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 28,
+      "authorId": 28,
+      "likesCount": 47,
+      "createdAt": "2024-01-28T17:25:00Z"
+    },
+    {
+      "id": 29,
+      "title": "Коучинг для карьерного роста",
+      "description": "Профессиональный коуч. Научу коучинговым техникам.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 4,
+      "subcategoryId": 29,
+      "authorId": 29,
+      "likesCount": 38,
+      "createdAt": "2024-01-29T12:50:00Z"
+    },
+    {
+      "id": 30,
+      "title": "Система организации пространства по Мари Кондо",
+      "description": "Эксперт по организации. Научу эффективным методам уборки.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 30,
+      "authorId": 30,
+      "likesCount": 44,
+      "createdAt": "2024-01-30T15:15:00Z"
+    },
+    {
+      "id": 31,
+      "title": "Составление личного финансового плана",
+      "description": "Финансовый консультант. Помогу навести порядок в семейном бюджете.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 31,
+      "authorId": 31,
+      "likesCount": 51,
+      "createdAt": "2024-01-31T10:40:00Z"
+    },
+    {
+      "id": 32,
+      "title": "Приготовление домашнего хлеба",
+      "description": "Шеф-повар. Научу готовить вкусные и полезные блюда.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 32,
+      "authorId": 32,
+      "likesCount": 62,
+      "createdAt": "2024-02-01T13:05:00Z"
+    },
+    {
+      "id": 33,
+      "title": "Создание флорариумов",
+      "description": "Флорист. Помогу создать зеленый оазис дома.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 33,
+      "authorId": 33,
+      "likesCount": 39,
+      "createdAt": "2024-02-02T16:30:00Z"
+    },
+    {
+      "id": 34,
+      "title": "Ремонт сантехники своими руками",
+      "description": "Мастер на все руки. Научу базовым навыкам ремонта.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 34,
+      "authorId": 34,
+      "likesCount": 53,
+      "createdAt": "2024-02-03T11:55:00Z"
+    },
+    {
+      "id": 35,
+      "title": "Организация гардероба по сезонам",
+      "description": "Организатор пространства. Помогу с системой хранения вещей.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 5,
+      "subcategoryId": 35,
+      "authorId": 35,
+      "likesCount": 46,
+      "createdAt": "2024-02-04T14:20:00Z"
+    },
+    {
+      "id": 36,
+      "title": "Йога для улучшения осанки",
+      "description": "Инструктор йоги. Помогу освоить асаны и техники медитации.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 36,
+      "authorId": 36,
+      "likesCount": 68,
+      "createdAt": "2024-02-05T09:45:00Z"
+    },
+    {
+      "id": 37,
+      "title": "Правильное питание при сидячей работе",
+      "description": "Нутрициолог. Научу основам сбалансированного питания.",
+      "images": [
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 37,
+      "authorId": 37,
+      "likesCount": 57,
+      "createdAt": "2024-02-06T17:10:00Z"
+    },
+    {
+      "id": 38,
+      "title": "Техники снижения тревожности",
+      "description": "Психолог. Помогу с техниками управления эмоциями.",
+      "images": [
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 38,
+      "authorId": 38,
+      "likesCount": 49,
+      "createdAt": "2024-02-07T12:35:00Z"
+    },
+    {
+      "id": 39,
+      "title": "Медитация для начинающих",
+      "description": "Практик осознанности. Научу практикам mindfulness.",
+      "images": [
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 39,
+      "authorId": 39,
+      "likesCount": 42,
+      "createdAt": "2024-02-08T15:00:00Z"
+    },
+    {
+      "id": 40,
+      "title": "Тренировки с собственным весом",
+      "description": "Фитнес-тренер. Помогу с программой тренировок.",
+      "images": [
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
+        "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 40,
+      "authorId": 40,
+      "likesCount": 71,
+      "createdAt": "2024-02-09T10:25:00Z"
+    },
+    {
+      "id": 41,
+      "title": "Ритуалы для улучшения сна",
+      "description": "Сомнолог. Научу техникам улучшения качества сна.",
+      "images": [
+        "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
+        "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
+        "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 41,
+      "authorId": 41,
+      "likesCount": 45,
+      "createdAt": "2024-02-10T13:50:00Z"
+    },
+    {
+      "id": 42,
+      "title": "Дизайн идеального дня",
+      "description": "Лайф-коуч. Помогу найти баланс между работой и личной жизнью.",
+      "images": [
+        "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
+        "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
+        "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
+      ],
+      "categoryId": 6,
+      "subcategoryId": 42,
+      "authorId": 42,
+      "likesCount": 54,
+      "createdAt": "2024-02-11T16:15:00Z"
+    }
+  ]
+}
