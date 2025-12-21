@@ -34,7 +34,7 @@ export default defineConfig({
           ],
         },
       },
-      include: '**/*.svg', // Обрабатываем все SVG файлы
+      include: '**/*.svg', // Обрабатываем все SVG файлы/
     }),
   ],
   server: {
