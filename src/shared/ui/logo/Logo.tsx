@@ -12,7 +12,7 @@ const Logo: FC<LogoProps> = ({
     onClick, 
     className, 
     size = 'm',
-    text = "SkillSwap"
+    text = 'SkillSwap'
 }) => {
 
     const rootClassName = [

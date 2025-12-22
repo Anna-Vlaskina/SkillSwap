@@ -2,9 +2,8 @@
   --checkbox-size: clamp(16px, 1.5vw, 36px);
   --checkbox-icon-size: clamp(10px, 60%, 24px);
   --checkbox-gap: clamp(6px, 0.8vw, 20px);
-
   --checkbox-color: #ABD27A;
-  --checkbox-indicator-border-color: #333;
+  --checkbox-indicator-border-color: #333333;
   --checkbox-checkboxIndicator-color: white;
 }
 
@@ -23,14 +22,14 @@
 }
 
 .checkboxIndicator {
-  width: var(--checkbox-size);
-  height: var(--checkbox-size);
-  border-radius: 30%;
-  border: 1px solid var(--checkbox-indicator-border-color, #333);
   display: flex;
   justify-content: center;
   align-items: center;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
   color: var(--checkbox-checkboxIndicator-color, white);
+  border: 1px solid var(--checkbox-indicator-border-color, #333333);
+  border-radius: 30%;
   transition: background-color .2s ease, border-color .2s ease;
 }
 
