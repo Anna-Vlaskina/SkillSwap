@@ -9,7 +9,7 @@ export const ScrollContainerUI: React.FC<IScrollContainerUI> = ({
   height,
   maxHeight,
   alwaysShowScrollbar = false,
-  scrollbarWidth = 8,
+  scrollbarWidth, // Значение берётся из --variant-width
   className = '',
 }) => {
   // --- Создание классов ---
@@ -20,15 +20,17 @@ export const ScrollContainerUI: React.FC<IScrollContainerUI> = ({
     ${className}`.trim();
 
   // --- Динамические стилия для скрола ---
-  const dynamicStyles = {
+  const dynamicStyles: React.CSSProperties &  {
+    '--scrollbar-width'?: string;
+  } = {
     height,
     maxHeight,
-    '--scrollbar-width': `${scrollbarWidth}px`,
-  } as React.CSSProperties;
+    '--scrollbar-width': scrollbarWidth ? `${scrollbarWidth}px` : undefined,
+  };
 
   // --- Контент ---
   return (
-    <div className={classes} style={dynamicStyles}>
+    <div className={classes} style={dynamicStyles} aria-label='Скролл' tabIndex={0}>
       {children}
     </div>
   );

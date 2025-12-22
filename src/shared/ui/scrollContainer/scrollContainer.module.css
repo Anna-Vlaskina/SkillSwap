@@ -1,42 +1,41 @@
-:root {
-  --rgb-scrollmenu: 228, 232, 223;
-  --color-scrollmenu: #e4e8df;
-  --rgb-scrollsite: 186, 189, 182;
-  --color-scrollsite: #babdb6;
-  --background-color-scroll: #ffffff;
-}
-
 .scrollsite {
   /* Скролл для всего сайта */
-  --scroll-color-rgb: var(--rgb-scrollsite);
-  --scroll-color-hex: var(--color-scrollsite);
-  --scroll-width: 8px;
+  --scroll-color-rgb: 186, 189, 182;
+  --scroll-color-hex: #babdb6;
+  --variant-width: var(--scrollbar-width, 8px);
 }
 
 .scrollmenu {
   /* Скролл для менюшек */
-  --scroll-color-rgb: var(--rgb-scrollmenu);
-  --scroll-color-hex: var(--color-scrollmenu);
-  --scroll-width: 4px;
+  --scroll-color-rgb: 228, 232, 223;
+  --scroll-color-hex: #e4e8df;
+  --variant-width: var(--scrollbar-width, 4px);
 }
 
 .scroll {
   overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
-.scroll:global(::-webkit-scrollbar){
+.scroll::-webkit-scrollbar {
   display: block;
-  width: var(--scroll-width);
+  width: var(
+    --scrollbar-width,
+    var(--variant-width, 8px)
+  ); /* 
+    1) Ищем значение --scrollbar-width (из инлайнового стиля React) 
+    2) Так как его там нет, берём значение из --variant-width, и ширина меняется в зависимости от того, где используется скролл
+    */
 }
 
-.scroll:global(::-webkit-scrollbar-track) {
+.scroll::-webkit-scrollbar-track {
   background-color: transparent;
   border-radius: 8px;
   transition: background-color 0.8s ease-in-out;
 }
 
-.scroll:global(::-webkit-scrollbar-thumb) {
-  background-color: rgb(var(--scroll-color-rgb), 0);
+.scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--scroll-color-rgb), 0); /* Не получится вписать значение цвета, статичный цвет имеет приоритет перед переменной, и скролл не будет меняться */
   background-clip: padding-box; /* Создаёт отступы (эффект порящего скролла) */
   border: 1.5px solid transparent;
   border-radius: 8px;
@@ -45,14 +44,12 @@
 
 /* ЛОГИКА ПОЯВЛЕНИЯ */
 
-.scroll:hover:global(::-webkit-scrollbar-thumb),
-.alwaysShow:global(::-webkit-scrollbar-thumb) {
-  background-color: rgb(var(--scroll-color-rgb), 1);
+.scroll:hover::-webkit-scrollbar-thumb,
+.alwaysShow::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--scroll-color-rgb, 128, 128, 128), 1);
 }
 
-.scroll:hover:global(::-webkit-scrollbar-track),
-.alwaysShow:global(::-webkit-scrollbar-track) {
-  background-color: var(--background-color-scroll);
+.scroll:hover::-webkit-scrollbar-track,
+.alwaysShow::-webkit-scrollbar-track {
+  background-color: #ffffff;
 }
-
-
