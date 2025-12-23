@@ -19,6 +19,7 @@
   /* вес шрифта */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
   /* Цвет отключенных элементов */
   --color-disabled: #e4e8df;
@@ -38,5 +39,9 @@
       /* цвета */
     --text-color: #253017;
     --caption-color: #69735D;
+    --color-focus: #4d90fe;
+
+  /* радиусы скругления */
+  --radius-s: 4px;
 
 }
