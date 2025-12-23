@@ -20,9 +20,3 @@ export interface LikeButtonProps {
   /** Количество лайков */
   count?: number;
 }
-
-// Для обратной совместимости
-// export type LikeProps = Omit<LikeButtonProps, 'liked' | 'onToggle'> & {
-//   isLiked?: boolean;
-//   onClick?: () => void;
-// };
