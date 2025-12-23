@@ -30,11 +30,18 @@ const meta: Meta<typeof LikeButton> = {
       control: 'number',
       description: 'Количество лайков'
     },
-    size: { 
-      control: 'select', 
-      options: ['sm'],
-      description: 'Размер кнопки (только sm)'
+    colorUnchecked: { 
+      control: 'color',
+      description: 'Цвет иконки в unchecked состоянии'
+    },
+    colorChecked: { 
+      control: 'color',
+      description: 'Цвет иконки в checked состоянии'
     }
+  },
+  args: {
+    colorUnchecked: '#666',
+    colorChecked: '#abd27a'
   }
 };
 
@@ -86,23 +93,11 @@ export const Interactive: Story = {
                 onToggle={handleToggle}
                 showCount
                 count={count}
+                ariaLabel={liked ? 'Убрать лайк' : 'Поставить лайк'}
               />
             </div>
           </div>
           
-          <div style={{ textAlign: 'center' }}>
-            <h4>Заблокировано</h4>
-            <div style={{ margin: '10px 0' }}>
-              <LikeButton 
-                liked={true} 
-                onToggle={() => {}}
-                disabled
-                showCount
-                count={5}
-              />
-            </div>
-          </div>
-
           <div style={{ textAlign: 'center' }}>
             <h4>Не лайкнуто</h4>
             <div style={{ margin: '10px 0' }}>

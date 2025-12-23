@@ -11,6 +11,10 @@ export interface LikeButtonProps {
   ariaLabel?: string;
   /** Заблокирована ли кнопка */
   disabled?: boolean;
+  /** Цвет иконки в состоянии unliked */
+  colorUnchecked?: string;
+  /** Цвет иконки в состоянии liked */
+  colorChecked?: string;
   /** Показывать счетчик лайков */
   showCount?: boolean;
   /** Количество лайков */

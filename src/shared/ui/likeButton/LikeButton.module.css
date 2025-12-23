@@ -1,55 +1,31 @@
 .like {
-  inline-size: 24px;
-  block-size: 24px;
   padding: 0;
-  overflow: hidden;
-  background-color: transparent;
+  margin: 0;
+  background: transparent;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
-  border-radius: 4px;
-  color: var(--text-secondary, #666);
-}
-
-.like:hover:not(:disabled) {
-  transform: scale(1.1);
-  background-color: rgba(171, 210, 122, 0.1);
-}
-
-.like:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.like:focus-visible {
-  outline: 2px solid var(--accent-color, #abd27a);
-  outline-offset: 2px;
-}
-
-.like:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  width: 24px;
+  height: 24px;
+  color: var(--text-color, #253017);
 }
 
 .is_active {
   color: var(--accent-color, #abd27a);
 }
 
-.is_active:hover:not(:disabled) {
-  background-color: rgba(171, 210, 122, 0.15);
+.like:focus-visible {
+  outline: none;
 }
 
-/* Размер sm   */
-.sm {
-  inline-size: 24px;
-  block-size: 24px;
-  min-inline-size: 24px;
-  min-block-size: 24px;
+.like:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  color: var(--color-disabled, #e4e8df);
 }
 
-/* Обертка для кнопки и счетчика */
 .wrapper {
   display: flex;
   align-items: center;
@@ -58,11 +34,10 @@
 
 .count {
   font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary, #666);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--caption-color, #69735D);
   user-select: none;
   min-width: 20px;
   text-align: center;
+  font-family: var(--font-family-text, 'Roboto', sans-serif);
 }
-
-
