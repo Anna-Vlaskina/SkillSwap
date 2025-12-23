@@ -11,7 +11,7 @@ const UserName: FC<UserNameProps> = ({
 }) => {
 
     const Tag = as;
-    const SizeText = size === 'lg' ? styles.SizeLg : styles.SizeSm;
+    const SizeText = size === 'lg' ? styles['size-lg'] : styles['size-sm'];
 
     const classes = [className, SizeText, styles.root].filter(Boolean).join(' ');
 

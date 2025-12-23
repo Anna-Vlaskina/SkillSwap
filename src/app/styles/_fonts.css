@@ -33,3 +33,14 @@
     url('../../shared/assets/fonts/Roboto/Roboto-Medium.woff2') format('woff2'),
     url('../../shared/assets/fonts/Roboto/Roboto-Medium.woff') format('woff');
 }
+
+@font-face {
+  font-weight: 600;
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Open Sans SemiBold'),
+    local('OpenSans-SemiBold'),
+    url('../../shared/assets/fonts/OpenSans/open-sans-semibold.woff2') format('woff2');
+}
