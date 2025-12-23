@@ -1,0 +1,26 @@
+.description {
+  --card-description-lines: 3;
+  --card-description-line-height: var(--line-height-body, 24px);
+  display: -webkit-box;
+  /* fallback */ max-height: calc(var(--card-description-lines, 3) * var(--card-description-line-height));
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text, Inter, Arial, sans-serif);
+  line-height: var(--line-height-body, 24px);
+  text-overflow: ellipsis;
+  -webkit-line-clamp: var(--card-description-lines, 3);
+  line-clamp: var(--card-description-lines, 3);
+  -webkit-box-orient: vertical;
+
+}
+
+.left {
+  text-align: left;
+}
+
+.justify {
+  text-align: justify;
+}
