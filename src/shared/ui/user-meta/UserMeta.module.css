@@ -1,0 +1,13 @@
+.meta {
+  color: var(--text-color, #253017);
+  font-weight: 400;
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.sm {
+  font-size: 12px;
+  line-height: 1.33;
+}
+
+
