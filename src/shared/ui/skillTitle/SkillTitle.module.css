@@ -1,0 +1,13 @@
+.skillTitle {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-title);
+  font-family: var(--font-family-title);
+  line-height: var(--line-height-title);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
