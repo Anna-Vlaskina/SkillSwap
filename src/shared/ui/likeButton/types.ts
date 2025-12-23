@@ -22,7 +22,7 @@ export interface LikeButtonProps {
 }
 
 // Для обратной совместимости
-export type LikeProps = Omit<LikeButtonProps, 'liked' | 'onToggle'> & {
-  isLiked?: boolean;
-  onClick?: () => void;
-};
+// export type LikeProps = Omit<LikeButtonProps, 'liked' | 'onToggle'> & {
+//   isLiked?: boolean;
+//   onClick?: () => void;
+// };

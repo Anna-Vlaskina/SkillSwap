@@ -67,18 +67,5 @@ const LikeButton: FC<LikeButtonProps> = ({
   );
 };
 
-// Компонент для обратной совместимости
-export const Like: FC<Omit<LikeButtonProps, 'liked' | 'onToggle'> & {
-  isLiked?: boolean;
-  onClick?: () => void;
-}> = ({ isLiked = false, onClick, ...props }) => {
-  return (
-    <LikeButton
-      liked={isLiked}
-      onToggle={onClick || (() => {})}
-      {...props}
-    />
-  );
-};
 
 export default LikeButton;
