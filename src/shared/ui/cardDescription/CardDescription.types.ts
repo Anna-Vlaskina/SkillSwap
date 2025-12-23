@@ -12,4 +12,5 @@ export interface CardDescriptionProps {
     /** Показывать полный текст в title при обрезании */
     showTooltip?: boolean;
 
+    children?: React.ReactNode;
 }

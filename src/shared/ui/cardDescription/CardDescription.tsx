@@ -10,9 +10,13 @@ const CardDescription =({
   maxLines = 3,
   className,
   showTooltip = true,
+  children,
 }: CardDescriptionProps) => {
   const content = text?.trim();
-  if (!content) return null;
+  const hasContent = Boolean(content);
+  const hasChildren = children !== undefined && children !== null;
+
+  if (!content && !hasChildren) return null;
 
   const paragraphClassName = clsx(
     styles.description,
@@ -25,9 +29,10 @@ const CardDescription =({
     <p role="text"
     className={paragraphClassName}
     style={{ '--card-description-lines': maxLines } as React.CSSProperties}
-    title={showTooltip ? content : undefined}
+    title={showTooltip && hasContent ? content : undefined}
     >
-      {content}
+      {hasChildren && children}
+      {hasContent && content}
     </p>
   )
 }
