@@ -18,11 +18,11 @@ export function SkillDescription({
   return (
     <div className={clsx(styles.root, className)}>
       <div className={clsx(styles.header, className)}>
-        <SkillTitle text={title}/>
+        <SkillTitle title={title}/>
         <SkillCategories category={categories} subcategory={subcategory}/>
       </div>
 
-      <CardDescription text={description}/>
+      <CardDescription description={description}/>
     </div>
   )
 }
