@@ -5,14 +5,14 @@ import type {CardDescriptionProps}  from './CardDescription.types'
 
 
 const CardDescription =({
-  text,
+  description,
   align = 'justify',
   maxLines = 3,
   className,
   showTooltip = true,
   children,
 }: CardDescriptionProps) => {
-  const content = text?.trim();
+  const content = description?.trim();
   const hasContent = Boolean(content);
   const hasChildren = children !== undefined && children !== null;
 

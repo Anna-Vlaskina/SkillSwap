@@ -2,7 +2,7 @@ export type TextAlign = 'left' | 'justify';
 
 export interface CardDescriptionProps {
     /** Текст описания (обязательный, если не используется children) */
-    text?: string;
+    description?: string;
     /** Выравнивание текста (по умолчанию: 'justify') */
     align?: TextAlign;
     /** Количество строк перед обрезанием (по умолчанию: 3) */
