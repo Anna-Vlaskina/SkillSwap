@@ -31,8 +31,7 @@ const CardDescription =({
     style={{ '--card-description-lines': maxLines } as React.CSSProperties}
     title={showTooltip && hasContent ? content : undefined}
     >
-      {hasChildren && children}
-      {hasContent && content}
+       {hasChildren ? children : content}
     </p>
   )
 }
