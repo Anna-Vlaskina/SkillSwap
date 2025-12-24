@@ -40,5 +40,9 @@
       /* цвета */
     --text-color: #253017;
     --caption-color: #69735D;
+    --color-focus: #4d90fe;
+
+  /* радиусы скругления */
+  --radius-s: 4px;
 
 }
