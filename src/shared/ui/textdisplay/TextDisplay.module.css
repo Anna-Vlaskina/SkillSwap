@@ -8,7 +8,7 @@
   color: var(--text-primary, #253017);
   font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-s, 14px);
-  font-family: var(--font-family, Inter, Arial, sans-serif);
+  font-family: var(--font-family-text);
   line-height: var(--line-height-s, 20px); 
 }
 
@@ -20,7 +20,7 @@
   color: var(--text-primary, #253017);
   font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-s, 14px);
-  font-family: var(--font-family, Inter, Arial, sans-serif);
+  font-family: var(--font-family-text);
   line-height: var(--line-height-s, 20px);
   background: var(--bg-primary, #ffffff);
   border: 1px solid var(--border-muted, #a1a79a);
