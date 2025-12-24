@@ -7,6 +7,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'size'> {
     size?: IconSize;
     color?: string;
     className?: string;
+    onClick?: () => void;
 }
 
 export const ICON_SIZES: Record<string, number> = {
