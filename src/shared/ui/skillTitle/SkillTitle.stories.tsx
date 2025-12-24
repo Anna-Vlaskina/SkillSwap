@@ -10,7 +10,7 @@ export default {
     layout: 'centered',
   },
   argTypes: {
-    text: {
+    title: {
       control: 'text',
       description: 'Текст названия навыка',
       defaultValue: 'Игра на барабанах',
@@ -26,12 +26,12 @@ const Template: StoryFn<SkillTitleProps> = (args) => <SkillTitle {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
-  text: 'Игра на барабанах',
+  title: 'Игра на барабанах',
 };
 
 export const LongTitle = Template.bind({});
 LongTitle.args = {
-  text: 'Игра на барабанах с элементами импровизации и сложными ритмами',
+  title: 'Игра на барабанах с элементами импровизации и сложными ритмами',
 };
 // Добавляем декоратор, который ограничивает ширину контейнера
 LongTitle.decorators = [
