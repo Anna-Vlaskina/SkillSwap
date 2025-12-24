@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ dottedIndices = [] }) => {
         <Link to="/" className={styles.logo_link} aria-label="Главная страница SkillSwap">
           <Logo text="SkillSwap" />
         </Link>
-        <span className="copyRight" aria-label="Авторские права SkillSwap 2025">
+        <span className={styles.copyRight} aria-label="Авторские права SkillSwap 2025">
           SkillSwap - 2025
         </span>
       </div>

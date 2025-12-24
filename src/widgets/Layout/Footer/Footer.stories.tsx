@@ -1,4 +1,3 @@
-// Footer.stories.tsx - с декораторами
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 import { Footer } from './Footer';
