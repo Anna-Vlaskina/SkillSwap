@@ -16,21 +16,21 @@ type Story = StoryObj<UserMetaProps>;
 export const Default: Story = {
   args: {
     city: 'Санкт-Петербург',
-    age: 34,
+    ageText: '34 года',
   },
 };
 
 export const AnotherCity: Story = {
   args: {
     city: 'Казань',
-    age: 21,
+    ageText: '21 год',
   },
 };
 
 export const CustomSeparator: Story = {
   args: {
     city: 'Москва',
-    age: 45,
+    ageText: '45 лет',
     separator: ' — ',
   },
 };

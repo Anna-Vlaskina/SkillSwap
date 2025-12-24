@@ -2,7 +2,7 @@ export type UserMetaSize = 'sm'
 
 export interface UserMetaProps {
   city: string;
-  age: number;
+  ageText: string;
   size?: UserMetaSize
   className?: string;
   separator?: string;
