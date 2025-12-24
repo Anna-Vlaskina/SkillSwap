@@ -20,9 +20,12 @@ const Toaster: FC<ToasterProps> = ({
   position = 'top-right',
   className,
 }) => {
+  const positionClass =
+  styles[`position_${position}`] ?? styles['position_top-right'];
+
   const rootClassName = [
     styles.root,
-    styles[`position_${position}`],
+    positionClass,
     className,
   ]
     .filter(Boolean)
