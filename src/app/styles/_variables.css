@@ -37,12 +37,8 @@
   --tag-health-color: #e9f7e7;
   --tag-another-color: #e8ecf7; /* Тэг+  */
 
-      /* цвета */
-    --text-color: #253017;
-    --caption-color: #69735D;
-    --color-focus: #4d90fe;
-
-  /* радиусы скругления */
-  --radius-s: 4px;
-
+  /* цвета */
+  --text-color: #253017;
+  --caption-color: #69735d;
+  --color-focus: #4d90fe;
 }
