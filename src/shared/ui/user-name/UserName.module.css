@@ -1,0 +1,18 @@
+.root {
+  color: var(--text-color);
+  line-height: var(--line-height-body);
+}
+
+.size-sm {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-text);
+  font-family: var(--font-family-text);
+  letter-spacing: -1.1%;
+}
+
+.size-lg {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-subheading);
+  font-family: var(--font-family-open-sans);
+  letter-spacing: 2%;
+}

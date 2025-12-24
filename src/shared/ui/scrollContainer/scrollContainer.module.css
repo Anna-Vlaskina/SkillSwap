@@ -1,0 +1,55 @@
+.scrollsite {
+  /* Скролл для всего сайта */
+  --scroll-color-rgb: 186, 189, 182;
+  --scroll-color-hex: #babdb6;
+  --variant-width: var(--scrollbar-width, 8px);
+}
+
+.scrollmenu {
+  /* Скролл для менюшек */
+  --scroll-color-rgb: 228, 232, 223;
+  --scroll-color-hex: #e4e8df;
+  --variant-width: var(--scrollbar-width, 4px);
+}
+
+.scroll {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.scroll::-webkit-scrollbar {
+  display: block;
+  width: var(
+    --scrollbar-width,
+    var(--variant-width, 8px)
+  ); /* 
+    1) Ищем значение --scrollbar-width (из инлайнового стиля React) 
+    2) Так как его там нет, берём значение из --variant-width, и ширина меняется в зависимости от того, где используется скролл
+    */
+}
+
+.scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+  border-radius: 8px;
+  transition: background-color 0.8s ease-in-out;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--scroll-color-rgb), 0); /* Не получится вписать значение цвета, статичный цвет имеет приоритет перед переменной, и скролл не будет меняться */
+  background-clip: padding-box; /* Создаёт отступы (эффект порящего скролла) */
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  transition: background-color 0.8s ease-in-out;
+}
+
+/* ЛОГИКА ПОЯВЛЕНИЯ */
+
+.scroll:hover::-webkit-scrollbar-thumb,
+.alwaysShow::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--scroll-color-rgb, 128, 128, 128), 1);
+}
+
+.scroll:hover::-webkit-scrollbar-track,
+.alwaysShow::-webkit-scrollbar-track {
+  background-color: #ffffff;
+}

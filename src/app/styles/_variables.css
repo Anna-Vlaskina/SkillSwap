@@ -2,6 +2,7 @@
   /* шрифты */
   --font-family-text: 'Roboto', 'Segoe UI', arial, sans-serif;
   --font-family-title: 'Jost', 'Segoe UI', arial, sans-serif;
+  --font-family-open-sans: 'Open Sans', 'Segoe UI', arial, sans-serif;
 
   /* размер шрифтов */
   --font-size-title: 32px;
@@ -19,6 +20,7 @@
   /* вес шрифта */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
   /* Цвет отключенных элементов */
   --color-disabled: #e4e8df;
