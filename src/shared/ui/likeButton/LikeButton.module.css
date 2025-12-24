@@ -17,7 +17,8 @@
 }
 
 .like:focus-visible {
-  outline: none;
+  outline: 2px solid var(--focus-color, #508826);
+  outline-offset: 2px;
 }
 
 .like:disabled {

@@ -19,4 +19,6 @@ export interface LikeButtonProps {
   showCount?: boolean;
   /** Количество лайков */
   count?: number;
+  /** Останавливать всплытие события click */
+  stopPropagation?: boolean;
 }

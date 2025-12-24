@@ -16,17 +16,15 @@ const LikeButton: FC<LikeButtonProps> = ({
   size = 'sm'
 }) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      if (!disabled && onToggle) {
-        onToggle();
+    if ((e.key === ' ' || e.key === 'Enter') && !disabled && onToggle) {
+      if (e.key === ' ') {
+        e.preventDefault(); // Предотвращаем скролл только для Space
       }
+      onToggle();
     }
   };
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleClick = () => {
     if (!disabled && onToggle) {
       onToggle();
     }
