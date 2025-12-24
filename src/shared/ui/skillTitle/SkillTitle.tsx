@@ -3,15 +3,15 @@ import { SkillTitleProps } from './type';
 import styles from './SkillTitle.module.css';
 
 export const SkillTitle: React.FC<SkillTitleProps> = ({ 
-  text, 
+  title, 
   className = '' 
 }) => {
   return (
     <h3 
       className={`${styles.skillTitle} ${className}`}
-      title={text} 
+      title={title} 
     >
-      {text}
+      {title}
     </h3>
   );
 };
