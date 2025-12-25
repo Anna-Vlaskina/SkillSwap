@@ -1,0 +1,44 @@
+.like {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-color, #253017);
+}
+
+.is_active {
+  color: var(--accent-color, #abd27a);
+}
+
+.like:focus-visible {
+  outline: 2px solid var(--focus-color, #508826);
+  outline-offset: 2px;
+}
+
+.like:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  color: var(--color-disabled, #e4e8df);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.count {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--caption-color, #69735D);
+  user-select: none;
+  min-width: 20px;
+  text-align: center;
+  font-family: var(--font-family-text, 'Roboto', sans-serif);
+}
