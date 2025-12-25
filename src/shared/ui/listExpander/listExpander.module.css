@@ -1,0 +1,12 @@
+.expanderButton {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+
+    background: inherit;
+}
+
+.iconContainer {
+    width: 24px;
+}

@@ -195,3 +195,8 @@ span, label {
   z-index: 2;
 }
 
+.cityContainer {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+}

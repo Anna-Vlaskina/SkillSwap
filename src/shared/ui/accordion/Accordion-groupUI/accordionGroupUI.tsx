@@ -22,6 +22,7 @@ export const AccordionGroupUI = ({
   // Функция для переключения аккордеона
   const toggle = (id: string) => {
     setOpenId(prev => (prev === id ? null : id));
+    console.log(checkedItemsMap)
   };
 
   return <>
