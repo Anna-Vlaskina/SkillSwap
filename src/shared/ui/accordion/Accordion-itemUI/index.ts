@@ -1,1 +1,1 @@
-export { AccordionItemUI } from './accordionItemUI';
+export { CheckBoxItemUI as AccordionItemUI } from './accordionItemUI';

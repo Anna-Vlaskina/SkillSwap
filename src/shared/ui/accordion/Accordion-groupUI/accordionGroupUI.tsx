@@ -2,11 +2,11 @@
 // с возможностью выбора элементов внутри каждого аккордеона.
 
 import { useState } from 'react';
-import { AccordionComponentUI } from '../AccordioComponentUI';
 import { AccordionUI } from '../Accordion';
-import styles from './accordionGroupUI.module.css';
+import styles from './accordionGroup.module.css';
 import { CheckBoxUI } from '../../checkbox';
 import { IAccordionGroupUI } from './types';
+import { CheckBoxComponentUI } from '../../checkbox/CheckBoxComponentUI';
 
 
 export const AccordionGroupUI = ({
@@ -43,7 +43,7 @@ export const AccordionGroupUI = ({
               labelText={item.labelText}
               icon={iconAccordion}
             >
-              <AccordionComponentUI
+              <CheckBoxComponentUI
                 icon={iconCheckBoxItemAccordion}
                 array={item.items}
                 checkedItems={checkedItemsMap[item.labelId] || {}}

@@ -1,25 +1,24 @@
-import * as RadioGroup from '@radix-ui/react-radio-group';
+import { typeArray } from '../filter/filter';
+import { RadioItemUI } from './radio-item/Radio';
 import styles from './styles.module.css';
-import RadioItemUI from './Radio-itemUI/radioItemUI';
-import { typeArray } from '../../../../data/data';
 
 interface IRadioComponentUI {
-  array: typeArray,
+  array: typeArray;
 }
 
 const RadioComponentUI = ({ array }: IRadioComponentUI) => {
   return (
-    <RadioGroup.Root
-      className={styles.radioGroup}
-    >
-      {array.map((item, index) =>
+    <div className={styles.radioGroup}>
+      {array.map((item, index) => (
         <RadioItemUI
           key={index}
           title={item.title}
           value={item.value}
-          name={item.name} />)}
-    </RadioGroup.Root>
+          name={item.name}
+        />
+      ))}
+    </div>
   );
-}
+};
 
-export default RadioComponentUI
+export default RadioComponentUI;
