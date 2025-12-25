@@ -7,12 +7,13 @@ export interface ButtonConfig {
     color?: string;
     'aria-label'?: string;
     className?: string;
+    type?: 'button' | 'submit' | 'reset';
+    style?: React.CSSProperties;
   }
   
   export interface ActionButtonsProps {
     leftButton: ButtonConfig;
     rightButton: ButtonConfig;
-    align?: 'left' | 'center' | 'right' | 'space-between';
     className?: string;
     gap?: string;
     width?: string;

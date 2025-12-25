@@ -1,7 +1,7 @@
 import React from 'react';
 import {Select} from '../../../ui/select';
 import {MonthYearSelectorProps} from './types';
-import styles from './monthYearSelector.module.css'
+import styles from './MonthYearSelector.module.css'
 
 export const MonthYearSelector: React.FC<MonthYearSelectorProps> = ({
     month,
@@ -10,6 +10,9 @@ export const MonthYearSelector: React.FC<MonthYearSelectorProps> = ({
     onYearChange,
     className = '',
 }) => {
+
+    const safeMonth = month ?? 1;
+    const safeYear = year ?? new Date().getFullYear();
 
     const months = [
         { value: 1, label: 'Январь'},
@@ -39,7 +42,7 @@ export const MonthYearSelector: React.FC<MonthYearSelectorProps> = ({
         aria-label='Выбор месяца и года'
         >
             <Select 
-            value={month}
+            value={safeMonth}
             options={months}
             onChange={(value) => onMonthChange(value as number)}
             className={styles.select}
@@ -47,7 +50,7 @@ export const MonthYearSelector: React.FC<MonthYearSelectorProps> = ({
             />
 
             <Select 
-            value={year}
+            value={safeYear}
             options={years}
             onChange={(value) => onYearChange(value as number)}
             className={styles.select}

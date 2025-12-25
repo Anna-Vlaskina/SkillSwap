@@ -1,11 +1,11 @@
-// ActionsButtons.stories.tsx
+// ActionButtons.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
-import { ActionsButtons } from './ActionButtons';
+import { ActionButtons } from './ActionButtons';
 import type { ButtonConfig } from './types';
 
-const meta: Meta<typeof ActionsButtons> = {
+const meta: Meta<typeof ActionButtons> = {
   title: 'Components/ActionsButtons',
-  component: ActionsButtons,
+  component: ActionButtons,
   tags: ['autodocs'],
   argTypes: {
     leftButton: {
@@ -24,10 +24,10 @@ const meta: Meta<typeof ActionsButtons> = {
   parameters: {
     layout: 'centered',
   },
-} satisfies Meta<typeof ActionsButtons>;
+} satisfies Meta<typeof ActionButtons>;
 
 export default meta;
-type Story = StoryObj<typeof ActionsButtons>;
+type Story = StoryObj<typeof ActionButtons>;
 
 // Базовые конфигурации кнопок для повторного использования
 const defaultLeftButton: ButtonConfig = {
