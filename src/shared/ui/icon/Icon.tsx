@@ -22,7 +22,8 @@ export const Icon: React.FC<IconProps> = ({
     size = 24,
     color = 'currentColor',
     className = '',
-    style, 
+    style,
+    onClick, 
     ...props
 }) => {
     const calculatedSize = useMemo(() => {
@@ -52,6 +53,7 @@ export const Icon: React.FC<IconProps> = ({
             style={iconStyle}
             width={calculatedSize}
             height={calculatedSize}
+            onClick={onClick}
             {...props}
         />
     );

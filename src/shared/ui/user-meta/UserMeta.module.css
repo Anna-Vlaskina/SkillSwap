@@ -1,0 +1,13 @@
+.meta {
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-family: var(--font-family-text, sans-serif);
+  letter-spacing: 0.02em;
+}
+
+.sm {
+  font-size: var(--font-size-caption, 12px);
+  line-height: var(--line-caption, 16px);
+}
+
+

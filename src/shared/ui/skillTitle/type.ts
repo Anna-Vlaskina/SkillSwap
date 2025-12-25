@@ -1,6 +1,6 @@
 export interface SkillTitleProps {
   /** Текст названия навыка (обязательный) */
-  text: string;
+  title: string;
   /** Дополнительные CSS-классы (опционально) */
   className?: string;
 }
