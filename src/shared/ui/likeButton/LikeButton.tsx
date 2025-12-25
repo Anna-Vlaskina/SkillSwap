@@ -13,7 +13,8 @@ const LikeButton: FC<LikeButtonProps> = ({
   colorChecked,
   showCount = false,
   count = 0,
-  size = 'sm'
+  size = 'sm',
+  stopPropagation = true
 }) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     if ((e.key === ' ' || e.key === 'Enter') && !disabled && onToggle) {
@@ -24,7 +25,12 @@ const LikeButton: FC<LikeButtonProps> = ({
     }
   };
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Останавливаем всплытие по умолчанию (можно отключить через пропс)
+    if (stopPropagation) {
+      e.stopPropagation();
+    }
+    
     if (!disabled && onToggle) {
       onToggle();
     }
