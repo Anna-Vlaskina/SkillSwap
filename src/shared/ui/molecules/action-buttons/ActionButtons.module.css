@@ -1,5 +1,75 @@
+/* Базовый контейнер */
 .container {
     display: flex;
+    width: 100%;
+  }
+  
+  /* Варианты расположения */
+  .layout-horizontal {
+    flex-direction: row;
+  }
+  
+  .layout-vertical {
+    flex-direction: column;
+  }
+  
+  .layout-reverse {
+    flex-direction: row-reverse;
+  }
+  
+  /* Вертикальное выравнивание */
+  .align-start {
+    align-items: flex-start;
+  }
+  
+  .align-center {
+    align-items: center;
+  }
+  
+  .align-end {
+    align-items: flex-end;
+  }
+  
+  .align-stretch {
+    align-items: stretch;
+  }
+  
+  /* Горизонтальное распределение */
+  .justify-start {
+    justify-content: flex-start;
+  }
+  
+  .justify-center {
+    justify-content: center;
+  }
+  
+  .justify-end {
+    justify-content: flex-end;
+  }
+  
+  .justify-space-between {
     justify-content: space-between;
-    flex-wrap: wrap;
-    }
+  }
+  
+  .justify-space-around {
+    justify-content: space-around;
+  }
+  
+  /* Предопределенные отступы */
+  
+  .gap-sm {
+    gap: 8px;
+  }
+  
+  .gap-md {
+    gap: 12px;
+  }
+  
+  .gap-lg {
+    gap: 20px;
+  }
+  
+  /* Для вертикального layout кнопки занимают всю ширину */
+  .layout-vertical button {
+    width: 100%;
+  }
