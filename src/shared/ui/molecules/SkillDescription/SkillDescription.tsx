@@ -1,7 +1,7 @@
 import clsx from "clsx";
 
 import { CardDescription } from "../../cardDescription";
-import { SkillCategories } from "../../SkillCategories";
+import { SkillCategoriesUI } from "../../skillCategories";
 import { SkillTitle } from "../../skillTitle";
 
 import type { SkillDescriptionProps } from "./SkillDescription.types"
