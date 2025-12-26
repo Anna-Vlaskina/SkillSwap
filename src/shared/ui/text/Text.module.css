@@ -1,0 +1,30 @@
+.text {
+  margin: 0;
+  font-family: var(--font-family-base);
+}
+
+.lead { font-size: var(--font-size-lead, 1.25rem); }
+.body { font-size: var(--font-size-body, 1rem); }
+.small { font-size: var(--font-size-small, 0.875rem); }
+.caption { font-size: var(--font-size-caption, 0.75rem); }
+
+.normal { font-weight: 400; }
+.medium { font-weight: 500; }
+.bold { font-weight: 700; }
+
+.left { text-align: left; }
+.center { text-align: center; }
+.right { text-align: right; }
+.justify { text-align: justify; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
