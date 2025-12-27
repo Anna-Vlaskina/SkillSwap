@@ -4,59 +4,7 @@
     width: 100%;
   }
   
-  /* Варианты расположения */
-  .layout-horizontal {
-    flex-direction: row;
-  }
-  
-  .layout-vertical {
-    flex-direction: column;
-  }
-  
-  .layout-reverse {
-    flex-direction: row-reverse;
-  }
-  
-  /* Вертикальное выравнивание */
-  .align-start {
-    align-items: flex-start;
-  }
-  
-  .align-center {
-    align-items: center;
-  }
-  
-  .align-end {
-    align-items: flex-end;
-  }
-  
-  .align-stretch {
-    align-items: stretch;
-  }
-  
-  /* Горизонтальное распределение */
-  .justify-start {
-    justify-content: flex-start;
-  }
-  
-  .justify-center {
-    justify-content: center;
-  }
-  
-  .justify-end {
-    justify-content: flex-end;
-  }
-  
-  .justify-space-between {
-    justify-content: space-between;
-  }
-  
-  .justify-space-around {
-    justify-content: space-around;
-  }
-  
-  /* Предопределенные отступы */
-  
+  /* Предопределенные отступы (только для строковых значений) */
   .gap-sm {
     gap: 8px;
   }
@@ -70,6 +18,6 @@
   }
   
   /* Для вертикального layout кнопки занимают всю ширину */
-  .layout-vertical button {
+  .verticalButton {
     width: 100%;
   }

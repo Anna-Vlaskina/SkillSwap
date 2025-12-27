@@ -4,76 +4,127 @@ import { ActionButtonsProps } from './types';
 import styles from './ActionButtons.module.css';
 
 export const ActionButtons: React.FC<ActionButtonsProps> = ({
-    leftButton,
+  leftButton,
   rightButton,
   layout = 'horizontal',
   gap = 'md',
   align = 'stretch',
   justify = 'space-between',
   className,
-
 }) => {
+  // УБИРАЕМ JS-перестановку кнопок! Используем только CSS для reverse
+  const isVertical = layout === 'vertical';
+  
+  // Определяем, нужно ли менять оси для вертикального layout
+  // Для vertical: justify-content работает по вертикали, align-items по горизонтали
+  const flexDirection = layout === 'reverse' ? 'row-reverse' : 
+                       layout === 'vertical' ? 'column' : 'row';
 
-    // Определяем порядок кнопок в зависимости от layout
-  const [firstButton, secondButton] = layout === 'reverse' 
-  ? [rightButton, leftButton]   // Обратный порядок
-  : [leftButton, rightButton];  // Стандартный порядок
+  // Собираем стили для контейнера
+  const containerStyle: React.CSSProperties = {
+    display: 'flex',
+    width: '100%',
+    flexDirection,
+    gap: typeof gap === 'string' ? undefined : gap, // Числовой gap в инлайн-стили
+  };
 
-// Функция для создания стилей кнопки
-const getButtonStyle = (config: ButtonConfig) => ({
-  minWidth: config.minWidth,
-  maxWidth: config.maxWidth,
-  flex: config.flex,
-});
+  // Добавляем CSS классы для выравнивания
+  const containerClasses = [
+    styles.container,
+    typeof gap === 'string' && styles[`gap-${gap}`], // Строковый gap через CSS классы
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-// Применяем стили к кнопкам
-const firstStyle = getButtonStyle(firstButton);
-const secondStyle = getButtonStyle(secondButton);
+  // Для vertical layout меняем логику выравнивания
+  let alignItems = align;
+  let justifyContent = justify;
+  
+  if (isVertical) {
+    // В vertical режиме:
+    // - align-items работает по горизонтали (но обычно хотим stretch для полной ширины)
+    // - justify-content работает по вертикали
+    // Для упрощения: игнорируем justify в vertical режиме, т.к. обычно нужно только сверху вниз
+    alignItems = align;
+    // justify-content оставляем как есть, но понимаем, что он работает по вертикали
+  }
 
-// Собираем CSS классы для контейнера
-const containerClasses = [
-  styles.container,
-  styles[`layout-${layout}`],
-  styles[`align-${align}`],
-  styles[`justify-${justify}`],
-  styles[`gap-${gap}`],
-  className,
-]
-  .filter(Boolean)
-  .join(' ');
+  // Применяем выравнивание через инлайн-стили для гибкости
+  Object.assign(containerStyle, {
+    alignItems: getAlignValue(alignItems),
+    justifyContent: getJustifyValue(justifyContent),
+  });
 
-// Проверяем вертикальный ли layout
-const isVertical = layout === 'vertical';
+  // Стили для кнопок
+  const leftButtonStyle = {
+    minWidth: leftButton.minWidth,
+    maxWidth: leftButton.maxWidth,
+    flex: leftButton.flex,
+  };
 
-    return (
-        <div 
+  const rightButtonStyle = {
+    minWidth: rightButton.minWidth,
+    maxWidth: rightButton.maxWidth,
+    flex: rightButton.flex,
+  };
+
+  // Для вертикального layout кнопки должны быть на всю ширину
+  const verticalClass = isVertical ? styles.verticalButton : '';
+
+  return (
+    <div 
       className={containerClasses}
+      style={containerStyle}
       role="group"
       aria-label="Группа кнопок действий"
     >
-            <ButtonUI
-        label={firstButton.text}
-        onClick={firstButton.onClick}
-        variant={firstButton.variant || 'outlined'}
-        icon={firstButton.icon}
-        iconPosition={firstButton.iconPosition}
-        fullWidth={isVertical || firstButton.fullWidth}
-        disabled={firstButton.disabled}
-        className={firstButton.className}
-        style={firstStyle}
+      {/* ВАЖНО: кнопки всегда в порядке left, right. Reverse делается через CSS! */}
+      <ButtonUI
+        label={leftButton.label}
+        onClick={leftButton.onClick}
+        variant={leftButton.variant || 'outlined'}
+        icon={leftButton.icon}
+        iconPosition={leftButton.iconPosition}
+        fullWidth={isVertical || leftButton.fullWidth}
+        disabled={leftButton.disabled}
+        className={`${leftButton.className || ''} ${verticalClass}`}
+        style={leftButtonStyle}
       />
       
       <ButtonUI
-        label={secondButton.text}
-        onClick={secondButton.onClick}
-        variant={secondButton.variant || 'outlined'}
-        icon={secondButton.icon}
-        iconPosition={secondButton.iconPosition}
-        fullWidth={isVertical || secondButton.fullWidth}
-        disabled={secondButton.disabled}
-        className={secondButton.className}
-        style={secondStyle}
+        label={rightButton.label}
+        onClick={rightButton.onClick}
+        variant={rightButton.variant || 'outlined'}
+        icon={rightButton.icon}
+        iconPosition={rightButton.iconPosition}
+        fullWidth={isVertical || rightButton.fullWidth}
+        disabled={rightButton.disabled}
+        className={`${rightButton.className || ''} ${verticalClass}`}
+        style={rightButtonStyle}
       />
-        </div>
-    )
+    </div>
+  );
+};
+
+// Вспомогательные функции для преобразования значений
+function getAlignValue(align: string): string {
+  switch(align) {
+    case 'start': return 'flex-start';
+    case 'end': return 'flex-end';
+    case 'center': return 'center';
+    case 'stretch': return 'stretch';
+    default: return 'stretch';
+  }
+}
+
+function getJustifyValue(justify: string): string {
+  switch(justify) {
+    case 'start': return 'flex-start';
+    case 'end': return 'flex-end';
+    case 'center': return 'center';
+    case 'space-between': return 'space-between';
+    case 'space-around': return 'space-around';
+    default: return 'space-between';
+  }
 }
