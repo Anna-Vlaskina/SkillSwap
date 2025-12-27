@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckBoxComponentUI } from '../checkbox/CheckBoxComponentUI';
-import { iconCheckBoxAccordion, iconAccordion, ICheckBoxItem, cityArray } from '../filter/_data';
+import { iconCheckBoxAccordion, iconAccordion, ICheckBoxItem } from '../filter/_data';
 import { ListExpander } from '../listExpander';
 import styles from './cityGroup.module.css';
 
@@ -21,7 +21,6 @@ export const CityGroupUI = ({ array }: ICityGroup<ICheckBoxItem>) => {
         checkedItems={checkedItems}
         onChange={onChange}
       />
-      <ListExpander icon={iconAccordion} text="Все города" />
     </div>
   );
 };

@@ -1,3 +1,5 @@
+import data from '../../../../public/db/skills.json'
+
 // svg
 
 export const iconCheckBoxAccordion = (
@@ -158,7 +160,7 @@ export const accordionArray: IAccordionArray[] = [
 
 // cityCheckBox
 
-export const cityArray = [
+export const cityArray: ICheckBoxItem[] = [
   {
     label: 'Москва',
     value: 'moscow'

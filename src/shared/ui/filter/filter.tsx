@@ -29,7 +29,7 @@ const FilterUI = () => {
             iconCheckBoxAccordion={iconCheckBoxAccordion}
             iconCheckBoxItemAccordion={iconCheckBoxItemAccordion}
           />
-          <ListExpander icon={iconAccordion} text="Все категории" />
+          <ListExpander icon={iconAccordion} text="Все категории" colorText="green" />
         </section>
         <section>
           <h3 className={styles.subTitle}>Пол автора</h3>
@@ -38,6 +38,7 @@ const FilterUI = () => {
         <section className={styles.citySection}>
           <h3 className={styles.subTitle}>Город</h3>
           <CityGroupUI array={cityArray} />
+          <ListExpander icon={iconAccordion} text="Все города" colorText="green" />
         </section>
       </div>
     </>
