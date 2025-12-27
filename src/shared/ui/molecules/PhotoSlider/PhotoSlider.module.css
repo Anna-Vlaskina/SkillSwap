@@ -1,0 +1,111 @@
+/* layout */
+
+.slider {
+  display: flex;
+  gap: 24px;
+}
+
+.main {
+  position: relative;
+  width: 324px;
+  height: 324px;
+}
+
+/* main image */
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* arrows */
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  color: var(--caption-color, #69735d);
+  background-color: var(--color-disabled, #e4e8df);
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.arrowPrev {
+  left: 16px;
+}
+
+.arrowNext {
+  right: 16px;
+}
+
+.arrowDisabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.arrowIconPrev {
+  transform: rotate(180deg);
+}
+
+/* thumbs */
+
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* thumb item */
+
+.thumbButton {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.thumbButton:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.activeThumb {
+  outline: none;
+}
+
+/* overlay */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  background: rgb(255 255 255 / 50%);
+  border-radius: 12px;
+  pointer-events: none;
+}
