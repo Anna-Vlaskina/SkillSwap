@@ -1,4 +1,4 @@
-import FilterUI from '@/shared/ui/filter/filter';
+import FilterUI from '@/features/filter/ui/filter';
 
 export default function App() {
   return (

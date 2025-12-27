@@ -1,18 +1,9 @@
-import { AccordionGroupUI } from '../accordion/Accordion-groupUI';
-// import { CheckBoxComponentUI } from '../checkbox/CheckBoxComponentUI';
-import { CityGroupUI } from '../city-group/cityGroup';
-import { ListExpander } from '../listExpander/listExpander';
-import RadioComponentUI from '../radio/radioComponentUI';
-import {
-  GenderRadioArray,
-  LearnRadioArray,
-  accordionArray,
-  cityArray,
-  // cityArray,
-  iconAccordion,
-  iconCheckBoxAccordion,
-  iconCheckBoxItemAccordion,
-} from './_data';
+
+import { AccordionGroupUI } from '@/widgets/Accordion/Accordion-groupUI';
+import { CityGroupUI } from '@/shared/ui/city-group';
+import { ListExpander } from '@/shared/ui/listExpander';
+import RadioComponentUI from '@/widgets/Radio/radioComponentUI';
+import { LearnRadioArray, accordionArray, iconAccordion, iconCheckBoxAccordion, iconCheckBoxItemAccordion, GenderRadioArray, cityArray } from '../data/_data';
 import styles from './filter.module.css';
 
 const FilterUI = () => {

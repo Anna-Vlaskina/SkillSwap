@@ -3,7 +3,6 @@ import { IRadioItemUI } from './types';
 
 export const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioItemUI) => (
   <label className={styles.radioItemContainer}>
-
     <input
       type="radio"
       name={name}
@@ -17,6 +16,6 @@ export const RadioItemUI = ({ title, value, name, checked, onChange }: IRadioIte
       <span className={styles.radioItemActive} />
     </div>
 
-    <span className={styles.radioItemTitle}>{title}</span>
+    <span className={styles.radioItemTitle}>{title && title}</span>
   </label>
 );

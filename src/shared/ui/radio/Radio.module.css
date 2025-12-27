@@ -32,6 +32,8 @@
   align-items: center;
   gap: var(--gap-radio-item-container);
   width: 100%;
+
+  cursor: pointer;
 }
 
 .radioItem {

@@ -1,1 +1,0 @@
-export { CheckBoxComponentUI as AccordionComponentUI } from './accordionCompoonentUI';

@@ -1,9 +1,9 @@
-import { typeArray } from '../filter/filter';
-import { RadioItemUI } from './radio-item/Radio';
+import { RadioItemUI } from '@/shared/ui/radio/Radio';
 import styles from './styles.module.css';
+import { typeRadioArray } from '@/features/filter/data/_data';
 
 interface IRadioComponentUI {
-  array: typeArray;
+  array: typeRadioArray;
 }
 
 const RadioComponentUI = ({ array }: IRadioComponentUI) => {

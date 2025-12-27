@@ -1,1 +1,0 @@
-export { CheckBoxItemUI as AccordionItemUI } from './checkboxItemUI';

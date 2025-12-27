@@ -1,21 +1,20 @@
 import { useState } from 'react';
-import { CheckBoxComponentUI } from '../checkbox/CheckBoxComponentUI';
-import { iconCheckBoxAccordion, iconAccordion, ICheckBoxItem } from '../filter/_data';
-import { ListExpander } from '../listExpander';
+import { AccordionGroup } from '../../../widgets/Accordion/AccordionGroup/AccordionGroup';
 import styles from './cityGroup.module.css';
+import { IAccordionItem, iconCheckBoxAccordion } from '@/features/filter/data/_data';
 
 export interface ICityGroup<T> {
   array: Array<T>;
 }
 
-export const CityGroupUI = ({ array }: ICityGroup<ICheckBoxItem>) => {
+export const CityGroupUI = ({ array }: ICityGroup<IAccordionItem>) => {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const onChange = (value: string, checked: boolean) => {
     setCheckedItems(prev => ({ ...prev, [value]: checked }));
   };
   return (
     <div className={styles.cityContainer}>
-      <CheckBoxComponentUI
+      <AccordionGroup
         array={array}
         icon={iconCheckBoxAccordion}
         checkedItems={checkedItems}
