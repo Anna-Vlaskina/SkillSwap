@@ -19,4 +19,12 @@ export interface HeadingProps {
   
   /** ID для anchor ссылок */
   id?: string;
+
+  fontWeight?: 'normal' | 'medium' |'semibold' | 'bold';
+
+  'aria-label'?: string;
+
+  role?: string;
+
+  onClick:() => void;
 }

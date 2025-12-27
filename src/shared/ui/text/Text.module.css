@@ -3,10 +3,10 @@
   font-family: var(--font-family-base);
 }
 
-.lead { font-size: var(--font-size-lead, 1.25rem); }
-.body { font-size: var(--font-size-body, 1rem); }
-.small { font-size: var(--font-size-small, 0.875rem); }
-.caption { font-size: var(--font-size-caption, 0.75rem); }
+.lead { font-size: var(--font-size-subheading, 20px); }
+.body { font-size: var(--font-size-text, 16px); }
+.small { font-size: var(--font-size-small, 14px); }
+.caption { font-size: var(--font-size-caption, 12px); }
 
 .normal { font-weight: 400; }
 .medium { font-weight: 500; }

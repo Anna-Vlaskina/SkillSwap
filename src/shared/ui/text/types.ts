@@ -25,4 +25,8 @@ export interface TextProps {
   
   /** Дополнительные классы */
   className?: string;
+
+  'aria-label'?: string;
+
+  onClick?:() => void;
 }

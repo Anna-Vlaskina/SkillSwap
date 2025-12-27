@@ -23,7 +23,7 @@ export const Text: React.FC<TextProps> = ({
     truncate ? styles.truncate : "",
     isLineClamp ? styles.lineClamp : "",
     className
-  ].filter(Boolean).join("");
+  ].filter(Boolean).join(" ");
 
   const inlineStyles: React.CSSProperties = {
     color: color,

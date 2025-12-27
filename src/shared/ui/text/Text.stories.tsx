@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: '',
+    children: 'Текст',
     color: '#000000',
     as: 'p',
     variant: 'caption',
