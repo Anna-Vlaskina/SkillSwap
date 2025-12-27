@@ -7,30 +7,28 @@ const meta: Meta<UserMetaProps> = {
   component: UserMeta,
   args: {
     size: 'sm',
+    city: 'Moscow',
+    age: 28,
+    separator: ', ',
   },
 };
 
 export default meta;
 type Story = StoryObj<UserMetaProps>;
 
-export const Default: Story = {
-  args: {
-    city: 'Санкт-Петербург',
-    ageText: '34 года',
-  },
-};
+export const Default: Story = {};
 
 export const AnotherCity: Story = {
   args: {
-    city: 'Казань',
-    ageText: '21 год',
+    city: 'Saint Petersburg',
+    age: 21,
   },
 };
 
 export const CustomSeparator: Story = {
   args: {
-    city: 'Москва',
-    ageText: '45 лет',
-    separator: ' — ',
+    city: 'Kazan',
+    age: 45,
+    separator: ' | ',
   },
 };
