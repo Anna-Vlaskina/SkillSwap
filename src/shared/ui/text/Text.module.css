@@ -1,6 +1,6 @@
 .text {
   margin: 0;
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-base); 
 }
 
 .lead { font-size: var(--font-size-subheading, 20px); }
