@@ -43,7 +43,7 @@ export const LearnRadioArray = [
   },
 ];
 
-export const GenderRadioArray: typeRadioArray = [
+export const GenderRadioArray: typeRadioArray[] = [
   {
     title: 'Не имеет значения',
     value: 'non',
@@ -61,16 +61,16 @@ export const GenderRadioArray: typeRadioArray = [
   },
 ];
 
-export type typeRadioArray = typeof LearnRadioArray;
+export type typeRadioArray = typeof LearnRadioArray[0];
 
 // accordionData
 
-export interface IAccordionItem {
+export interface IListItem {
   label: string;
   value: string;
 }
 
-export const accordionItemArray: IAccordionItem[] = [
+export const accordionItemArray: IListItem[] = [
   {
     label: 'Рисование и иллюстрация',
     value: 'drawingAndIllustration',
@@ -104,7 +104,8 @@ export const accordionItemArray: IAccordionItem[] = [
     value: 'decorAndDIY',
   },
 ];
-export const accordionItemArray1: IAccordionItem[] = [
+
+export const accordionItemArray1: IListItem[] = [
   {
     label: 'Рисование и иллюстрация',
     value: 'drawingAndIllustration1',
@@ -142,7 +143,7 @@ export const accordionItemArray1: IAccordionItem[] = [
 export interface IAccordionArray {
   labelText: string;
   labelId: string;
-  items: IAccordionItem[];
+  items: IListItem[];
 }
 
 export const accordionArray: IAccordionArray[] = [
@@ -160,7 +161,7 @@ export const accordionArray: IAccordionArray[] = [
 
 // cityCheckBox
 
-export const cityArray: IAccordionItem[] = [
+export const cityArray: IListItem[] = [
   {
     label: 'Москва',
     value: 'moscow'

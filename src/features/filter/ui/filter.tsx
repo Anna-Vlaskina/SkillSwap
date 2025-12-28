@@ -1,20 +1,39 @@
-
-import { AccordionGroupUI } from '@/widgets/Accordion/Accordion-groupUI';
 import { CityGroupUI } from '@/shared/ui/city-group';
 import { ListExpander } from '@/shared/ui/listExpander';
-import RadioComponentUI from '@/widgets/Radio/radioComponentUI';
-import { LearnRadioArray, accordionArray, iconAccordion, iconCheckBoxAccordion, iconCheckBoxItemAccordion, GenderRadioArray, cityArray } from '../data/_data';
+import {
+  LearnRadioArray,
+  accordionArray,
+  iconAccordion,
+  iconCheckBoxAccordion,
+  iconCheckBoxItemAccordion,
+  GenderRadioArray,
+  cityArray,
+  typeRadioArray,
+} from '../data/_data';
 import styles from './filter.module.css';
+import { OptionList } from '@/shared/lib/helpers/optionList';
+import { RadioItemUI } from '@/shared/ui/radio';
+import { AccordionGroup } from '@/widgets/AccordionGroup/accordionGroupUI';
 
 const FilterUI = () => {
   return (
     <>
-      <h2 className={styles.title}>Filter</h2>
+      <h2 className={styles.title}>Фильтры</h2>
       <div className={styles.container}>
-        <RadioComponentUI array={LearnRadioArray} />
+        <div className={styles.radioGroup}>
+          <OptionList<typeRadioArray>
+            array={LearnRadioArray}
+            component={RadioItemUI}
+            mapProps={item => ({
+              title: item.title,
+              value: item.value,
+              name: item.name,
+            })}
+          />
+        </div>
         <section className={styles.selectWrapper}>
           <h3 className={styles.subTitle}>Навыки</h3>
-          <AccordionGroupUI
+          <AccordionGroup
             array={accordionArray}
             iconAccordion={iconAccordion}
             iconCheckBoxAccordion={iconCheckBoxAccordion}
@@ -24,7 +43,17 @@ const FilterUI = () => {
         </section>
         <section>
           <h3 className={styles.subTitle}>Пол автора</h3>
-          <RadioComponentUI array={GenderRadioArray} />
+          <div className={styles.radioGroup}>
+            <OptionList<typeRadioArray>
+              array={GenderRadioArray}
+              component={RadioItemUI}
+              mapProps={item => ({
+                title: item.title,
+                value: item.value,
+                name: item.name,
+              })}
+            />
+          </div>
         </section>
         <section className={styles.citySection}>
           <h3 className={styles.subTitle}>Город</h3>

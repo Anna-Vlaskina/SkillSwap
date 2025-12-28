@@ -1,0 +1,1 @@
+export { AccordionGroup as AccordionGroupUI } from './accordionGroupUI';

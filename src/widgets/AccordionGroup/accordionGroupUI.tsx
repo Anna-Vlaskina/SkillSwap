@@ -2,13 +2,15 @@
 // с возможностью выбора элементов внутри каждого аккордеона.
 
 import { useState } from 'react';
-import { AccordionUI } from '../../../shared/ui/accordion/Accordion';
+import { AccordionUI } from '../../shared/ui/accordion/Accordion';
 import styles from './accordionGroup.module.css';
-import { CheckBoxUI } from '../../../shared/ui/checkbox';
+import { CheckBoxUI } from '../../shared/ui/checkbox';
 import { IAccordionGroupUI } from './types';
-import { AccordionGroup } from '../AccordionGroup/AccordionGroup';
+import { ListItem } from '../List-item';
+import { OptionList } from '@/shared/lib/helpers/optionList';
+import { IListItem } from '@/features/filter/data/_data';
 
-export const AccordionGroupUI = ({
+export const AccordionGroup = ({
   array,
   iconCheckBoxAccordion,
   iconCheckBoxItemAccordion,
@@ -33,12 +35,14 @@ export const AccordionGroupUI = ({
           const isAnyChecked = Object.values(checkedItemsMap[item.labelId] || {}).some(Boolean);
           return (
             <div key={item.labelId} className={styles.accordionsContainer}>
-              <CheckBoxUI
-                icon={iconCheckBoxAccordion}
-                id={item.labelId}
-                checked={isAnyChecked || openId === item.labelId}
-                onChange={() => toggle(item.labelId)}
-              />
+              <div className={styles.checkBoxWrapper}>
+                <CheckBoxUI
+                  icon={iconCheckBoxAccordion}
+                  id={item.labelId}
+                  checked={isAnyChecked || openId === item.labelId}
+                  onChange={() => toggle(item.labelId)}
+                />
+              </div>
               <AccordionUI
                 value={openId === item.labelId ? item.labelId : undefined}
                 onValueChange={val => setOpenId(val || null)}
@@ -46,16 +50,20 @@ export const AccordionGroupUI = ({
                 labelText={item.labelText}
                 icon={iconAccordion}
               >
-                <AccordionGroup
-                  icon={iconCheckBoxItemAccordion}
+                <OptionList<IListItem>
                   array={item.items}
-                  checkedItems={checkedItemsMap[item.labelId] || {}}
-                  onChange={(value, checked) =>
-                    setCheckedItemsMap(prev => ({
-                      ...prev,
-                      [item.labelId]: { ...prev[item.labelId], [value]: checked },
-                    }))
-                  }
+                  component={ListItem}
+                  mapProps={child => ({
+                    checked: !!checkedItemsMap[item.labelId]?.[child.value],
+                    onChange: (checked: boolean) =>
+                      setCheckedItemsMap(prev => ({
+                        ...prev,
+                        [item.labelId]: { ...prev[item.labelId], [child.value]: checked },
+                      })),
+                    icon: iconCheckBoxItemAccordion,
+                    label: child.label,
+                    value: child.value,
+                  })}
                 />
               </AccordionUI>
             </div>

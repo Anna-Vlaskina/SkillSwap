@@ -43,10 +43,19 @@
 
 .accordionRoot {
   width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 }
 
 .accordionItem {
   width: 100%;
+
+  /* display: flex;
+  flex-direction: row; 
+  justify-content: center;
+   align-items: center; */
 }
 
 .trigger {
@@ -54,6 +63,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  height: 100%;
   height: fit-content;
   padding: 0;
   padding-inline-end: var(--accordion-padding-inline, 
@@ -87,6 +97,7 @@
 }
 
 .accordionContent {
+  display: none;
   width: 100%;
   margin-top: var(--accordion-content-margin-top, 
   clamp(
@@ -119,6 +130,7 @@
 }
 
 .accordionContentOpen {
+  display: block;
   max-height: var(--accordion-max-height, 
   clamp(
     300px,

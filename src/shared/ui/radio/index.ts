@@ -1,1 +1,1 @@
-export { RadioItemUI } from './radio-item/Radio';
+export { RadioItemUI } from './Radio';
