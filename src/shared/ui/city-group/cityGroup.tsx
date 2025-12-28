@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import styles from './cityGroup.module.css';
-import { IListItem, iconCheckBoxAccordion } from '@/features/filter/data/_data';
 import { ListItem } from '@/widgets/List-item/listItem';
 import { OptionList } from '@/shared/lib/helpers/optionList';
+import { iconCheckBoxAccordion } from '@/widgets/AccordionGroup/_data/_data';
+import { IListItem } from '@/widgets/List-item/types';
 
 export interface ICityGroup<T> {
   array: Array<T>;

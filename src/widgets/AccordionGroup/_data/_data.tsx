@@ -1,5 +1,3 @@
-import data from '../../../../public/db/skills.json'
-
 // svg
 
 export const iconCheckBoxAccordion = (

@@ -8,7 +8,7 @@ import { CheckBoxUI } from '../../shared/ui/checkbox';
 import { IAccordionGroupUI } from './types';
 import { ListItem } from '../List-item';
 import { OptionList } from '@/shared/lib/helpers/optionList';
-import { IListItem } from '@/features/filter/data/_data';
+import { IListItem } from './_data/_data';
 
 export const AccordionGroup = ({
   array,
