@@ -28,5 +28,6 @@ export interface ActionButtonsProps {
   align?: 'start' | 'center' | 'end' | 'stretch'; // Вертикальное выравнивание
   justify?: 'start' | 'center' | 'end' | 'space-between' | 'space-around'; // Горизонтальное распределение
   
-  className?: string;              // Дополнительные CSS классы для контейнера (опционально)
+  className?: string;     
+  style?: React.CSSProperties ;         // Дополнительные CSS классы для контейнера (опционально)
 }
