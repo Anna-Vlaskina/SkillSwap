@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y } from "swiper/modules";
 
 import "swiper/css"
+import "swiper/css/a11y";
 
 import styles from "./PhotoSlider.module.css"
 import type { PhotoSliderProps } from "./PhotoSlider.types";
@@ -23,30 +24,34 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
   const isBeginning = activeIndex === 0
   const isEnd = activeIndex === images.length - 1
 
-  const handleSwiperInit = (swiper: SwiperClass) => {
+    const handleBeforeInit = (swiper: SwiperClass) => {
     swiperRef.current = swiper;
-    setActiveIndex(swiper.activeIndex)
-  }
+    setActiveIndex(swiper.activeIndex);
+  };
 
   const handleSlideChange = (swiper: SwiperClass) => {
     setActiveIndex(swiper.activeIndex);
   };
 
   const handlePrev = () => {
-    if (!isBeginning) {
-      swiperRef.current?.slidePrev()
-    }
-  }
+    const swiper = swiperRef.current;
+    if (!swiper || swiper.destroyed) return;
+    if (activeIndex <= 0) return;
+    swiper.slidePrev();
+  };
 
   const handleNext = () => {
-    if (!isEnd) {
-      swiperRef.current?.slideNext()
-    }
-  }
+    const swiper = swiperRef.current;
+    if (!swiper || swiper.destroyed) return;
+    if (activeIndex >= images.length - 1) return;
+    swiper.slideNext();
+  };
 
   const handleThumbClick = (index: number) => {
-    swiperRef.current?.slideTo(index)
-  }
+    const swiper = swiperRef.current;
+    if (!swiper || swiper.destroyed) return;
+    swiper.slideTo(index);
+  };
 
   const canNavigate = images.length > 1;
 
@@ -57,10 +62,11 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
     <div className={clsx(styles.slider, className)}>
       <div className={styles.main}>
         <Swiper 
+          className={styles.swiperRoot}
           modules={[A11y]}
           slidesPerView={1}
           allowTouchMove={canNavigate}
-          onSwiper={handleSwiperInit}
+          onBeforeInit={handleBeforeInit}
           onSlideChange={handleSlideChange}
         >
           {images.map((image) => (
