@@ -1,1 +1,1 @@
-export { AccordionGroup as AccordionGroupUI } from './accordionGroupUI';
+export { AccordionGroup as AccordionGroupUI } from './accordionGroup';

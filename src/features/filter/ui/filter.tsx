@@ -13,7 +13,7 @@ import {
 import styles from './filter.module.css';
 import { OptionList } from '@/shared/lib/helpers/optionList';
 import { RadioItemUI } from '@/shared/ui/radio';
-import { AccordionGroup } from '@/widgets/AccordionGroup/accordionGroupUI';
+import { AccordionGroup } from '@/widgets/AccordionGroup/accordionGroup';
 
 const FilterUI = () => {
   return (
