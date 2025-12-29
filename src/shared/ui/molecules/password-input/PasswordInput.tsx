@@ -14,7 +14,6 @@ export const PasswordInputUI: React.FC<PasswordInputProps> = ({
   requirementsText,
   error,
   errorMessage,
-  value,
   placeholder = 'Введите пароль',
   ...restInputProps
 }) => {
@@ -24,45 +23,45 @@ export const PasswordInputUI: React.FC<PasswordInputProps> = ({
   const iconName = isPasswordVisible ? 'eye-slash' : 'eye';
   // Доступность
   const buttonAriaLabel = isPasswordVisible
-    ? toggleButtonAriaLabel?.hide
-    : toggleButtonAriaLabel?.show;
+    ? toggleButtonAriaLabel?.hide || 'Скрыть пароль'
+    : toggleButtonAriaLabel?.show || 'Показать пароль';
 
-  // Текст для foooter и логика ошибки, цвет менсяет и текст, и итпут
-  const currentPassword = value || '';
-  const hasLengthError = currentPassword.length > 8;
-  const hasValidationError = Boolean(error);
-  const hasAnyError = hasValidationError || hasLengthError;
-
-  const shouldShowInputError = hasAnyError;
-
-  const shouldShowTextError = hasAnyError;
-  const footerText = hasValidationError ? errorMessage : requirementsText;
+  // Отображение состояния ошибки
+  const hasError = Boolean(error);
+  const footerText = hasError ? errorMessage : requirementsText;
 
   return (
-    <div className={`${styles.root} ${error ? styles.error : ''}`}>
+    <div className={styles.root}>
       {label && <label className={styles.label}>{label}</label>}
       <Input
         {...restInputProps}
         placeholder={placeholder}
-        error={shouldShowInputError}
+        error={error}
         type={inputType}
         endIcon={
-          // Иконка не отображается, понятия не имею почему, всё правильно написано, проверено 3 раза. Может что-то не вижу эллемнтарное
-          <Icon
-            name={iconName}
+          <button
+            type="button"
             onClick={onToggleVisibility}
             aria-label={buttonAriaLabel}
-            role="button"
-            className={styles.icon}
-            size={20}
-            style={{ cursor: 'pointer' }}
-          />
+            style={{
+              position: 'absolute',
+              // Выставил иконку по макету
+              top: '7px',
+              right: '10px',
+              background: 'transparent',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <Icon name={iconName} />
+          </button>
         }
       />
       {footerText && (
-        <div
-          className={`${styles.footerText} ${shouldShowTextError ? styles.footerWarningtext : ''}`}
-        >
+        <div className={`${styles.footerText} ${hasError ? styles.footerWarningtext : ''}`}>
           {footerText}
         </div>
       )}

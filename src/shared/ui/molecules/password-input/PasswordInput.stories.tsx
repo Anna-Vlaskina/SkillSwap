@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 // 1. Исправлен регистр: файл называется PasswordInput, а не Passwordinput
-import { PasswordInputUI } from './Passwordinput'; 
+import { PasswordInputUI } from './PasswordInput'; 
 import { PasswordInputProps } from './PasswordInput.type';
 
 const meta: Meta<typeof PasswordInputUI> = {

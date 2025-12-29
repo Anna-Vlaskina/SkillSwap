@@ -6,4 +6,6 @@ export interface InputProps {
   disabled?: boolean;
   icon?: React.ReactNode;
   fullWidth?: boolean;
+  type?: 'text' | 'password' | 'email'
+  endIcon?: React.ReactNode
 }
