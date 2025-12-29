@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect} from 'react';
+import React from 'react';
 import { ImageProps } from './types';
 import styles from './image.module.css'
-import defaultFallback from '../../assets/images/error-404.png'
+import defaultFallback from 'src/shared/assets/images/error-404.png'
 
 export const Image: React.FC<ImageProps> = ({
     src,
@@ -13,7 +13,7 @@ export const Image: React.FC<ImageProps> = ({
     aspectRatio,
     loading = 'lazy',
     fallbackSrc = defaultFallback,
-    showSkeleton = true,
+    showSkeleton = false, 
     caption,
     onClick,
     onLoad,
@@ -22,129 +22,95 @@ export const Image: React.FC<ImageProps> = ({
     style,
     'data-testid': testId,
 }) => {
-    const [isLoading, setIsLoading] = useState(true);
-    const [hasError, setHasError] = useState(false);
-    const [currentSrc, setCurrentSrc] = useState(src);
-    const imgRef = useRef<HTMLImageElement>(null);
-
-    useEffect(() => {
-        if (currentSrc !== src) {
-        setIsLoading(true);
-        setHasError(false);
-        setCurrentSrc(src);
-        }
-    }, [src, currentSrc]);
-
-    const handleLoad = () => {
-        setIsLoading(false);
-        onLoad?.();
-    };
+    const imgRef = React.useRef<HTMLImageElement>(null);
 
     const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {
         const img = e.currentTarget;
         
-        // Если есть fallbackSrc и мы еще не пытались его загрузить
         if (fallbackSrc && img.src !== fallbackSrc) {
-          img.src = fallbackSrc;
-          setIsLoading(true);
-          return; // Прерываем обработку ошибки для повторной попытки
+            img.src = fallbackSrc;
         }
         
-        // Если fallback тоже не загрузился или его нет
-        setIsLoading(false);
-        setHasError(true);
-        console.error(`Не удалось загрузить изображение: ${src}`);
         onError?.();
-      };
+    };
 
     // Вычисляем стили для wrapper
-  const wrapperStyle: React.CSSProperties = {
-    width: width,
-    height: height,
-    borderRadius: borderRadius,
-    ...style,
-  };
+    const wrapperStyle: React.CSSProperties = {
+        width: width,
+        height: height,
+        borderRadius: borderRadius,
+        ...style,
+    };
 
-  // Стили для изображения
-  const imgStyle: React.CSSProperties = {
-    objectFit: objectFit,
-    width: aspectRatio ? '100%' : width,
-    height: aspectRatio ? '100%' : height,
-  };
+    // Стили для изображения
+    const imgStyle: React.CSSProperties = {
+        objectFit: objectFit,
+        width: aspectRatio ? '100%' : width,
+        height: aspectRatio ? '100%' : height,
+    };
 
-  // Если задано соотношение сторон, создаем специальный контейнер
-  const renderImage = () => {
-    const imageElement = (
-      <img
-        ref={imgRef}
-        src={currentSrc}
-        alt={alt}
-        loading={loading}
-        className={`${styles.image} ${
-          isLoading ? styles.imageLoading : styles.imageLoaded
-        }`}
-        style={imgStyle}
-        onLoad={handleLoad}
-        onError={handleError}
-        onClick={onClick}
-        role={onClick ? 'button' : 'img'}
-        tabIndex={onClick ? 0 : undefined}
-        aria-label={alt}
-        aria-describedby={caption ? `caption-${testId || 'image'}` : undefined}
-        data-testid={testId}
-      />
+    // Если задано соотношение сторон, создаем специальный контейнер
+    const renderImage = () => {
+        const imageElement = (
+            <img
+                ref={imgRef}
+                src={src}
+                alt={alt}
+                loading={loading}
+                className={`${styles.image} ${styles.imageLoaded}`}
+                style={imgStyle}
+                onLoad={onLoad}
+                onError={handleError}
+                onClick={onClick}
+                role={onClick ? 'button' : 'img'}
+                tabIndex={onClick ? 0 : undefined}
+                aria-label={alt}
+                aria-describedby={caption ? `caption-${testId || 'image'}` : undefined}
+                data-testid={testId}
+            />
+        );
+
+        // Если задано соотношение сторон
+        if (aspectRatio) {
+            const [widthRatio, heightRatio] = aspectRatio.split('/').map(Number);
+            const paddingBottom = `${(heightRatio / widthRatio) * 100}%`;
+
+            return (
+                <div
+                    className={styles.aspectRatioContainer}
+                    style={{ paddingBottom }}
+                >
+                    {imageElement}
+                </div>
+            );
+        }
+
+        return imageElement;
+    };
+
+    return (
+        <figure className={className} style={{ margin: 0 }}>
+            <div
+                className={`${styles.imageWrapper} ${onClick ? styles.clickable : ''}`}
+                style={wrapperStyle}
+            >
+                {showSkeleton && (
+                    <div className={styles.skeleton} aria-hidden="true" />
+                )}
+                
+                {renderImage()}
+            </div>
+            
+            {caption && (
+                <figcaption
+                    id={`caption-${testId || 'image'}`}
+                    className={styles.caption}
+                >
+                    {caption}
+                </figcaption>
+            )}
+        </figure>
     );
-
-    // Если задано соотношение сторон
-    if (aspectRatio) {
-      const [widthRatio, heightRatio] = aspectRatio.split('/').map(Number);
-      const paddingBottom = `${(heightRatio / widthRatio) * 100}%`;
-
-      return (
-        <div
-          className={styles.aspectRatioContainer}
-          style={{ paddingBottom }}
-        >
-          {imageElement}
-        </div>
-      );
-    }
-
-    return imageElement;
-  };
-console.log(defaultFallback)
-  return (
-    <figure className={className} style={{ margin: 0 }}>
-      <div
-        className={`${styles.imageWrapper} ${onClick ? styles.clickable : ''}`}
-        style={wrapperStyle}
-      >
-        {isLoading && showSkeleton && (
-          <div className={styles.skeleton} aria-hidden="true" />
-        )}
-        
-        {hasError && fallbackSrc ? (
-          <div role="alert" aria-live="polite">
-            {renderImage()}
-          </div>
-        ) : (
-          renderImage()
-        )}
-      </div>
-      
-      {caption && (
-        <figcaption
-          id={`caption-${testId || 'image'}`}
-          className={styles.caption}
-        >
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  );
 };
 
 export default Image;
-
-
-
