@@ -1,0 +1,56 @@
+.root {
+  width: 100%;
+}
+
+.selectContainer {
+  position: relative;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+}
+
+/* Добавляем padding для триггера, чтобы текст не перекрывался кнопкой очистки */
+.hasClearButton :global(.trigger) {
+  padding-right: 44px;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  color: #6f7a66;
+  transition: color 150ms ease;
+}
+
+.clearButton:hover {
+  color: #1a1a1a;
+}
+
+.clearButton:focus-visible {
+  outline: 2px solid #2e90fa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.searchContainer {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.searchInput {
+  width: 100%;
+}
+
