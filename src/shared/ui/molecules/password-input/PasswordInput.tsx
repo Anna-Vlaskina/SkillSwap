@@ -3,8 +3,6 @@ import Input from '../../input/Input';
 import { Icon } from '../../icon';
 import styles from './PasswordInput.module.css';
 import { PasswordInputProps } from './PasswordInput.type';
-// import Eye from '../../../assets/icons/eye.svg';
-// import EyeSlash from '../../../assets/icons/eye-slash.svg';
 
 export const PasswordInputUI: React.FC<PasswordInputProps> = ({
   isPasswordVisible,
@@ -36,7 +34,7 @@ export const PasswordInputUI: React.FC<PasswordInputProps> = ({
       <Input
         {...restInputProps}
         placeholder={placeholder}
-        error={error}
+        error={hasError}
         type={inputType}
         endIcon={
           <button
@@ -61,7 +59,7 @@ export const PasswordInputUI: React.FC<PasswordInputProps> = ({
         }
       />
       {footerText && (
-        <div className={`${styles.footerText} ${hasError ? styles.footerWarningtext : ''}`}>
+        <div className={`${styles.footerText} ${hasError ? styles.footerWarningText : ''}`}>
           {footerText}
         </div>
       )}
