@@ -1,7 +1,6 @@
 import React from 'react';
 import { ImageProps } from './types';
 import styles from './image.module.css'
-import defaultFallback from 'src/shared/assets/images/error-404.png'
 
 export const Image: React.FC<ImageProps> = ({
     src,
@@ -12,7 +11,7 @@ export const Image: React.FC<ImageProps> = ({
     objectFit = 'cover',
     aspectRatio,
     loading = 'lazy',
-    fallbackSrc = defaultFallback,
+    fallbackSrc ,
     showSkeleton = false, 
     caption,
     onClick,

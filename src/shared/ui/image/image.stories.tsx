@@ -1,6 +1,6 @@
 // src/shared/ui/atoms/image/Image.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
-import { Image } from './Image';
+import { Image } from './index';
 import { ImageProps } from './types';
 
 const meta: Meta<typeof Image> = {
@@ -23,10 +23,14 @@ export default meta;
 type Story = StoryObj<typeof Image>;
 
 const exampleImages = {
-  landscape: 'https://abrakadabra.fun/uploads/posts/2022-01/1641360804_5-abrakadabra-fun-p-zadnii-fon-anime-naruto-6.jpg',
-  portrait: 'https://abrakadabra.fun/uploads/posts/2022-02/1643833813_1-abrakadabra-fun-p-pein-naruto-skrini-1.jpg',
-  square: 'https://preview.redd.it/itachi-uchiha-v0-uq9bah1u441c1.jpg?width=640&crop=smart&auto=webp&s=40b69d05bbb275b4c0fd1a360df2d5ff59257e6c',
-  error: 'https://weeek.net/assets/thumbnails/blog/12-oshibok-rukovoditelya-v-upravlenii-komandoj-1230.jpgы',
+  landscape:
+    'https://abrakadabra.fun/uploads/posts/2022-01/1641360804_5-abrakadabra-fun-p-zadnii-fon-anime-naruto-6.jpg',
+  portrait:
+    'https://abrakadabra.fun/uploads/posts/2022-02/1643833813_1-abrakadabra-fun-p-pein-naruto-skrini-1.jpg',
+  square:
+    'https://preview.redd.it/itachi-uchiha-v0-uq9bah1u441c1.jpg?width=640&crop=smart&auto=webp&s=40b69d05bbb275b4c0fd1a360df2d5ff59257e6c',
+  error:
+    'src/shared/assets/images/error-404.png',
 };
 
 export const Default: Story = {
@@ -55,7 +59,6 @@ export const WithError: Story = {
     alt: 'Изображение, которое не загрузится',
     width: 400,
     height: 300,
-    
   },
 };
 
