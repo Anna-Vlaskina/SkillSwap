@@ -1,21 +1,17 @@
-import { useState, useMemo, FC } from 'react';
-import Select from '../../select/Select';
-import Input from '../../input/Input';
+import { useState, useEffect, useRef, ChangeEvent, FC } from 'react';
 import { Icon } from '../../icon';
 import type { SelectOption } from '../../select/type';
 import styles from './SelectWithSearchAndClear.module.css';
 
 export interface SelectWithSearchAndClearProps {
-  // Все пропсы базового Select (кроме isOpen/onToggle)
   value: string;
   options: SelectOption[];
   onChange: (value: string) => void;
   placeholder?: string;
   error?: boolean;
   disabled?: boolean;
-
-  // Специфичные для молекулы
-  searchPlaceholder?: string;
+  label?: string;
+  emptyMessage?: string;
   className?: string;
   'data-testid'?: string;
 }
@@ -24,82 +20,130 @@ const SelectWithSearchAndClear: FC<SelectWithSearchAndClearProps> = ({
   value,
   options,
   onChange,
-  placeholder,
-  error,
-  disabled,
-  searchPlaceholder = 'Поиск...',
+  placeholder = 'Введите или выберите',
+  error = false,
+  disabled = false,
+  label,
+  emptyMessage = 'Ничего не найдено',
   className,
   'data-testid': dataTestId,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [inputValue, setInputValue] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleToggle = (newIsOpen: boolean) => {
-    if (disabled) return;
-    setIsOpen(newIsOpen);
-    if (!newIsOpen) {
-      // Очищаем поиск при закрытии
-      setSearchQuery('');
-    }
+  // Инициализация - находим label для текущего value
+  useEffect(() => {
+    const selectedOption = options.find(opt => opt.value === value);
+    setInputValue(selectedOption ? selectedOption.label : value);
+  }, [value, options]);
+
+  // Закрытие dropdown при клике вне компонента
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Обработчики событий
+  const handleInputFocus = () => !disabled && setIsOpen(true);
+  
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    setInputValue(newValue);
+    setIsOpen(true);
+    
+    const exactMatch = options.find(opt => opt.label.toLowerCase() === newValue.toLowerCase());
+    onChange(exactMatch ? exactMatch.value : newValue);
   };
 
-  // Фильтруем опции на основе поискового запроса
-  const filteredOptions = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return options;
-    }
-    const query = searchQuery.toLowerCase();
-    return options.filter(
-      (option) =>
-        option.label.toLowerCase().includes(query) ||
-        option.value.toLowerCase().includes(query)
-    );
-  }, [options, searchQuery]);
+  const handleOptionClick = (option: SelectOption) => {
+    setInputValue(option.label);
+    onChange(option.value);
+    setIsOpen(false);
+    inputRef.current?.focus();
+  };
 
   const handleClear = () => {
+    setInputValue('');
     onChange('');
-    setSearchQuery('');
+    inputRef.current?.focus();
   };
 
-  const handleChange = (newValue: string) => {
-    onChange(newValue);
-    // Очищаем поиск при выборе опции
-    setSearchQuery('');
-  };
+  const handleArrowClick = () => !disabled && setIsOpen(!isOpen);
+
+  // Фильтрация опций
+  const filteredOptions = options.filter(option =>
+    option.label.toLowerCase().includes(inputValue.toLowerCase()) ||
+    option.value.toLowerCase().includes(inputValue.toLowerCase())
+  );
+
+  // Крестик всегда когда есть текст
+  const showClearButton = inputValue && !disabled;
+  const showArrow = !isOpen && !inputValue;
 
   return (
-    <div className={`${styles.root} ${className || ''}`} data-testid={dataTestId}>
-      <div className={`${styles.selectContainer} ${value && !disabled ? styles.hasClearButton : ''}`}>
-        <Select
-          value={value}
-          options={filteredOptions}
-          onChange={handleChange}
+    <div ref={containerRef} className={`${styles.root} ${className || ''}`} data-testid={dataTestId}>
+      {label && <label className={styles.label}>{label}</label>}
+      
+      <div className={`${styles.inputWrapper} ${error ? styles.error : ''} ${disabled ? styles.disabled : ''}`}>
+        <input
+          ref={inputRef}
+          type="text"
+          value={inputValue}
+          onChange={handleInputChange}
+          onFocus={handleInputFocus}
           placeholder={placeholder}
-          error={error}
           disabled={disabled}
-          isOpen={isOpen}
-          onToggle={handleToggle}
-          className={styles.select}
+          className={styles.input}
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
         />
-        {value && !disabled && (
-          <button
-            type="button"
-            className={styles.clearButton}
-            onClick={handleClear}
-            aria-label="Очистить выбор"
-          >
-            <Icon name="cross" size={20} />
-          </button>
-        )}
+        
+        <div className={styles.rightIcons}>
+          {showClearButton && (
+            <button
+              type="button"
+              className={styles.clearButton}
+              onClick={handleClear}
+              aria-label="Очистить"
+            >
+              <Icon name="cross" size={20} />
+            </button>
+          )}
+          
+          {/* Стрелочка только когда поле пустое и dropdown закрыт */}
+          {showArrow && (
+            <div className={styles.arrowIcon} onClick={handleArrowClick}>
+              <Icon name="chevron-down" size={20} />
+            </div>
+          )}
+        </div>
       </div>
+
       {isOpen && (
-        <div className={styles.searchContainer}>
-          <Input
-            value={searchQuery}
-            onChange={setSearchQuery}
-            placeholder={searchPlaceholder}
-            fullWidth
-          />
+        <div className={styles.dropdown} role="listbox">
+          {filteredOptions.length > 0 ? (
+            filteredOptions.map((option) => (
+              <div
+                key={option.value}
+                className={`${styles.option} ${value === option.value ? styles.selected : ''}`}
+                onClick={() => handleOptionClick(option)}
+                role="option"
+                aria-selected={value === option.value}
+              >
+                {option.label}
+              </div>
+            ))
+          ) : (
+            <div className={styles.emptyMessage}>{emptyMessage}</div>
+          )}
         </div>
       )}
     </div>
@@ -107,4 +151,3 @@ const SelectWithSearchAndClear: FC<SelectWithSearchAndClearProps> = ({
 };
 
 export default SelectWithSearchAndClear;
-
