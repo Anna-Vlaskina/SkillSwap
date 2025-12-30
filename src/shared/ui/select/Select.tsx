@@ -9,6 +9,7 @@ const Select: FC<SelectProps> = ({
   error = false,
   disabled = false,
   onChange,
+  className,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
@@ -51,7 +52,7 @@ const Select: FC<SelectProps> = ({
     return(
     <div ref={rootRef} className={styles.root}>
         <button 
-        className={styles.trigger} 
+        className={styles.trigger && className} 
         type="button" 
         onClick={handleToggle} 
         disabled={disabled} 

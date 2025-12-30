@@ -1,4 +1,43 @@
 .container {
-    display: flex;
-    align-items: center;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  
+}
+
+.selectGroup {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  
+}
+
+.selectWrapper {
+  flex: 1;
+  
+}
+
+.select {
+  width: 100%;
+  cursor: pointer;
+  background: white;
+}
+
+.icon {
+  
+  right: 10px;
+  pointer-events: none;
+  
+}
+
+.selectMonth {
+  display: flex;
+  width: 100px;
+}
+
+.selectYears {
+  display: flex;
+  width: 70px;
+}

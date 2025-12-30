@@ -10,4 +10,5 @@ export interface SelectProps {
   disabled?: boolean;
   error?: boolean;
   onChange: (value: string) => void;
+  className?: string;
 }
