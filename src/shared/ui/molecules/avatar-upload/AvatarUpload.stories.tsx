@@ -81,8 +81,8 @@ export const UsageScenarios: Story = {
         <h3>Редактирование профиля</h3>
         <AvatarUpload 
           size="lg" 
-          name="Александр Иванов"
-          avatarUrl="https://i.pravatar.cc/300"
+          name="Александра Иванова"
+          avatarUrl= "https://iso.500px.com/wp-content/uploads/2023/03/Creative-studio-portrait-of-beautiful-hispanic-woman-with-diastema-By-Fabio-Formaggio-2-1500x1000.jpeg"
         />
       </div>
     </div>

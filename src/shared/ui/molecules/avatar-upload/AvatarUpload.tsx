@@ -46,10 +46,18 @@ const AvatarUpload: React.FC<AvatarUploadProps> = ({
   const iconSize = size === 'sm' ? 'sm' : 'md';
   const iconColor = size === 'sm' ? 'white' : 'black';
 
+  const showUserIcon = !avatarUrl && size === 'sm';
+
   return (
     <div className={`${styles.avatarUpload} ${styles[`avatarUpload_${size}`]} ${className}`.trim()}>
       <div style={{ position: 'relative', display: 'inline-block' }}>
-        <AvatarUI src={avatarUrl} alt={name} size={avatarSize} />
+        {showUserIcon ? (
+          <div className={styles.avatarPlaceholder}>
+            <Icon name="user-circle" size={54} color="#000000" />
+          </div>
+        ) : (
+          <AvatarUI src={avatarUrl} alt={name} size={avatarSize} />
+        )}
         
         <button
           type="button"
