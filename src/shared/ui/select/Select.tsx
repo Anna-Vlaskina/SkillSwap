@@ -52,7 +52,7 @@ const Select: FC<SelectProps> = ({
     return(
     <div ref={rootRef} className={styles.root}>
         <button 
-        className={styles.trigger && className} 
+        className={styles.trigger} 
         type="button" 
         onClick={handleToggle} 
         disabled={disabled} 
