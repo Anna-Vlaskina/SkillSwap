@@ -46,6 +46,8 @@ import Sort from '../../assets/icons/sort.svg';
 import Sun from '../../assets/icons/sun.svg';
 import UserCircle from '../../assets/icons/user-circle.svg';
 import User from '../../assets/icons/user.svg';
+import GoogleIcon from '../../assets/icons/google.svg';
+import AppleIcon from '../../assets/icons/apple.svg';
 
 export const iconComponents = {
     'book': BookIcon,
@@ -95,6 +97,8 @@ export const iconComponents = {
     'sun': Sun,
     'user-circle': UserCircle,
     'user': User,
+    'google': GoogleIcon,
+    'apple': AppleIcon,
 } as const;
 
 export type IconName = keyof typeof iconComponents;
