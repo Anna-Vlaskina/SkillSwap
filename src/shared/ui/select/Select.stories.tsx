@@ -21,13 +21,20 @@ const defaultOptions: SelectOption[] = [
   { value: 'option3', label: 'Опция 3' },
 ];
 
-// Базовый пример
+// Базовый пример (контролируемый)
 export const Default: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string>('');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -42,10 +49,17 @@ export const Default: Story = {
 // С выбранным значением
 export const WithValue: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>('option2');
+    const [value, setValue] = useState<string>('option2');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -60,10 +74,17 @@ export const WithValue: Story = {
 // Отключенный
 export const Disabled: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string>('');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -78,10 +99,17 @@ export const Disabled: Story = {
 // С ошибкой
 export const Error: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string>('');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -96,10 +124,17 @@ export const Error: Story = {
 // С кастомным плейсхолдером
 export const CustomPlaceholder: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string>('');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -114,10 +149,17 @@ export const CustomPlaceholder: Story = {
 // С большим количеством опций
 export const ManyOptions: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>(null);
+    const [value, setValue] = useState<string>('');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -143,10 +185,17 @@ export const ManyOptions: Story = {
 // Комплексный пример: с выбранным значением и ошибкой
 export const WithValueAndError: Story = {
   render: (args) => {
-    const [value, setValue] = useState<string | null>('option1');
+    const [value, setValue] = useState<string>('option1');
+    const [isOpen, setIsOpen] = useState(false);
     return (
       <div style={{ width: '300px' }}>
-        <Select {...args} value={value} onChange={setValue} />
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={isOpen}
+          onToggle={setIsOpen}
+        />
       </div>
     );
   },
@@ -154,6 +203,30 @@ export const WithValueAndError: Story = {
     options: defaultOptions,
     placeholder: 'Выберите значение',
     error: true,
+    disabled: false,
+  },
+};
+
+// Демонстрация контролируемости: всегда открыт
+export const AlwaysOpen: Story = {
+  render: (args) => {
+    const [value, setValue] = useState<string>('');
+    return (
+      <div style={{ width: '300px' }}>
+        <Select
+          {...args}
+          value={value}
+          onChange={setValue}
+          isOpen={true}
+          onToggle={() => {}}
+        />
+      </div>
+    );
+  },
+  args: {
+    options: defaultOptions,
+    placeholder: 'Выберите значение',
+    error: false,
     disabled: false,
   },
 };
