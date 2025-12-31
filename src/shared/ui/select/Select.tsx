@@ -9,7 +9,6 @@ const Select: FC<SelectProps> = ({
   error = false,
   disabled = false,
   onChange,
-  className,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
