@@ -1,0 +1,36 @@
+.UserInfo {
+  display: flex;
+  align-items: center; 
+  gap: 12px;           
+  padding: 20px;       
+  background-color: #ffffff;
+  border-radius: 8px; 
+}
+
+.UserInfo__avatar-wrapper {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;      
+  display: flex;
+}
+
+.UserInfo__content {
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  gap: 4px;          
+}
+
+.UserInfo__name {
+  margin: 0;
+  font-size: var(--font-size-heading);   
+  color: var(text-color);
+  font-weight: var(--font-weight-medium);
+}
+
+.UserInfo__meta {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: var(text-color);
+  line-height: 1.4;
+}
