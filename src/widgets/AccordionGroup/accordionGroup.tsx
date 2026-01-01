@@ -8,7 +8,6 @@ import { CheckBoxUI } from '../../shared/ui/checkbox';
 import { IAccordionGroupUI } from './types';
 import { ListItem } from '../List-item';
 import { OptionList } from '@/shared/lib/helpers/optionList';
-import { IListItem } from './_data/_data';
 
 export const AccordionGroup = ({
   array,
@@ -50,7 +49,7 @@ export const AccordionGroup = ({
                 labelText={item.labelText}
                 icon={iconAccordion}
               >
-                <OptionList<IListItem>
+                <OptionList
                   array={item.items}
                   component={ListItem}
                   mapProps={child => ({
@@ -64,6 +63,7 @@ export const AccordionGroup = ({
                     label: child.label,
                     value: child.value,
                   })}
+                  getKey={child => child.value}
                 />
               </AccordionUI>
             </div>
