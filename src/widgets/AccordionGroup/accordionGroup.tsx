@@ -2,11 +2,11 @@
 // с возможностью выбора элементов внутри каждого аккордеона.
 
 import { useState } from 'react';
-import { AccordionUI } from '../../shared/ui/accordion/Accordion';
+import { AccordionUI } from '../Accordion/Accordion';
 import styles from './accordionGroup.module.css';
 import { CheckBoxUI } from '../../shared/ui/checkbox';
 import { IAccordionGroupUI } from './types';
-import { ListItem } from '../List-item';
+import { ListItem } from '../../shared/ui/molecules/ListItem';
 import { OptionList } from '@/shared/lib/helpers/optionList';
 
 export const AccordionGroup = ({

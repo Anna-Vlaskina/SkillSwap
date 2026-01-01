@@ -1,6 +1,6 @@
 // AccordionItemUI — отдельный элемент с чекбоксом
 
-import { CheckBoxUI } from '../../shared/ui/checkbox/Checkbox';
+import { CheckBoxUI } from '../../checkbox/Checkbox';
 import style from './listItem.module.css';
 import { IListItem } from './types';
 
