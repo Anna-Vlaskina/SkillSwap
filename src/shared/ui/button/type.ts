@@ -20,4 +20,6 @@ export interface ButtonProps {
   disabled?: boolean;
   /** Колбек при клике на кнопку */
   onClick?: () => void;
+  style?: React.CSSProperties;
+  className?: string;
 }

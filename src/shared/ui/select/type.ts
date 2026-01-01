@@ -4,10 +4,19 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  value: string | null;
+  // Обязательные пропсы (контролируемость)
+  value: string;
   options: SelectOption[];
-  placeholder?: string;
-  disabled?: boolean;
-  error?: boolean;
   onChange: (value: string) => void;
+  isOpen: boolean; // обязательный для контролируемости
+  onToggle: (isOpen: boolean) => void; // обязательный колбэк
+
+  // Базовые пропсы
+  placeholder?: string;
+  error?: boolean;
+  disabled?: boolean;
+
+  // Технические
+  className?: string;
+  'data-testid'?: string;
 }

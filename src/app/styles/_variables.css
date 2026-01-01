@@ -3,24 +3,28 @@
   --font-family-text: 'Roboto', 'Segoe UI', arial, sans-serif;
   --font-family-title: 'Jost', 'Segoe UI', arial, sans-serif;
   --font-family-open-sans: 'Open Sans', 'Segoe UI', arial, sans-serif;
+  
+  --font-family-accent: var(--font-family-title);
+  --font-family-base: var(--font-family-text);
 
   /* размер шрифтов */
-  --font-size-title: 32px;
-  --font-size-heading: 24px;
+  --font-size-title: 32px;      /* level1 */
+  --font-size-heading: 24px;    /* level2 */
+  --font-size-h3: 20px;         /* level3 */
+  --font-size-h4: 18px;         /* level4 */
+  --font-size-h5: 16px;         /* level5 */
+  --font-size-h6: 14px;         /* level6 */
+  
   --font-size-subheading: 20px;
   --font-size-text: 16px;
+  --font-size-small: 14px;
   --font-size-caption: 12px;
-
-  /* высота строки */
-  --line-height-title: 40px;
-  --line-height-heading: 28px;
-  --line-height-body: 24px;
-  --line-caption: 16px;
 
   /* вес шрифта */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;      
 
   /* Цвет отключенных элементов */
   --color-disabled: #e4e8df;
@@ -42,5 +46,6 @@
   --caption-color: #69735d;
   --color-focus: #4d90fe;
   --accent-color: #ABD27A;
+  --button-hover-color: #DEEBC5;
 
 }

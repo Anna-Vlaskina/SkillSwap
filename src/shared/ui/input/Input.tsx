@@ -8,7 +8,9 @@ const Input: React.FC<InputProps> = ({
   onChange,
   error = false,
   disabled = false,
+  endIcon,
   icon,
+  type = 'text',
   fullWidth = false,
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -19,7 +21,7 @@ const Input: React.FC<InputProps> = ({
     <div className={`${styles.container} ${fullWidth ? styles.fullWidth : ''}`}>
       {icon && <div className={styles.iconWrapper}>{icon}</div>}
       <input
-        type="text"
+        type={type}
         value={value}
         onChange={handleChange}
         placeholder={placeholder}
@@ -27,10 +29,12 @@ const Input: React.FC<InputProps> = ({
         className={`
           ${styles.input}
           ${icon ? styles.inputWithIcon : ''}
+          ${endIcon ? styles.inputWithEndIcon : ''} 
           ${error ? styles.error : ''}
           ${disabled ? styles.disabled : ''}
         `}
       />
+      {endIcon && <div className={styles.endIconWrapper}>{endIcon}</div>}
     </div>
   );
 };
