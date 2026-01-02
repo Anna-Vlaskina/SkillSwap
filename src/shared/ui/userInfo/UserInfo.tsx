@@ -10,7 +10,7 @@ export const UserInfo: FC<UserInfoProps> = ({ user, className = '' }) => {
 
   return (
     <div className={`${styles.UserInfo} ${className}`}>
-      <div className={styles.UserInfo__avatar_wrapper}>
+      <div className={styles['UserInfo__avatar-wrapper']}>
         <AvatarUI 
           src={avatar} 
           alt={name} 

@@ -24,13 +24,13 @@
 .UserInfo__name {
   margin: 0;
   font-size: var(--font-size-heading);   
-  color: var(text-color);
+  color: var(--text-color); 
   font-weight: var(--font-weight-medium);
 }
 
 .UserInfo__meta {
   margin: 0;
   font-size: var(--font-size-caption);
-  color: var(text-color);
+  color: var(--text-color);
   line-height: 1.4;
 }

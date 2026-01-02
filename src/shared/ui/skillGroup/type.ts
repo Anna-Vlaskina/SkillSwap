@@ -1,7 +1,9 @@
+import { TagColor } from "../tag";
+
 export interface SkillGroupProps {
   title: string;
   skills: string[];
-  type?: 'can' | 'want';
+  type?: TagColor;
   className?: string;
   maxTags?: number;
 

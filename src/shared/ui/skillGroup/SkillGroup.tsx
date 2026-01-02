@@ -22,7 +22,6 @@ export const SkillGroup: React.FC<SkillGroupProps> = ({
       <Heading 
         level={3} 
         className={styles.SkillGroup__title}
-        onClick={() => {}} 
       >
         {title}
       </Heading>

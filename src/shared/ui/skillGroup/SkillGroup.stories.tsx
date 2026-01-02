@@ -15,7 +15,7 @@ export const CanTeach: Story = {
   args: {
     title: 'Может научить',
     skills: ['Английский язык'],
-    type: 'can',
+    type: 'education',
   },
 };
 
