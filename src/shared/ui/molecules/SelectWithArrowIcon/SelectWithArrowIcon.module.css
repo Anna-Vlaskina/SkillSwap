@@ -1,0 +1,54 @@
+.root {
+  width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-family-text);
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.selectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.iconWrapper {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 150ms ease;
+}
+
+.iconWrapper:first-child {
+  left: 14px;
+}
+
+.iconWrapper:last-child {
+  right: 14px;
+}
+
+.iconRotated {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.select {
+  width: 100%;
+}
+
+/* Добавляем padding для триггера, чтобы текст не перекрывался иконкой */
+.iconLeft :global(.trigger) {
+  padding-left: 44px;
+}
+
+.iconRight :global(.trigger) {
+  padding-right: 44px;
+}
+

@@ -9,17 +9,30 @@ import { ActionButtons } from '../action-buttons';
 import Input from '../../input/Input'; 
 import 'react-datepicker/dist/react-datepicker.css';
 import styles from './DatePicker.module.css';
+import { MIN_DATE, MAX_DATE } from '../../../lib/constants/date';
 
 registerLocale('ru', ru);
 
+
+const validateDate = (date: Date): string | null => {
+  if (date > MAX_DATE) {
+    return 'Дата не может быть в будущем';
+  }
+  
+  if (date < MIN_DATE) {
+    return `Дата не может быть раньше ${MIN_DATE.getFullYear()} года`;
+  }
+  
+  return null;
+};
 
 const CustomInput = forwardRef<HTMLInputElement, {
     value?: string;
     onClick?: () => void;
     disabled?: boolean;
     placeholder?: string;
-}>(({ value, onClick, disabled, placeholder }, ref) => {
-    // Используем div как контейнер для обработки кликов
+    error?: string; 
+}>(({ value, onClick, disabled, placeholder, error }, ref) => {
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault();
         if (!disabled) {
@@ -32,51 +45,56 @@ const CustomInput = forwardRef<HTMLInputElement, {
             <Input
                 type='text'
                 value={value || ''}
-                onChange={() => {}}
+                onChange={() => {}} 
                 readOnly
                 disabled={disabled}
                 placeholder={placeholder}
                 endIcon={<Icon name="calendar" size={20} className={`${styles.iconWrapper}`}/>}
-                className={styles.input}
+                className={`${styles.input} ${error ? styles.error : ''}`}
                 style={{ cursor: disabled ? 'not-allowed' : 'pointer' }}
+                error={!!error} 
+                errorMessage={error} 
             />
         </div>
     );
 });
 
-// для отладки
 CustomInput.displayName = 'CustomInput';
 
-// Заменяем CustomFooter на ActionButtons
+// Исправленный CustomFooter с return
 const CustomFooter = ({ onApply, onCancel, selectedDate }: {
     onApply: () => void;
     onCancel: () => void;
     selectedDate: Date | null;
-}) => (
-    <ActionButtons
-        leftButton={{
-            label: 'Отменить',
-            onClick: onCancel,
-            variant: 'outlined',
-            className: styles.cancelButton,
-            fullWidth: true,
-        }}
-        rightButton={{
-            label: 'Выбрать',
-            onClick: onApply,
-            variant: 'filled',
-            className: styles.applyButton,
-            disabled: !selectedDate,
-            fullWidth: true,
-        }}
-        layout="horizontal"
-        gap="sm"
-        align="stretch"
-        justify="space-between"
-    />
-);
+}) => {
+    const isDateValid = selectedDate ? !validateDate(selectedDate) : false;
+    
+    return (
+        <ActionButtons
+            leftButton={{
+                label: 'Отменить',
+                onClick: onCancel,
+                variant: 'outlined',
+                className: styles.cancelButton,
+                fullWidth: true,
+            }}
+            rightButton={{
+                label: 'Выбрать',
+                onClick: onApply,
+                variant: 'filled',
+                className: styles.applyButton,
+                disabled: !isDateValid,
+                fullWidth: true,
+            }}
+            layout="horizontal"
+            gap="sm"
+            align="stretch"
+            justify="space-between"
+        />
+    );
+};
 
-// Заменяем CustomHeader на MonthYearSelector
+// CustomHeader остается без изменений
 const CustomHeader = ({
     date,
     changeYear,
@@ -87,10 +105,10 @@ const CustomHeader = ({
     changeMonth: (month: number) => void;
 }) => {
     const currentYear = date.getFullYear();
-    const currentMonth = date.getMonth() + 1; // MonthYearSelector использует 1-12, а не 0-11
+    const currentMonth = date.getMonth() + 1;
 
     const handleMonthChange = (month: number) => {
-        changeMonth(month - 1); // Конвертируем обратно в 0-11 для react-datepicker
+        changeMonth(month - 1);
     };
 
     const handleYearChange = (year: number) => {
@@ -110,7 +128,6 @@ const CustomHeader = ({
     );
 };
 
-// Кастомный контейнер для календаря с футером
 const CalendarContainer = ({
     children,
     onApply,
@@ -144,52 +161,67 @@ export const DatePicker: React.FC<DatePickerProps & {
     onChange,
     disabled = false,
     placeholder = 'дд.мм.гггг',
-
-    
+    minDate = MIN_DATE,
+    maxDate = MAX_DATE,
     className,
     onApply,
     onCancel,
 }) => {
         const [tempDate, setTempDate] = useState<Date | null>(selected);
         const [isOpen, setIsOpen] = useState(false);
+        const [validationError, setValidationError] = useState<string | null>(null);
 
         // Синхронизация tempDate с внешним selected
         useEffect(() => {
             setTempDate(selected);
         }, [selected]);
 
-        const handleApply = useCallback(() => {
+        // Валидация при изменении tempDate
+        useEffect(() => {
             if (tempDate) {
-                onChange?.(tempDate);
+                const error = validateDate(tempDate);
+                setValidationError(error);
+            } else {
+                setValidationError(null);
             }
-            onApply?.();
-            setIsOpen(false);
+        }, [tempDate]);
+
+        const handleApply = useCallback(() => {
+            if (tempDate && !validateDate(tempDate)) {
+                onChange?.(tempDate);
+                onApply?.();
+                setIsOpen(false);
+                setValidationError(null);
+            }
         }, [tempDate, onChange, onApply]);
 
         const handleCancel = useCallback(() => {
             setTempDate(selected);
+            setValidationError(null);
             onCancel?.();
             setIsOpen(false);
         }, [selected, onCancel]);
 
-        // Обработчик выбора даты в календаре (только меняет временное значение)
         const handleDateSelect = useCallback((date: Date | null) => {
             setTempDate(date);
+            if (date) {
+                const error = validateDate(date);
+                setValidationError(error);
+            } else {
+                setValidationError(null);
+            }
         }, []);
 
-        // Обработчик клика по инпуту
         const handleInputClick = useCallback(() => {
             if (!disabled) {
                 setIsOpen(true);
             }
         }, [disabled]);
 
-        // Обработчик закрытия по клику вне календаря
         const handleClickOutside = useCallback(() => {
             handleCancel();
         }, [handleCancel]);
 
-        // Функция для рендера кастомного контейнера
         const renderCalendarContainer = useCallback(({ children }: { children: React.ReactNode }) => (
             <CalendarContainer
                 onApply={handleApply}
@@ -200,17 +232,16 @@ export const DatePicker: React.FC<DatePickerProps & {
             </CalendarContainer>
         ), [handleApply, handleCancel, tempDate]);
 
-        // Функция для рендера кастомного инпута
         const renderCustomInput = useCallback((props: any, ref: React.Ref<HTMLInputElement>) => (
             <CustomInput
                 {...props}
                 ref={ref}
                 disabled={disabled}
                 placeholder={placeholder}
-
+                error={validationError || undefined}
                 onClick={handleInputClick}
             />
-        ), [disabled, placeholder, handleInputClick]);
+        ), [disabled, placeholder, validationError, handleInputClick]);
 
         return (
             <div className={`${styles.wrapper} ${className || ''}`}>
@@ -222,6 +253,8 @@ export const DatePicker: React.FC<DatePickerProps & {
                     placeholderText={placeholder}
                     dateFormat="dd.MM.yyyy"
                     locale="ru"
+                    minDate={minDate}
+                    maxDate={maxDate}
                     customInput={React.createElement(
                         forwardRef(renderCustomInput)
                     )}
@@ -239,8 +272,15 @@ export const DatePicker: React.FC<DatePickerProps & {
                     shouldCloseOnSelect={false}
                     preventOpenOnFocus
                 />
+                {/* Показываем ошибку валидации под календарем */}
+                {validationError && (
+                    <div className={styles.validationError}>
+                        {validationError}
+                    </div>
+                )}
             </div>
         );
     };
 
 export default DatePicker;
+

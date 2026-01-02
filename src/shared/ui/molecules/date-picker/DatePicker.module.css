@@ -6,9 +6,9 @@
 .iconWrapper {
     position: absolute;
     top: 50%;
-    left: 85%;
+    right: 1px;
     z-index: 1;
-    color: red;
+    color: #666;
     transform: translateY(-50%);
     pointer-events: none;
   }

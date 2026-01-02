@@ -42,16 +42,13 @@ export const PasswordInputUI: React.FC<PasswordInputProps> = ({
             onClick={onToggleVisibility}
             aria-label={buttonAriaLabel}
             style={{
-              position: 'absolute',
-              // Выставил иконку по макету
-              top: '7px',
-              right: '10px',
               background: 'transparent',
               border: 'none',
               padding: 0,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'center',
             }}
           >
             <Icon name={iconName} />
