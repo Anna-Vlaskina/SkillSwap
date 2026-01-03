@@ -26,5 +26,5 @@ export interface HeadingProps {
 
   role?: string;
 
-  onClick:() => void;
+  onClick?:() => void;
 }
