@@ -1,0 +1,23 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-family-accent);
+  line-height: var(--line-height-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.level1 { font-size: var(--font-size-title); }
+.level2 { font-size: var(--font-size-heading); }
+.level3 { font-size: var(--font-size-h3); }
+.level4 { font-size: var(--font-size-h4); }
+.level5 { font-size: var(--font-size-h5); }
+.level6 { font-size: var(--font-size-h6); }
+
+.left { text-align: left; }
+.center { text-align: center; }
+.right { text-align: right; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

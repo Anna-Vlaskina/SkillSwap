@@ -3,20 +3,38 @@
   display: inline-block;
 }
 
+.fullWidth {
+  width: 100%;
+  display: block;
+}
+
 .input {
   width: 100%;
-  padding: 8px 12px;
-  color: #000000;
+  padding: 12px 16px;
+  color: var(--text-color, #253017);
   font-size: 16px;
   font-family: inherit;
   background-color: #ffffff;
   border: 1px solid #d9d9d9;
-  border-radius: 6px;
+  border-radius: 12px;
   outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--caption-color, #69735d);
+}
+
+.input::placeholder {
+  color: var(--caption-color, #69735d);
 }
 
 .input.inputWithIcon {
   padding-left: 40px;
+}
+
+.input.inputWithEndIcon {
+  padding-right: 40px;
 }
 
 .iconWrapper {
@@ -26,7 +44,17 @@
   z-index: 1;
   color: #666666;
   transform: translateY(-50%);
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.endIconWrapper {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  z-index: 1;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
 }
 
 .error {

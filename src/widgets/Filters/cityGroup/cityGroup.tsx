@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import styles from './cityGroup.module.css';
-import { ListItem } from '@/shared/ui/molecules/ListItem/listItem';
 import { OptionList } from '@/shared/lib/helpers/optionList';
-import { iconCheckBoxAccordion } from '@/widgets/Filters/AccordionGroup/_data/_data';
+import { iconCheckBoxAccordion } from '../AccordionGroup/_data/_data';
+import { useState } from 'react';
+import { ListItem } from '@/shared/ui/molecules/ListItem';
 import { IListItem } from '@/shared/ui/molecules/ListItem/types';
 
 export interface ICityGroup<T> {
@@ -16,7 +16,7 @@ export const CityGroupUI = ({ array }: ICityGroup<IListItem>) => {
   };
   return (
     <div className={styles.cityContainer}>
-      <OptionList<IListItem>
+      <OptionList
         array={array}
         component={ListItem}
         mapProps={item => ({
@@ -26,6 +26,7 @@ export const CityGroupUI = ({ array }: ICityGroup<IListItem>) => {
           label: item.label,
           value: item.value,
         })}
+        getKey={item => item.value}
       />
     </div>
   );

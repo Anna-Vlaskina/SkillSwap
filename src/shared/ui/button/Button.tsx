@@ -17,7 +17,9 @@ export const ButtonUI: React.FC<ButtonProps> = ({
   iconPosition = 'left',
   fullWidth = false,
   disabled = false,
-  onClick
+  onClick,
+  style,
+  className
 }) => {
   
   // Динамическое формирование классов
@@ -27,6 +29,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
     iconPosition === 'right' ? styles.iconRight : null,
     fullWidth ? styles.fullWidth : null,
     disabled ? styles.disabled : null,
+    className,
   ].filter(Boolean).join(' ');
 
   return (
@@ -35,6 +38,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
       className={buttonClasses}
       onClick={onClick}
       disabled={disabled}
+      style={style}
     >
       {/* Отображение иконки, если она передана */}
       {icon && <span className={styles.iconWrapper}>{icon}</span>}
