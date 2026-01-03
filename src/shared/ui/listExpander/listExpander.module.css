@@ -1,0 +1,22 @@
+:root {
+    --expander-icon-size: clamp(20px, 1.5vw, 32px);
+    --color-green: #508826;
+}
+
+.expanderButton {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 8px;
+    /* justify-content: start; */
+
+    background: inherit;
+}
+
+.iconContainer {
+    width: var(--expander-icon-size);
+}
+
+.colorGreen {
+    color: var(--color-green);
+}
