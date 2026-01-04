@@ -14,6 +14,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
   label,
   variant,
   icon,
+  type = 'button',
   iconPosition = 'left',
   fullWidth = false,
   disabled = false,
