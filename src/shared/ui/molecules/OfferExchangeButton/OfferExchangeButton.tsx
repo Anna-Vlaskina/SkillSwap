@@ -39,7 +39,7 @@ export const OfferExchangeButtonUI: React.FC<OfferExchangeButtonProps> = ({
       {status === 'default' && 'Предложить обмен'}
       {status === 'confirmed' && (
         <>
-          <Icon name="clock" className={styles.button_icon} />
+          <Icon name="clock" size={20} className={styles.button_icon} />
           <span>Обмен предложен</span>
         </>
       )}
