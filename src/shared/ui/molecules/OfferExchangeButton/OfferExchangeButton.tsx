@@ -14,13 +14,9 @@ export const OfferExchangeButtonUI: React.FC<OfferExchangeButtonProps> = ({
   const [status, setStatus] = useState<'default' | 'confirmed'>(initialState);
 
   const handleClick = () => {
-    if (status === 'default') {
-      setStatus('confirmed');
-      // Для подключения через колбек
-      if (onClick) {
-        onClick();
-      }
-    }
+    if (status !== 'default') return;
+    onClick?.();
+    setStatus('confirmed');
   };
 
   // Смена классы для вида кнопки
