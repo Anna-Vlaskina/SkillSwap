@@ -1,4 +1,24 @@
 .container {
-    display: flex;
-    align-items: center;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.select {
+  width: 100%;
+  cursor: pointer;
+  background: white;
+}
+
+.selectMonth {
+  display: flex;
+  width: 120px;
+  justify-content: center;
+}
+
+.selectYears {
+  display: flex;
+  width: 100px;
+  border: white;
+}
