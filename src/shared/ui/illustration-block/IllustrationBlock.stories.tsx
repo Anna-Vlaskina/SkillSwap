@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 export const Welcome: Story = {
   args: {
     image: {
-      src: '../public/images/light-bulb.png',
+      src: '/light-bulb.png',
       alt: 'Лампочка знаний',
       width: 300,
       height: 300,
@@ -46,7 +46,7 @@ export const Welcome: Story = {
 export const Error404: Story = {
   args: {
     image: {
-      src: '../public/images/error 404.png',
+      src: '/error-404.png',
       alt: 'Страница не найдена',
       width: 350,
     },
@@ -61,7 +61,7 @@ export const Error404: Story = {
 export const LeftAligned: Story = {
   args: {
     image: {
-      src: '../public/images/light-bulb.png',
+      src: '/light-bulb.png',
       alt: 'Example',
       width: 200,
     },
