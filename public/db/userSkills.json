@@ -9,9 +9,11 @@
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 1,
-      "subcategoryId": 1,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 1,
       "authorId": 1,
+      "wantToLearnCategoryId": [2, 6],
+      "wantToLearnSubcategoryId": [9, 10, 37],
       "likesCount": 45,
       "createdAt": "2024-01-01T10:00:00Z"
     },
@@ -24,9 +26,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 1,
-      "subcategoryId": 2,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 2,
       "authorId": 2,
+      "wantToLearnCategoryId": [3, 4],
+      "wantToLearnSubcategoryId": [17, 18, 24],
       "likesCount": 32,
       "createdAt": "2024-01-02T14:30:00Z"
     },
@@ -39,9 +43,11 @@
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 1,
-      "subcategoryId": 3,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 3,
       "authorId": 3,
+      "wantToLearnCategoryId": [5, 6],
+      "wantToLearnSubcategoryId": [32, 36, 39],
       "likesCount": 67,
       "createdAt": "2024-01-03T16:45:00Z"
     },
@@ -54,9 +60,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 1,
-      "subcategoryId": 4,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 4,
       "authorId": 4,
+      "wantToLearnCategoryId": [2, 3],
+      "wantToLearnSubcategoryId": [11, 12, 22],
       "likesCount": 28,
       "createdAt": "2024-01-04T11:20:00Z"
     },
@@ -69,9 +77,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 1,
-      "subcategoryId": 5,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 5,
       "authorId": 5,
+      "wantToLearnCategoryId": [2, 6],
+      "wantToLearnSubcategoryId": [14, 15, 38],
       "likesCount": 53,
       "createdAt": "2024-01-05T10:15:00Z"
     },
@@ -84,9 +94,11 @@
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
       ],
-      "categoryId": 1,
-      "subcategoryId": 6,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 6,
       "authorId": 6,
+      "wantToLearnCategoryId": [3, 5],
+      "wantToLearnSubcategoryId": [20, 21, 33],
       "likesCount": 41,
       "createdAt": "2024-01-06T13:20:00Z"
     },
@@ -99,9 +111,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 1,
-      "subcategoryId": 7,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 7,
       "authorId": 7,
+      "wantToLearnCategoryId": [4, 6],
+      "wantToLearnSubcategoryId": [25, 26, 40],
       "likesCount": 36,
       "createdAt": "2024-01-07T15:40:00Z"
     },
@@ -114,9 +128,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 1,
-      "subcategoryId": 8,
+      "canTeachCategoryId": 1,
+      "canTeachSubcategoryId": 8,
       "authorId": 8,
+      "wantToLearnCategoryId": [2, 3],
+      "wantToLearnSubcategoryId": [13, 16, 19],
       "likesCount": 59,
       "createdAt": "2024-01-08T08:30:00Z"
     },
@@ -129,9 +145,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 2,
-      "subcategoryId": 9,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 9,
       "authorId": 9,
+      "wantToLearnCategoryId": [1, 3],
+      "wantToLearnSubcategoryId": [4, 5, 23],
       "likesCount": 47,
       "createdAt": "2024-01-09T12:00:00Z"
     },
@@ -144,9 +162,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
       ],
-      "categoryId": 2,
-      "subcategoryId": 10,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 10,
       "authorId": 10,
+      "wantToLearnCategoryId": [4, 5],
+      "wantToLearnSubcategoryId": [27, 28, 31],
       "likesCount": 38,
       "createdAt": "2024-01-10T17:25:00Z"
     },
@@ -159,9 +179,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
       ],
-      "categoryId": 2,
-      "subcategoryId": 11,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 11,
       "authorId": 11,
+      "wantToLearnCategoryId": [1, 6],
+      "wantToLearnSubcategoryId": [3, 8, 41],
       "likesCount": 42,
       "createdAt": "2024-01-11T09:15:00Z"
     },
@@ -174,9 +196,11 @@
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 2,
-      "subcategoryId": 12,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 12,
       "authorId": 12,
+      "wantToLearnCategoryId": [3, 4],
+      "wantToLearnSubcategoryId": [20, 21, 29],
       "likesCount": 51,
       "createdAt": "2024-01-12T14:50:00Z"
     },
@@ -189,9 +213,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 2,
-      "subcategoryId": 13,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 13,
       "authorId": 13,
+      "wantToLearnCategoryId": [1, 5],
+      "wantToLearnSubcategoryId": [2, 7, 34],
       "likesCount": 34,
       "createdAt": "2024-01-13T11:30:00Z"
     },
@@ -204,9 +230,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 2,
-      "subcategoryId": 14,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 14,
       "authorId": 14,
+      "wantToLearnCategoryId": [3, 6],
+      "wantToLearnSubcategoryId": [17, 18, 37],
       "likesCount": 29,
       "createdAt": "2024-01-14T16:20:00Z"
     },
@@ -219,9 +247,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 2,
-      "subcategoryId": 15,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 15,
       "authorId": 15,
+      "wantToLearnCategoryId": [4, 5],
+      "wantToLearnSubcategoryId": [26, 27, 32],
       "likesCount": 48,
       "createdAt": "2024-01-15T13:45:00Z"
     },
@@ -234,9 +264,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
       ],
-      "categoryId": 2,
-      "subcategoryId": 16,
+      "canTeachCategoryId": 2,
+      "canTeachSubcategoryId": 16,
       "authorId": 16,
+      "wantToLearnCategoryId": [1, 3],
+      "wantToLearnSubcategoryId": [6, 7, 23],
       "likesCount": 37,
       "createdAt": "2024-01-16T10:10:00Z"
     },
@@ -249,9 +281,11 @@
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 3,
-      "subcategoryId": 17,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 17,
       "authorId": 17,
+      "wantToLearnCategoryId": [2, 4],
+      "wantToLearnSubcategoryId": [9, 10, 24],
       "likesCount": 55,
       "createdAt": "2024-01-17T14:35:00Z"
     },
@@ -264,9 +298,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 3,
-      "subcategoryId": 18,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 18,
       "authorId": 18,
+      "wantToLearnCategoryId": [5, 6],
+      "wantToLearnSubcategoryId": [32, 35, 38],
       "likesCount": 43,
       "createdAt": "2024-01-18T09:25:00Z"
     },
@@ -279,9 +315,11 @@
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 3,
-      "subcategoryId": 19,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 19,
       "authorId": 19,
+      "wantToLearnCategoryId": [1, 2],
+      "wantToLearnSubcategoryId": [4, 8, 13],
       "likesCount": 39,
       "createdAt": "2024-01-19T15:50:00Z"
     },
@@ -294,9 +332,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
       ],
-      "categoryId": 3,
-      "subcategoryId": 20,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 20,
       "authorId": 20,
+      "wantToLearnCategoryId": [4, 6],
+      "wantToLearnSubcategoryId": [25, 27, 40],
       "likesCount": 46,
       "createdAt": "2024-01-20T12:15:00Z"
     },
@@ -309,9 +349,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 3,
-      "subcategoryId": 21,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 21,
       "authorId": 21,
+      "wantToLearnCategoryId": [2, 5],
+      "wantToLearnSubcategoryId": [11, 14, 31],
       "likesCount": 52,
       "createdAt": "2024-01-21T17:40:00Z"
     },
@@ -324,9 +366,11 @@
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
       ],
-      "categoryId": 3,
-      "subcategoryId": 22,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 22,
       "authorId": 22,
+      "wantToLearnCategoryId": [1, 6],
+      "wantToLearnSubcategoryId": [2, 3, 42],
       "likesCount": 44,
       "createdAt": "2024-01-22T08:55:00Z"
     },
@@ -339,9 +383,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
       ],
-      "categoryId": 3,
-      "subcategoryId": 23,
+      "canTeachCategoryId": 3,
+      "canTeachSubcategoryId": 23,
       "authorId": 23,
+      "wantToLearnCategoryId": [2, 4],
+      "wantToLearnSubcategoryId": [12, 15, 28],
       "likesCount": 58,
       "createdAt": "2024-01-23T13:20:00Z"
     },
@@ -354,9 +400,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 4,
-      "subcategoryId": 24,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 24,
       "authorId": 24,
+      "wantToLearnCategoryId": [3, 5],
+      "wantToLearnSubcategoryId": [19, 20, 34],
       "likesCount": 49,
       "createdAt": "2024-01-24T16:45:00Z"
     },
@@ -369,9 +417,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH"
       ],
-      "categoryId": 4,
-      "subcategoryId": 25,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 25,
       "authorId": 25,
+      "wantToLearnCategoryId": [1, 2],
+      "wantToLearnSubcategoryId": [7, 8, 13],
       "likesCount": 35,
       "createdAt": "2024-01-25T11:10:00Z"
     },
@@ -384,9 +434,11 @@
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
       ],
-      "categoryId": 4,
-      "subcategoryId": 26,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 26,
       "authorId": 26,
+      "wantToLearnCategoryId": [3, 6],
+      "wantToLearnSubcategoryId": [22, 23, 39],
       "likesCount": 41,
       "createdAt": "2024-01-26T14:35:00Z"
     },
@@ -399,9 +451,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
       ],
-      "categoryId": 4,
-      "subcategoryId": 27,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 27,
       "authorId": 27,
+      "wantToLearnCategoryId": [2, 5],
+      "wantToLearnSubcategoryId": [10, 11, 32],
       "likesCount": 56,
       "createdAt": "2024-01-27T09:00:00Z"
     },
@@ -414,9 +468,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 4,
-      "subcategoryId": 28,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 28,
       "authorId": 28,
+      "wantToLearnCategoryId": [1, 6],
+      "wantToLearnSubcategoryId": [3, 6, 37],
       "likesCount": 47,
       "createdAt": "2024-01-28T17:25:00Z"
     },
@@ -429,9 +485,11 @@
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 4,
-      "subcategoryId": 29,
+      "canTeachCategoryId": 4,
+      "canTeachSubcategoryId": 29,
       "authorId": 29,
+      "wantToLearnCategoryId": [2, 3],
+      "wantToLearnSubcategoryId": [9, 12, 18],
       "likesCount": 38,
       "createdAt": "2024-01-29T12:50:00Z"
     },
@@ -444,9 +502,11 @@
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 5,
-      "subcategoryId": 30,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 30,
       "authorId": 30,
+      "wantToLearnCategoryId": [3, 4],
+      "wantToLearnSubcategoryId": [17, 23, 26],
       "likesCount": 44,
       "createdAt": "2024-01-30T15:15:00Z"
     },
@@ -459,9 +519,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
       ],
-      "categoryId": 5,
-      "subcategoryId": 31,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 31,
       "authorId": 31,
+      "wantToLearnCategoryId": [2, 6],
+      "wantToLearnSubcategoryId": [13, 15, 38],
       "likesCount": 51,
       "createdAt": "2024-01-31T10:40:00Z"
     },
@@ -474,9 +536,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 5,
-      "subcategoryId": 32,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 32,
       "authorId": 32,
+      "wantToLearnCategoryId": [1, 4],
+      "wantToLearnSubcategoryId": [5, 7, 24],
       "likesCount": 62,
       "createdAt": "2024-02-01T13:05:00Z"
     },
@@ -489,9 +553,11 @@
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
       ],
-      "categoryId": 5,
-      "subcategoryId": 33,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 33,
       "authorId": 33,
+      "wantToLearnCategoryId": [3, 4],
+      "wantToLearnSubcategoryId": [19, 20, 28],
       "likesCount": 39,
       "createdAt": "2024-02-02T16:30:00Z"
     },
@@ -504,9 +570,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 5,
-      "subcategoryId": 34,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 34,
       "authorId": 34,
+      "wantToLearnCategoryId": [2, 6],
+      "wantToLearnSubcategoryId": [10, 12, 41],
       "likesCount": 53,
       "createdAt": "2024-02-03T11:55:00Z"
     },
@@ -519,9 +587,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 5,
-      "subcategoryId": 35,
+      "canTeachCategoryId": 5,
+      "canTeachSubcategoryId": 35,
       "authorId": 35,
+      "wantToLearnCategoryId": [1, 4],
+      "wantToLearnSubcategoryId": [2, 4, 29],
       "likesCount": 46,
       "createdAt": "2024-02-04T14:20:00Z"
     },
@@ -534,9 +604,11 @@
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz",
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi"
       ],
-      "categoryId": 6,
-      "subcategoryId": 36,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 36,
       "authorId": 36,
+      "wantToLearnCategoryId": [2, 3],
+      "wantToLearnSubcategoryId": [9, 14, 21],
       "likesCount": 68,
       "createdAt": "2024-02-05T09:45:00Z"
     },
@@ -549,9 +621,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY"
       ],
-      "categoryId": 6,
-      "subcategoryId": 37,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 37,
       "authorId": 37,
+      "wantToLearnCategoryId": [4, 5],
+      "wantToLearnSubcategoryId": [25, 27, 33],
       "likesCount": 57,
       "createdAt": "2024-02-06T17:10:00Z"
     },
@@ -564,9 +638,11 @@
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc",
         "https://allwebs.ru/image/english-books-stacks-table-working-space.dHswlz"
       ],
-      "categoryId": 6,
-      "subcategoryId": 38,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 38,
       "authorId": 38,
+      "wantToLearnCategoryId": [1, 2],
+      "wantToLearnSubcategoryId": [1, 8, 16],
       "likesCount": 49,
       "createdAt": "2024-02-07T12:35:00Z"
     },
@@ -579,9 +655,11 @@
         "https://allwebs.ru/image/caucasian-businessman-office-shoot.dHsxhY",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 6,
-      "subcategoryId": 39,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 39,
       "authorId": 39,
+      "wantToLearnCategoryId": [3, 5],
+      "wantToLearnSubcategoryId": [17, 23, 32],
       "likesCount": 42,
       "createdAt": "2024-02-08T15:00:00Z"
     },
@@ -594,9 +672,11 @@
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL",
         "https://allwebs.ru/image/close-up-hand-with-some-books.dHs7Uc"
       ],
-      "categoryId": 6,
-      "subcategoryId": 40,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 40,
       "authorId": 40,
+      "wantToLearnCategoryId": [4, 5],
+      "wantToLearnSubcategoryId": [26, 28, 34],
       "likesCount": 71,
       "createdAt": "2024-02-09T10:25:00Z"
     },
@@ -609,9 +689,11 @@
         "https://allwebs.ru/image/top-view-business-man-working-laptop.dHsGDi",
         "https://allwebs.ru/image/front-view-woman-working-as-interior-designer.dHsJRs"
       ],
-      "categoryId": 6,
-      "subcategoryId": 41,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 41,
       "authorId": 41,
+      "wantToLearnCategoryId": [2, 3],
+      "wantToLearnSubcategoryId": [11, 14, 22],
       "likesCount": 45,
       "createdAt": "2024-02-10T13:50:00Z"
     },
@@ -624,9 +706,11 @@
         "https://allwebs.ru/image/senior-woman-taking-online-class-her-tablet.dHsSKH",
         "https://allwebs.ru/image/close-up-female-teacher-preparing-lesson-laptop.dHsTWL"
       ],
-      "categoryId": 6,
-      "subcategoryId": 42,
+      "canTeachCategoryId": 6,
+      "canTeachSubcategoryId": 42,
       "authorId": 42,
+      "wantToLearnCategoryId": [1, 5],
+      "wantToLearnSubcategoryId": [3, 5, 31],
       "likesCount": 54,
       "createdAt": "2024-02-11T16:15:00Z"
     }
