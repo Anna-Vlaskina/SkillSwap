@@ -3,11 +3,6 @@
   gap: 16px;
 }
 
-.likeButton svg {
-  width: 24px !important;
-  height: 24px !important;
-}
-
 .share_button {
   background: transparent;
 }
