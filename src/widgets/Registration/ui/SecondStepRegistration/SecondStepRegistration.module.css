@@ -1,0 +1,72 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.avatarSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.row .formField {
+  flex: 1;
+}
+
+.skillsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skillsLabel {
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text);
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkboxLabel {
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text);
+  cursor: pointer;
+  user-select: none;
+}
+
