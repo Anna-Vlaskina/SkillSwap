@@ -1,0 +1,9 @@
+.dropDownWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--caption-color);
+  border-radius: 12px;
+  width: fit-content;
+  gap: 40px;
+  padding: 60px;
+}

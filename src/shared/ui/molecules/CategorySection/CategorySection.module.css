@@ -1,0 +1,16 @@
+.categorySection {
+  padding-right: 100px;
+}
+
+.containerWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.subcategories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
