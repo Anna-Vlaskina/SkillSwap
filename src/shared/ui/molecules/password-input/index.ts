@@ -1,1 +1,1 @@
-export { PasswordInputUI } from './Passwordinput';
+export { PasswordInputUI } from './PasswordInput';

@@ -13,7 +13,7 @@ const LikeButton: FC<LikeButtonProps> = ({
   colorChecked,
   showCount = false,
   count = 0,
-  size = 'sm',
+  size = 'md',
   stopPropagation = true
 }) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -40,7 +40,7 @@ const LikeButton: FC<LikeButtonProps> = ({
     ? 'Удалить из избранного' 
     : 'Добавить в избранное';
 
-  const iconSize = 16;
+  const iconSize = 24;
 
   const buttonStyle = colorUnchecked || colorChecked ? {
     color: liked ? (colorChecked || 'var(--accent-color)') : (colorUnchecked || 'var(--text-color)')

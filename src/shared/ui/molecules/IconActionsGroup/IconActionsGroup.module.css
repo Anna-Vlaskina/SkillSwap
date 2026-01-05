@@ -1,0 +1,12 @@
+.groupIcon {
+  display: flex;
+  gap: 16px;
+}
+
+.share_button {
+  background: transparent;
+}
+
+.moreSquare_button {
+  background: transparent;
+}
