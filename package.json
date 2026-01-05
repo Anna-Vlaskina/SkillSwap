@@ -26,8 +26,10 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.1",
     "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
     "nanoid": "^5.1.6",
     "react": "^19.2.0",
+    "react-datepicker": "^9.1.0",
     "react-dom": "^19.2.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.10.1",
@@ -42,6 +44,7 @@
     "@storybook/react-vite": "^10.1.10",
     "@types/node": "^24.10.3",
     "@types/react": "^19.2.5",
+    "@types/react-datepicker": "^6.2.0",
     "@types/react-dom": "^19.2.3",
     "@types/react-router-dom": "^5.3.3",
     "@typescript-eslint/eslint-plugin": "^8.49.0",
