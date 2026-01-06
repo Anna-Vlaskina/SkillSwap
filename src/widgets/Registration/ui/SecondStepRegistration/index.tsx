@@ -4,9 +4,8 @@ import Input from '@/shared/ui/input/Input';
 import { DatePicker } from '@/shared/ui/molecules/date-picker/DatePicker';
 import SelectWithArrowIcon from '@/shared/ui/molecules/SelectWithArrowIcon/SelectWithArrowIcon';
 import SelectWithSearchAndClear from '@/shared/ui/molecules/SelectWithSearchAndClear/SelectWithSearchAndClear';
-import { CheckBoxUI } from '@/shared/ui/checkbox';
+import SelectWithCheckboxes from '@/shared/ui/molecules/select-with-checkboxes';
 import { ActionButtons } from '@/shared/ui/molecules/action-buttons';
-import { Icon } from '@/shared/ui/icon';
 import styles from './SecondStepRegistration.module.css';
 
 export interface SecondStepRegistrationProps {
@@ -52,11 +51,6 @@ const mockSkills = [
   { value: 'cooking', label: 'Кулинария' },
   { value: 'music', label: 'Музыка' },
 ];
-
-// Иконка для чекбокса
-const CheckboxIcon = (
-  <Icon name="checkbox-done" size={14} />
-);
 
 export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   data,
@@ -109,21 +103,13 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   };
 
   // Обработчик изменения навыков для изучения
-  const handleWantToLearnChange = (skillValue: string, checked: boolean) => {
-    const currentSkills = data.wantToLearn || [];
-    const newSkills = checked
-      ? [...currentSkills, skillValue]
-      : currentSkills.filter(s => s !== skillValue);
-    onChange({ ...data, wantToLearn: newSkills });
+  const handleWantToLearnChange = (selected: string[]) => {
+    onChange({ ...data, wantToLearn: selected });
   };
 
   // Обработчик изменения навыков для преподавания
-  const handleCanTeachChange = (skillValue: string, checked: boolean) => {
-    const currentSkills = data.canTeach || [];
-    const newSkills = checked
-      ? [...currentSkills, skillValue]
-      : currentSkills.filter(s => s !== skillValue);
-    onChange({ ...data, canTeach: newSkills });
+  const handleCanTeachChange = (selected: string[]) => {
+    onChange({ ...data, canTeach: selected });
   };
 
   return (
@@ -133,7 +119,7 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         <AvatarUpload
           avatarUrl={avatarUrl}
           onChange={handleAvatarChange}
-          size="lg"
+          size="sm"
           name={data.name || 'Пользователь'}
         />
       </div>
@@ -186,48 +172,30 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
 
       {/* Навыки для изучения */}
       <div className={styles.skillsSection}>
-        <label className={styles.skillsLabel}>Чему хочу научиться</label>
-        <div className={styles.checkboxGroup}>
-          {mockSkills.map((skill) => (
-            <div key={skill.value} className={styles.checkboxItem}>
-              <CheckBoxUI
-                id={`want-to-learn-${skill.value}`}
-                checked={(data.wantToLearn || []).includes(skill.value)}
-                onChange={(checked) => handleWantToLearnChange(skill.value, checked)}
-                icon={CheckboxIcon}
-              />
-              <label 
-                htmlFor={`want-to-learn-${skill.value}`} 
-                className={styles.checkboxLabel}
-              >
-                {skill.label}
-              </label>
-            </div>
-          ))}
-        </div>
+        <SelectWithCheckboxes
+          label="Категория навыка, которому хотите научиться"
+          options={mockSkills}
+          selectedValues={data.wantToLearn || []}
+          onChange={handleWantToLearnChange}
+          placeholder="Выберите категорию"
+          showSelectAll={true}
+          selectAllLabel="Выбрать все"
+          searchable={true}
+        />
       </div>
 
       {/* Навыки для преподавания */}
       <div className={styles.skillsSection}>
-        <label className={styles.skillsLabel}>Чему могу научить</label>
-        <div className={styles.checkboxGroup}>
-          {mockSkills.map((skill) => (
-            <div key={skill.value} className={styles.checkboxItem}>
-              <CheckBoxUI
-                id={`can-teach-${skill.value}`}
-                checked={(data.canTeach || []).includes(skill.value)}
-                onChange={(checked) => handleCanTeachChange(skill.value, checked)}
-                icon={CheckboxIcon}
-              />
-              <label 
-                htmlFor={`can-teach-${skill.value}`} 
-                className={styles.checkboxLabel}
-              >
-                {skill.label}
-              </label>
-            </div>
-          ))}
-        </div>
+        <SelectWithCheckboxes
+          label="Подкатегория навыка, которому хотите научиться"
+          options={mockSkills}
+          selectedValues={data.canTeach || []}
+          onChange={handleCanTeachChange}
+          placeholder="Выберите подкатегорию"
+          showSelectAll={true}
+          selectAllLabel="Выбрать все"
+          searchable={true}
+        />
       </div>
 
       {/* Кнопки навигации */}
