@@ -1,10 +1,10 @@
-import { TagColor } from "../tag";
+import { TagColor } from '../tag';
 
+// type.ts - обновляем интерфейс
 export interface SkillGroupProps {
   title: string;
-  skills: string[];
+  skills: (string | { name: string; color: TagColor })[]; // Изменение здесь
   type?: TagColor;
   className?: string;
   maxTags?: number;
-
 }

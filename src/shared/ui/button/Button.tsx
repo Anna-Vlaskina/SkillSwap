@@ -1,5 +1,5 @@
 import React from 'react';
-import { ButtonProps, IconPosition } from './type'; 
+import { ButtonProps, IconPosition } from './type';
 import styles from './Button.module.css';
 
 /** * UI-атом "Кнопка"
@@ -20,9 +20,8 @@ export const ButtonUI: React.FC<ButtonProps> = ({
   disabled = false,
   onClick,
   style,
-  className
+  className,
 }) => {
-  
   // Динамическое формирование классов
   const buttonClasses = [
     styles.button,
@@ -31,11 +30,13 @@ export const ButtonUI: React.FC<ButtonProps> = ({
     fullWidth ? styles.fullWidth : null,
     disabled ? styles.disabled : null,
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <button
-      type="button" 
+      type="button"
       className={buttonClasses}
       onClick={onClick}
       disabled={disabled}
@@ -43,7 +44,7 @@ export const ButtonUI: React.FC<ButtonProps> = ({
     >
       {/* Отображение иконки, если она передана */}
       {icon && <span className={styles.iconWrapper}>{icon}</span>}
-      
+
       {/* Текст кнопки */}
       <span className={styles.label}>{label}</span>
     </button>

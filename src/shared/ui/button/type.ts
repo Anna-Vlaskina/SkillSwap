@@ -6,11 +6,11 @@ export type ButtonHTMLType = 'button' | 'submit' | 'reset';
 export interface ButtonProps {
   /** Текст кнопки */
   label: string;
-  /** Вариант кнопки: 
+  /** Вариант кнопки:
    * 'filled' — зеленая кнопка без рамки
    * 'outlined' — белая кнопка с зеленой рамкой
    * 'outlined-no-border' - белая кнопка без рамки */
-      
+
   variant: 'filled' | 'outlined' | 'outlined-no-border';
   /** Опциональная иконка слева или справа на кнопке */
   icon?: React.ReactNode;

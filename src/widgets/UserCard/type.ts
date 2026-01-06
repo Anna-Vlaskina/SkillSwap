@@ -9,6 +9,7 @@ export interface UserCardProps {
     reviewsCount?: number;
     age: number;
     location: string;
+    isLiked: boolean;
   };
 
   // Навыки
