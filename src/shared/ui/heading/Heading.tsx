@@ -1,6 +1,6 @@
 // src/shared/ui/atoms/heading/Heading.tsx
 import React from "react";
-import { HeadingProps } from "./type";
+import { HeadingProps } from "./types";
 import styles from "./Heading.module.css";
 
 export const Heading: React.FC<HeadingProps> = ({
@@ -16,7 +16,6 @@ export const Heading: React.FC<HeadingProps> = ({
   // Явно указываем, что Tag — это валидный HTML-элемент
   const Tag = `h${level}` as keyof React.JSX.IntrinsicElements;
 
-  // Замена clsx: фильтруем пустые значения и соединяем через пробел
   const classes = [
     styles.heading,
     styles[`level${level}`],
