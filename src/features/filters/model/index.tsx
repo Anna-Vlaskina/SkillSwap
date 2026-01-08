@@ -1,25 +1,42 @@
 import FilterUI from '@/features/filter/ui/filter';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export type LearnRadio = 'all' | 'wantToLern' | 'canToLern';
-export type GenderRadio = 'non' | 'man' | 'women';
+export type LearnRadio = 'all' | 'wantToLearn' | 'canTeach';
+export type GenderRadio = 'null' | 'male' | 'female';
 
 const Filter = () => {
-  const [city, setSity] = useState<string[]>([]);
+  const [city, setCity] = useState<string[]>([]);
   const [skills, setSkills] = useState<string[]>([]);
-  const [learn, setLern] = useState<LearnRadio>('all');
-  const [gender, setGender] = useState<GenderRadio>('non');
+  const [learnValue, setLearnValue] = useState<LearnRadio>('all');
+  const [genderValue, setGenderValue] = useState<GenderRadio>('null');
 
   const selectFilter = {
     city,
     skills,
-    learn,
-    gender,
+    learnValue,
+    genderValue,
   };
 
-  const handleSelectFilter = () => {};
+  useEffect(() => {
+    // console.log('learn changed:', learnValue);
+    // console.log('gender changed:', genderValue);
+    console.log('gender changed:', selectFilter.genderValue);
+  }, [selectFilter.learnValue, selectFilter.genderValue]);
 
-  return <FilterUI />;
+  const handleSelectLearn = (value: LearnRadio) => setLearnValue(value);
+  const handleSelectGender = (value: GenderRadio) => setGenderValue(value);
+  const handleSelectSkills = (value: string[]) => setSkills(value);
+  const handleSelectCity = (value: string[]) => setCity(value);
+
+  return (
+    <FilterUI
+      onLearnChange={handleSelectLearn}
+      onGenderChange={handleSelectGender}
+      onSkillsChange={handleSelectSkills}
+      onCityChange={handleSelectCity}
+      filter={selectFilter}
+    />
+  );
 };
 
 export default Filter;

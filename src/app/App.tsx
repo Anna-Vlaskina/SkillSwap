@@ -1,4 +1,4 @@
-import Filter from '@/widgets/FiltersPanel/ui/filter';
+import Filter from '@/features/filters/model';
 
 export default function App() {
   return (

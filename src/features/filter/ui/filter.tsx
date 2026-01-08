@@ -14,8 +14,17 @@ import { OptionList } from '@/shared/lib/helpers/optionList';
 import { RadioItemUI } from '@/shared/ui/radio';
 import { AccordionGroup } from '@/widgets/Filters/AccordionGroup/accordionGroup';
 import { CityGroupUI } from '@/widgets/Filters/cityGroup';
+import { LearnRadio, GenderRadio } from '@/features/filters/model';
 
-const FilterUI = () => {
+interface IFilterUI {
+  filter: { city: string[]; skills: string[]; learnValue: LearnRadio; genderValue: GenderRadio };
+  onLearnChange: (value: LearnRadio) => void;
+  onGenderChange: (value: GenderRadio) => void;
+  onSkillsChange: (value: string[]) => void;
+  onCityChange: (value: string[]) => void;
+}
+
+const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange }: IFilterUI) => {
   return (
     <>
       <h2 className={styles.title}>Фильтры</h2>
@@ -28,9 +37,9 @@ const FilterUI = () => {
               title: item.title,
               value: item.value,
               name: item.name,
-              onChange: item.onChange,
             })}
             getKey={item => item.value}
+            onChange={onLearnChange}
           />
         </div>
         <section className={styles.selectWrapper}>
@@ -53,9 +62,9 @@ const FilterUI = () => {
                 title: item.title,
                 value: item.value,
                 name: item.name,
-                onChange: item.onChange,
               })}
               getKey={item => item.value}
+              onChange={onGenderChange}
             />
           </div>
         </section>

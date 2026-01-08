@@ -30,40 +30,34 @@ export const LearnRadioArray = [
     title: 'Все',
     value: 'all',
     name: 'Learn',
-    onChange: () => {},
   },
   {
     title: 'Хочу научиться',
-    value: 'learn',
+    value: 'wantToLearn',
     name: 'Learn',
-    onChange: () => {},
   },
   {
     title: 'Могу научиться',
-    value: 'teach',
+    value: 'canTeach',
     name: 'Learn',
-    onChange: () => {},
   },
 ];
 
 export const GenderRadioArray: typeRadioArray[] = [
   {
     title: 'Не имеет значения',
-    value: 'non',
+    value: 'null',
     name: 'Gender',
-    onChange: () => {},
   },
   {
     title: 'Мужской',
-    value: 'men',
+    value: 'male',
     name: 'Gender',
-    onChange: () => {},
   },
   {
     title: 'Женский',
-    value: 'women',
+    value: 'female',
     name: 'Gender',
-    onChange: () => {},
   },
 ];
 
