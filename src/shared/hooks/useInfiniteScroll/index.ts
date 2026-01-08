@@ -4,7 +4,7 @@ import { UseInfiniteScrollProps } from'./types';
 /**
  * Универсальный хук для бесконечной прокрутки
  */
-export const useInfiniteScroll = ({
+export const useInfiniteScroll = <T extends Element>({
   target,
   onLoadMore,
   hasMore,
@@ -12,7 +12,7 @@ export const useInfiniteScroll = ({
   rootMargin = '0px',
   threshold = 0.1,
   isLoading = false,
-}: UseInfiniteScrollProps) => {
+}: UseInfiniteScrollProps<T>) => {
 const observerRef = useRef<IntersectionObserver | null>(null);
 
 useEffect(() => {
