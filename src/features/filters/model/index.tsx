@@ -1,4 +1,4 @@
-import FilterUI from '@/features/filter/ui/filter';
+import FilterUI from '@/widgets/FiltersPanel/ui/filter';
 import { useEffect, useState } from 'react';
 
 export type LearnRadio = 'all' | 'wantToLearn' | 'canTeach';

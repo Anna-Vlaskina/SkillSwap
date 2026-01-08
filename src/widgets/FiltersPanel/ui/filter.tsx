@@ -12,19 +12,26 @@ import {
 import styles from './filter.module.css';
 import { OptionList } from '@/shared/lib/helpers/optionList';
 import { RadioItemUI } from '@/shared/ui/radio';
-import { CityGroupUI } from '@/shared/ui/molecules/cityGroup';
 import { AccordionGroup } from '@/widgets/Filters/AccordionGroup/accordionGroup';
-import { IRadioItemUI } from '@/shared/ui/radio/types';
-import { Heading } from '@/shared/ui/heading';
+import { CityGroupUI } from '@/widgets/Filters/cityGroup';
+import { LearnRadio, GenderRadio } from '@/features/filters/model';
+import { Heading } from '@/shared/ui/heading/Heading';
 
-const FilterUI = () => {
+interface IFilterUI {
+  filter: { city: string[]; skills: string[]; learnValue: LearnRadio; genderValue: GenderRadio };
+  onLearnChange: (value: LearnRadio) => void;
+  onGenderChange: (value: GenderRadio) => void;
+  onSkillsChange: (value: string[]) => void;
+  onCityChange: (value: string[]) => void;
+}
+
+const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange }: IFilterUI) => {
   return (
     <>
-      {/* <h2 className={styles.title}>Фильтры</h2> */}
       <Heading fontWeight='medium' level={2} className={styles.title}>Фильтры</Heading>
       <div className={styles.container}>
         <div className={styles.radioGroup}>
-          <OptionList<typeRadioArray, IRadioItemUI>
+          <OptionList<typeRadioArray, typeRadioArray>
             array={LearnRadioArray}
             component={RadioItemUI}
             mapProps={item => ({
@@ -33,6 +40,7 @@ const FilterUI = () => {
               name: item.name,
             })}
             getKey={item => item.value}
+            onChange={onLearnChange}
           />
         </div>
         <section className={styles.selectWrapper}>
@@ -48,7 +56,7 @@ const FilterUI = () => {
         <section>
           <h3 className={styles.subTitle}>Пол автора</h3>
           <div className={styles.radioGroup}>
-            <OptionList<typeRadioArray, IRadioItemUI>
+            <OptionList<typeRadioArray, typeRadioArray>
               array={GenderRadioArray}
               component={RadioItemUI}
               mapProps={item => ({
@@ -57,6 +65,7 @@ const FilterUI = () => {
                 name: item.name,
               })}
               getKey={item => item.value}
+              onChange={onGenderChange}
             />
           </div>
         </section>
