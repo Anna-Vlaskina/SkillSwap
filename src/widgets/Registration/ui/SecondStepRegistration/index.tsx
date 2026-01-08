@@ -178,9 +178,7 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
           selectedValues={data.wantToLearn || []}
           onChange={handleWantToLearnChange}
           placeholder="Выберите категорию"
-          showSelectAll={true}
           selectAllLabel="Выбрать все"
-          searchable={true}
         />
       </div>
 
@@ -192,9 +190,7 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
           selectedValues={data.canTeach || []}
           onChange={handleCanTeachChange}
           placeholder="Выберите подкатегорию"
-          showSelectAll={true}
           selectAllLabel="Выбрать все"
-          searchable={true}
         />
       </div>
 
