@@ -1,0 +1,190 @@
+.root {
+  width: 100%;
+  position: relative;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-family-text);
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.selectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 18px;
+  font-family: var(--font-family-text);
+  line-height: 1;
+  background: #ffffff;
+  border: 1px solid #c9d2c0;
+  border-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.trigger:focus-visible {
+  border-color: #2e90fa;
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(46 144 250 / 25%);
+}
+
+.trigger.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.trigger.error {
+  border-color: #f04438;
+}
+
+.value {
+  overflow: hidden;
+  color: #1a1a1a;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.placeholder {
+  overflow: hidden;
+  color: #6f7a66;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.iconWrapper {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 150ms ease;
+}
+
+.iconWrapper:first-child {
+  left: 14px;
+}
+
+.iconWrapper:last-child {
+  right: 14px;
+}
+
+.iconRotated {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.iconLeft .trigger {
+  padding-left: 44px;
+}
+
+.iconRight .trigger {
+  padding-right: 44px;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: 300px;
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: #ffffff;
+  border: 1px solid #c9d2c0;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+}
+
+.searchContainer {
+  padding: 8px 14px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.searchInputWrapper {
+  margin-bottom: 0;
+}
+
+.selectAllContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e5e5;
+  cursor: pointer;
+}
+
+.selectAllContainer:hover {
+  background: rgb(0 0 0 / 3%);
+}
+
+.selectAllLabel {
+  color: #1a1a1a;
+  font-size: 18px;
+  font-family: var(--font-family-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.optionsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.option:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+.optionDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.optionDisabled:hover {
+  background: transparent;
+}
+
+.optionLabel {
+  color: #1a1a1a;
+  font-size: 18px;
+  font-family: var(--font-family-text);
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
+}
+
+.optionDisabled .optionLabel {
+  cursor: not-allowed;
+}
+
+.emptyMessage {
+  padding: 12px 14px;
+  color: #6f7a66;
+  font-size: 16px;
+  font-family: var(--font-family-text);
+  text-align: center;
+}
+
