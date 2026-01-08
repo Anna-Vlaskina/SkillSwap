@@ -19,7 +19,7 @@ export const Default: Story = {
       name: 'Иван',
       age: 34,
       location: 'Санкт-Петербург',
-      avatar: 'https://i.pravatar.cc/300?img=7', 
+      avatar: 'https://i.pravatar.cc/300?img=7',
     },
   },
 };

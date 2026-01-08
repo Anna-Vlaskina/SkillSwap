@@ -1,0 +1,19 @@
+.CardWrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  max-width: 324px;
+  max-height: 368px;
+  border-radius: 12px;
+  gap: 20px;
+}
+
+.UserInfoWrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.Button {
+  margin: 4px 0;
+}
