@@ -8,12 +8,15 @@
     box-sizing: border-box;
     background-color: var(--bg-color);
     border-bottom: 1px solid var(--border-color);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-text);
+    color: var(--text-color);
 }
 
 .left {
     display: flex;
     align-items: center;
-    gap: 40px; 
+    gap: 32px;
 }
 
 .nav {
@@ -24,8 +27,6 @@
 
 .navLink {
     position: static;
-    font-size: var(--font-size-text);
-    color: var(--text-color);
     cursor: pointer;
     display: flex;
     justify-content: flex-start;
@@ -33,11 +34,15 @@
     gap: 4px;
 }
 
+.navLink:hover {
+    color: var(--caption-color);
+}
+
 .right {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-left: auto; 
+    gap: 32px;
+    margin-left: 32px; 
 }
 
 .themeToggle {
@@ -49,6 +54,10 @@
     border-radius: 50%;
     background: transparent;
     border: none;
+}
+
+.themeToggle:hover{
+    background-color: var(--button-hover-color);
 }
 
 .actions {
