@@ -1,17 +1,18 @@
-import React from 'react';
+// src/widgets/Layout/Header/HeaderAuth/HeaderAuth.tsx
+import React, { useState } from 'react';
 import { Logo } from '@/shared/ui/logo';
 import { Icon } from '@/shared/ui/icon';
-import Input from '@/shared/ui/input/Input';
+import { SearchInput } from '@/shared/ui/molecules/SearchInput/SearchInput'; 
 import AvatarUI from '@/shared/ui/avatar/Avatar'; 
 import { UserName } from '@/shared/ui/user-name'; 
 import { LikeButton } from '@/shared/ui/likeButton';
+import AllSkillsDropDown from '@/shared/ui/molecules/allSkillsDropDown/allSkills';
 import { HeaderAuthProps } from '../Header.types';
 import styles from './HeaderAuth.module.css';
 
 export const HeaderAuth: React.FC<HeaderAuthProps> = (props) => {
     const {
         onLogoClick,
-        onSkillSelect,
         onSearch,
         onThemeToggle,
         onNotifications,
@@ -22,7 +23,8 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = (props) => {
         className
     } = props;
 
-    // Предотвращаем падение, если user не передан
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     if (!user) return null;
 
     return (
@@ -31,21 +33,28 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = (props) => {
                 <Logo text="SkillSwap" onClick={onLogoClick} />
                 <nav className={styles.nav}>
                     <span className={styles.navLink}>О проекте</span>
-                    <div className={styles.navLink} onClick={() => onSkillSelect?.('all')}>
+                    <div 
+                        className={`${styles.navLink} ${isMenuOpen ? styles.active : ''}`} 
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    >
                         <span>Все навыки</span>
                         <Icon name="chevron-down" size={16} />
+                        {isMenuOpen && (
+                            <div className={styles.dropDownContainer}>
+                                <AllSkillsDropDown />
+                            </div>
+                        )}
                     </div>
                 </nav>
             </div>
 
             <div className={styles.center}>
-                <Input
+                <SearchInput
                     placeholder="Искать навык"
                     value={searchValue || ''}
-                    onChange={(val) => onSearch?.(val)}
-                    fullWidth
-                    // Убедись, что иконка поиска центрирована в самом Input
-                    icon={<Icon name="search" size={20} />}
+                    // Фикс: передаем пустую функцию, если onSearch undefined
+                    onChange={onSearch || (() => {})} 
+                    className={styles.searchInput}
                 />
             </div>
 
@@ -66,9 +75,7 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = (props) => {
                 </div>
 
                 <div className={styles.profile} onClick={onProfile}>
-                    {/* name для компонента UserName */}
                     <UserName name={user.name} size="sm" />
-                    {/* size="small" согласно твоему комментарию */}
                     <AvatarUI src={user.avatar} size="small" alt={user.name} />
                 </div>
             </div>

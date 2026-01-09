@@ -1,18 +1,19 @@
 .header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start; 
     padding: 16px 32px;
     width: 100%;
     height: 80px; 
     box-sizing: border-box;
-    color: var(--text-color);
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .left {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 40px; 
 }
 
 .nav {
@@ -22,33 +23,22 @@
 }
 
 .navLink {
-    font-size: var( --font-size-text);
-    font-weight: var(--font-weight-regular);
+    position: static;
+    font-size: var(--font-size-text);
     color: var(--text-color);
     cursor: pointer;
     display: flex;
+    justify-content: flex-start;
     align-items: center;
     gap: 4px;
-    transition: color 0.2s ease;
-}
-
-.navLink:hover {
-    color: var(--caption-color);
-}
-
-.center {
-    flex: 1;
-    max-width: 480px; 
-    margin: 0 40px;
 }
 
 .right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
+    margin-left: auto; 
 }
-
-
 
 .themeToggle {
     display: flex;
@@ -57,17 +47,20 @@
     cursor: pointer;
     padding: 8px;
     border-radius: 50%;
-    transition: background-color 0.2s ease;
+    background: transparent;
+    border: none;
 }
-
-.themeToggle:hover{
-    background-color: var(--button-hover-color);
-}
-
-
 
 .actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+}
+
+.dropDownContainer {
+    position: absolute;
+    top: 95px;
+    left: 35px;
+    transform: none;
+    z-index: 10;
+    min-height: 1040px;
 }
