@@ -11,7 +11,6 @@
   font-weight: var(--text-weight, 400);
   font-size: var(--font-sizetext, 12px);
   font-family: 'Roboto', sans-serif;
-  line-height: 16;
   letter-spacing: 12%;
   white-space: nowrap;
   text-overflow: ellipsis;
