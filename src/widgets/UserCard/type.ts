@@ -1,7 +1,7 @@
 export interface UserCardProps {
   // Данные пользователя
   user: {
-    id: string;
+    id: number;
     name: string;
     avatarUrl: string;
     title?: string;
