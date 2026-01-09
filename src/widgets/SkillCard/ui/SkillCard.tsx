@@ -41,6 +41,11 @@ export const SkillCardUI: React.FC<SkillCardProps> = ({ skill, user, className }
 
       {/* --- ПРАВАЯ ЧАСТЬ (Детали конкретного навыка) --- */}
       <main className={styles.skillsContainer}>
+
+        <div className={styles.actionsWrapper}>
+          <IconActionsGroupUI liked={false} onToggle={() => {}} />
+        </div>
+
         <div className={styles.contentRow}>
           {/* Левый столбец: Описание и кнопка */}
           <div className={styles.infoCol}>
@@ -52,15 +57,11 @@ export const SkillCardUI: React.FC<SkillCardProps> = ({ skill, user, className }
             />
 
             {/* Кнопка "Предложить обмен" или "Обмен предложен" */}
-            <OfferExchangeButtonUI className={styles.button} />
+            <OfferExchangeButtonUI className={styles.buttonWrapper} />
           </div>
 
           {/* Правый столбец: Иконки действий и Фотогалерея */}
-          <div className={styles.PhotoContaoner}>
-            <div className={styles.actionsWrapper}>
-              <IconActionsGroupUI liked={false} onToggle={() => {}} />
-            </div>
-
+          <div className={styles.PhotoContainer}>
             <PhotoSlider images={skill.images} />
           </div>
         </div>

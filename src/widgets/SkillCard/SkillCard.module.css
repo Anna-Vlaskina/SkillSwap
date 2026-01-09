@@ -1,11 +1,11 @@
 .mainContainer {
   /* Основной контейнер */
   display: flex;
-  overflow: hidden;
   width: 100%;
+  max-width: fit-content;
+  border-radius: 12px;
+  overflow: hidden;
   align-items: stretch;
-  max-width: 1368px;
-  border: 2px #ffff solid;
 }
 
 .userContainer {
@@ -14,9 +14,10 @@
   width: 324px;
   flex-shrink: 0;
   padding: 32px 24px;
+  margin-right: 24px;
   flex-direction: column;
-  gap: 20px;
-  background-color: #ffff;
+  background-color: #fff;
+  border-radius: 12px;
 }
 
 .skillsContainer {
@@ -24,14 +25,16 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 32px;
+  padding: 32px 52px 40px 52px;
   position: relative;
-  background-color: #ffff;
+  background-color: #fff;
+  border-radius: 12px;
 }
 
 .actionsWrapper {
   display: flex;
   justify-content: flex-end;
+  margin-bottom: 24px;
 }
 
 .contentRow {
@@ -57,16 +60,15 @@
   width: 100%;
 }
 
-.PhotoContaoner {
+.PhotoContainer {
   display: flex;
-  flex: 1;
   min-width: 0;
-  flex-direction: column;
+  background-color: #fff;
+  margin-left: 77px;
 }
 
 .sectionTitle {
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
-  margin-bottom: 12px;
+  padding: 24px 0 14px 0;
 }
