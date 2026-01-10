@@ -214,7 +214,7 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
 
   return (
     <div className={`${styles.container} ${className}`}>
-      {title && <h2 className={styles.title}>{title}</h2>}
+      
 
       <ScrollContainerUI 
         variant="scrollsite"
