@@ -4,6 +4,7 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import type { RegistrationState, RegistrationData, Step1Data, Step2Data, Step3Data } from './types';
 import { REGISTRATION_STEPS, getInitialRegistrationData } from '../lib/constants';
 import { registrationStorage } from '../lib/storage';
+import type { RootState } from '@/app/store/types';
 
 const initialState: RegistrationState = {
   currentStep: REGISTRATION_STEPS.STEP_1,
@@ -166,12 +167,12 @@ export const {
 export const registrationReducer = registrationSlice.reducer;
 
 // Селекторы
-export const selectRegistrationState = (state: { registration: RegistrationState }) => state.registration;
-export const selectCurrentStep = (state: { registration: RegistrationState }) => state.registration.currentStep;
-export const selectRegistrationData = (state: { registration: RegistrationState }) => state.registration.registrationData;
-export const selectStep1Data = (state: { registration: RegistrationState }) => state.registration.registrationData.step1;
-export const selectStep2Data = (state: { registration: RegistrationState }) => state.registration.registrationData.step2;
-export const selectStep3Data = (state: { registration: RegistrationState }) => state.registration.registrationData.step3;
-export const selectIsLoading = (state: { registration: RegistrationState }) => state.registration.isLoading;
-export const selectError = (state: { registration: RegistrationState }) => state.registration.error;
-export const selectValidationErrors = (state: { registration: RegistrationState }) => state.registration.validationErrors;
+export const selectRegistrationState = (state: RootState) => state.registration;
+export const selectCurrentStep = (state: RootState) => state.registration.currentStep;
+export const selectRegistrationData = (state: RootState) => state.registration.registrationData;
+export const selectStep1Data = (state: RootState) => state.registration.registrationData.step1;
+export const selectStep2Data = (state: RootState) => state.registration.registrationData.step2;
+export const selectStep3Data = (state: RootState) => state.registration.registrationData.step3;
+export const selectIsLoading = (state: RootState) => state.registration.isLoading;
+export const selectError = (state: RootState) => state.registration.error;
+export const selectValidationErrors = (state: RootState) => state.registration.validationErrors;
