@@ -15,11 +15,9 @@ export interface Step2Data {
 }
 
 export interface Step3Data {
-  description?: string;
-  bio?: string;
+  about?: string;
   images?: File;
   canTeach: string[];
-  
 }
 
 // 2. Все данные регистрации

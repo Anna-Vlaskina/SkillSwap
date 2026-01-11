@@ -13,8 +13,7 @@ export interface StoredStep2Data {
 }
 
 export interface StoredStep3Data {
-  description?: string;
-  bio?: string;
+  about?: string;
   imagesBase64?: string; // base64 строка вместо File
   canTeach: string[];
 }
