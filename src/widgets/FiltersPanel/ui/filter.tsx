@@ -14,21 +14,36 @@ import { OptionList } from '@/shared/lib/helpers/optionList';
 import { RadioItemUI } from '@/shared/ui/radio';
 import { AccordionGroup } from '@/widgets/Filters/AccordionGroup/accordionGroup';
 import { CityGroupUI } from '@/widgets/Filters/cityGroup';
-import { LearnRadio, GenderRadio } from '@/features/filters/model';
 import { Heading } from '@/shared/ui/heading/Heading';
+import { TLearnRadio, TGenderRadio } from '@/features/filters/hooks/useFilters/types';
 
 interface IFilterUI {
-  filter: { city: string[]; skills: string[]; learnValue: LearnRadio; genderValue: GenderRadio };
-  onLearnChange: (value: LearnRadio) => void;
-  onGenderChange: (value: GenderRadio) => void;
-  onSkillsChange: (value: string[]) => void;
-  onCityChange: (value: string[]) => void;
+  filter?: { city: string[]; skills: string[]; learnValue: TLearnRadio; genderValue: TGenderRadio };
+  onLearnChange?: (value: TLearnRadio) => void;
+  onGenderChange?: (value: TGenderRadio) => void;
+  onSkillsChange?: (label: string, checked: boolean) => void;
+  onCityChange?: (label: string, checked: boolean) => void;
+  showAllCategories?: boolean;
+  toogleShowAll?: () => void;
+  showAllCities?: boolean;
+  toggleShowAllCities?: () => void;
 }
 
-const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange }: IFilterUI) => {
+const FilterUI = ({
+  onLearnChange,
+  onGenderChange,
+  onSkillsChange,
+  onCityChange,
+  showAllCategories,
+  toogleShowAll,
+  showAllCities,
+  toggleShowAllCities,
+}: IFilterUI) => {
   return (
     <>
-      <Heading fontWeight='medium' level={2} className={styles.title}>Фильтры</Heading>
+      <Heading fontWeight="medium" level={2} className={styles.title}>
+        Фильтры
+      </Heading>
       <div className={styles.container}>
         <div className={styles.radioGroup}>
           <OptionList<typeRadioArray, typeRadioArray>
@@ -38,9 +53,9 @@ const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange 
               title: item.title,
               value: item.value,
               name: item.name,
+              onChange: onLearnChange,
             })}
             getKey={item => item.value}
-            onChange={onLearnChange}
           />
         </div>
         <section className={styles.selectWrapper}>
@@ -50,8 +65,15 @@ const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange 
             iconAccordion={iconAccordion}
             iconCheckBoxAccordion={iconCheckBoxAccordion}
             iconCheckBoxItemAccordion={iconCheckBoxItemAccordion}
+            onSkillsChange={onSkillsChange}
+            showAll={showAllCategories}
           />
-          <ListExpander icon={iconAccordion} text="Все категории" colorText="green" />
+          <ListExpander
+            icon={iconAccordion}
+            text="Все категории"
+            colorText="green"
+            onClick={toogleShowAll}
+          />
         </section>
         <section>
           <h3 className={styles.subTitle}>Пол автора</h3>
@@ -63,16 +85,21 @@ const FilterUI = ({ onLearnChange, onGenderChange, onSkillsChange, onCityChange 
                 title: item.title,
                 value: item.value,
                 name: item.name,
+                onChange: onGenderChange,
               })}
               getKey={item => item.value}
-              onChange={onGenderChange}
             />
           </div>
         </section>
         <section className={styles.citySection}>
           <h3 className={styles.subTitle}>Город</h3>
-          <CityGroupUI array={cityArray} />
-          <ListExpander icon={iconAccordion} text="Все города" colorText="green" />
+          <CityGroupUI array={cityArray} onCityChange={onCityChange} showAll={showAllCities} />
+          <ListExpander
+            icon={iconAccordion}
+            text="Все города"
+            colorText="green"
+            onClick={toggleShowAllCities}
+          />
         </section>
       </div>
     </>

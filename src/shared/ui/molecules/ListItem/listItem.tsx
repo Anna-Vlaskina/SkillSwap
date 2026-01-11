@@ -2,9 +2,9 @@
 
 import { CheckBoxUI } from '../../checkbox/Checkbox';
 import style from './listItem.module.css';
-import { IListItem } from './types';
+import { IListItemComponent } from './types';
 
-export const ListItem = ({ label, value, icon, checked, onChange }: IListItem) => (
+export const ListItem = ({ label, value, icon, checked, onChange }: IListItemComponent) => (
   <>
     <div className={style.checkboxItemContainer}>
       <CheckBoxUI id={value} icon={icon} checked={checked} onChange={onChange} />

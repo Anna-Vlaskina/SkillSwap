@@ -1,4 +1,4 @@
-import Filter from '@/features/filters/model';
+import Filter from '@/features/filters';
 
 export default function App() {
   return (

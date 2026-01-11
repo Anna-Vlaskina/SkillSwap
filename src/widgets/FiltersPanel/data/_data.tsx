@@ -1,4 +1,5 @@
-import data from '../../../../public/db/skills.json'
+import { LearnRadio } from '@/features/filters';
+import data from '../../../../public/db/skills.json';
 
 // svg
 
@@ -33,12 +34,12 @@ export const LearnRadioArray = [
   },
   {
     title: 'Хочу научиться',
-    value: 'learn',
+    value: 'wantToLearn',
     name: 'Learn',
   },
   {
     title: 'Могу научиться',
-    value: 'teach',
+    value: 'canTeach',
     name: 'Learn',
   },
 ];
@@ -51,17 +52,17 @@ export const GenderRadioArray: typeRadioArray[] = [
   },
   {
     title: 'Мужской',
-    value: 'men',
+    value: 'male',
     name: 'Gender',
   },
   {
     title: 'Женский',
-    value: 'women',
+    value: 'female',
     name: 'Gender',
   },
 ];
 
-export type typeRadioArray = typeof LearnRadioArray[0];
+export type typeRadioArray = (typeof LearnRadioArray)[0];
 
 // accordionData
 
@@ -107,36 +108,67 @@ export const accordionItemArray: IListItem[] = [
 
 export const accordionItemArray1: IListItem[] = [
   {
-    label: 'Рисование и иллюстрация',
-    value: 'drawingAndIllustration1',
+    label: 'Управление командой',
+    value: 'managementTeam',
   },
   {
-    label: 'Видеомонтаж',
-    value: 'videoEditing1',
+    label: 'Маркетинг и реклама',
+    value: 'marketingAndAdvertising',
   },
   {
-    label: 'Фотография',
-    value: 'photography1',
+    label: 'Продажи и переговоры',
+    value: 'salesAndNegotiations',
   },
   {
-    label: 'Музыка и звук',
-    value: 'musicAndSound1',
+    label: 'Личный бренд',
+    value: 'personalBrand',
   },
   {
-    label: 'Актёрское мастерство',
-    value: 'acting1',
+    label: 'Резюме и собеседовани',
+    value: 'resumeAndInterviews',
   },
   {
-    label: 'Креативное письмо',
-    value: 'creativeWriting1',
+    label: 'Тайм-менеджмен',
+    value: 'timeManagement',
   },
   {
-    label: 'Арт-терапия',
-    value: 'artTherapy1',
+    label: 'Проектное управление',
+    value: 'projectManagement',
   },
   {
-    label: 'Декор и DIY',
-    value: 'decorAndDIY1',
+    label: 'Предпринимательство',
+    value: 'entrepreneurship',
+  },
+];
+
+export const accordionItemArray2: IListItem[] = [
+  {
+    label: 'Английский язык',
+    value: 'englishLanguage',
+  },
+  {
+    label: 'Французский язык',
+    value: 'frenchLanguage',
+  },
+  {
+    label: 'Испанский язык',
+    value: 'spanishLanguage',
+  },
+  {
+    label: 'Немецкий язык',
+    value: 'germanLanguage',
+  },
+  {
+    label: 'Китайский язык',
+    value: 'chineseLanguage',
+  },
+  {
+    label: 'Японский язык',
+    value: 'japaneseLanguage',
+  },
+  {
+    label: 'Подготовка к экзаменам',
+    value: 'preparationForExams',
   },
 ];
 
@@ -157,6 +189,11 @@ export const accordionArray: IAccordionArray[] = [
     labelId: 'businessAndCareer',
     items: accordionItemArray1,
   },
+  {
+    labelText: 'Иностранные языки',
+    labelId: 'foreignLanguages',
+    items: accordionItemArray2,
+  },
 ];
 
 // cityCheckBox
@@ -164,22 +201,22 @@ export const accordionArray: IAccordionArray[] = [
 export const cityArray: IListItem[] = [
   {
     label: 'Москва',
-    value: 'moscow'
+    value: 'moscow',
   },
   {
     label: 'Санкт-Петербург',
-    value: 's.-peterburg'
+    value: 's.-peterburg',
   },
   {
     label: 'Новосибирск',
-    value: 'novosibirsk'
+    value: 'novosibirsk',
   },
   {
     label: 'Екатеринбург',
-    value: 'ekaterinburg'
+    value: 'ekaterinburg',
   },
   {
     label: 'Казань',
-    value: 'kazan'
+    value: 'kazan',
   },
-]
+];
