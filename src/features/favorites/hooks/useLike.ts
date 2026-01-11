@@ -23,11 +23,6 @@ export const useLike = (skillId: number): UseLikeReturn => {
     setLikesCount(count);
   }, [skillId, isLiked]);
 
-  useEffect(() => {
-    const count = FavoritesStorage.getLikesCount(skillId);
-    setLikesCount(count);
-  }, [skillId, isLiked]);
-
   const toggleLike = useCallback(() => {
     if (!isLoading) {
       dispatch(toggleFavoriteOptimistic(skillId));

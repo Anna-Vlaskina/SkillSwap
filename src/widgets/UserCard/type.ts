@@ -1,18 +1,20 @@
 export interface UserCardProps {
-  // Данные пользователя
   user: {
     id: number;
     name: string;
-    avatarUrl: string;
+    avatar: string;
     title?: string;
     rating?: number;
     reviewsCount?: number;
-    age: number;
-    location: string;
+    age: string | number;
+    city: string;
     isLiked: boolean;
+    gender?: string;
+    email?: string;
+    birthDate?: string;
+    about?: string;
   };
 
-  // Навыки
   learnSkills: Array<{
     id: string;
     name: string;
@@ -23,18 +25,11 @@ export interface UserCardProps {
     name: string;
   }>;
 
-  // Состояния
   isLiked?: boolean;
-
-  // Колбеки
   onLikeClick?: () => void;
   onDetailsClick?: () => void;
   onUserClick?: () => void;
-
-  // Ограничения
   maxSkillsToShow?: number;
-
-  // Технические
   className?: string;
   'data-testid'?: string;
 }

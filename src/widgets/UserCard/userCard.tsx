@@ -202,7 +202,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
       </div>
 
       <SkillGroup title="Может научить:" skills={teachSkills} maxTags={1} />
-      <SkillGroup title="Хочет научиться:" skills={learnSkills} maxTags={2} />
+      <SkillGroup title="Хочет научиться:" skills={learnSkills} maxTags={1} />
 
       <ButtonUI
         className={styles.Button}

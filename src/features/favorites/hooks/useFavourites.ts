@@ -29,9 +29,7 @@ export const useFavorites = () => {
     [dispatch]
   );
 
-  const isSkillLiked = useCallback((skillId: number) => {
-    return (state: any) => selectIsSkillLikedSelector(skillId)(state);
-  }, []);
+  const isSkillLiked = useCallback((skillId: number) => selectIsSkillLikedSelector(skillId), []);
 
   const checkIsLiked = useCallback(
     (skillId: number) => {

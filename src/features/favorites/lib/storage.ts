@@ -169,11 +169,11 @@ class FavoritesStorageImpl implements FavoritesStorageAPI {
       if (typeof window === 'undefined') return;
 
       window.dispatchEvent(
-        new StorageEvent('storage', {
-          key: this.key,
-          newValue: JSON.stringify(skillIds),
-          oldValue: localStorage.getItem(this.key),
-          storageArea: localStorage,
+        new CustomEvent('favorites-updated', {
+          detail: {
+            key: this.key,
+            favorites: skillIds,
+          },
         })
       );
     } catch (error) {
