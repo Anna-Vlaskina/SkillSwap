@@ -1,3 +1,4 @@
+// src/widgets/UserCard/userCard.tsx
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserCardProps } from './type';
@@ -11,6 +12,8 @@ import type { TagColor } from '@/shared/ui/tag/type';
 import { userApi } from '../../entities/User/api/UserApi';
 import { skillApi } from '../../entities/Skill/api/skillApi';
 import { categoryApi } from '../../entities/Category/api/categoryApi';
+
+import { useLike } from '@/features/favorites/hooks/useLike';
 
 interface FormattedSkill {
   name: string;
@@ -27,7 +30,8 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
   const [teachSkills, setTeachSkills] = useState<FormattedSkill[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isLiked, setIsLiked] = React.useState(user.isLiked);
+
+  const { isLiked, toggleLike, isLoading, likesCount } = useLike(user.id);
 
   useEffect(() => {
     const loadUserData = async () => {
@@ -53,7 +57,6 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
         const { categories, subcategories, colorMap } = categoriesData;
 
         const formattedTeachSkills: FormattedSkill[] = [];
-
         const foundCategoryIds = new Set<number>();
 
         canTeachSkills.forEach(skill => {
@@ -154,12 +157,14 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
     loadUserData();
   }, [user.id]);
 
-  const onLikeClick = () => {
-    setIsLiked(prevLiked => !prevLiked);
-  };
-
   const onDetailsClick = () => {
     navigate(`/user/${user.id}`);
+  };
+
+  const handleLikeToggle = () => {
+    toggleLike();
+    console.log(`User ${user.id} ${isLiked ? 'снят лайк' : 'лайкнут'}`);
+    console.log('Clicked! isLiked:', isLiked);
   };
 
   if (loading) {
@@ -185,11 +190,19 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
     <div className={styles.CardWrapper}>
       <div className={styles.UserInfoWrapper}>
         <UserInfo user={userInfoData} />
-        <LikeButton className={styles.likeButton} liked={isLiked} onToggle={onLikeClick} />
+        <LikeButton
+          className={styles.likeButton}
+          liked={isLiked}
+          onToggle={toggleLike}
+          showCount={true}
+          count={likesCount}
+          disabled={isLoading}
+          ariaLabel={`${isLiked ? 'Убрать из' : 'Добавить в'} избранное`}
+        />
       </div>
 
       <SkillGroup title="Может научить:" skills={teachSkills} maxTags={1} />
-      <SkillGroup title="Хочет научиться:" skills={learnSkills} maxTags={2} />
+      <SkillGroup title="Хочет научиться:" skills={learnSkills} maxTags={1} />
 
       <ButtonUI
         className={styles.Button}
