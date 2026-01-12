@@ -1,10 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
-
-import type { RegistrationState, RegistrationData, Step1Data, Step2Data, Step3Data } from './types';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { RegistrationState, RegistrationData, Step1Data, Step2Data, Step3Data } from './types';
 import { REGISTRATION_STEPS, getInitialRegistrationData } from '../lib/constants';
 import { registrationStorage } from '../lib/storage';
-import type { RootState } from '@/app/store/types';
 
 const initialState: RegistrationState = {
   currentStep: REGISTRATION_STEPS.STEP_1,
@@ -153,8 +150,11 @@ const registrationSlice = createSlice({
 export const registrationReducer = registrationSlice.reducer;
 export const registrationActions = registrationSlice.actions;
 
-// Селекторы
-export const selectRegistrationState = (state: RootState) => state.registration;
+type RootState = {
+  registration: RegistrationState;
+};
+
+export const selectRegistrationState = (state: RootState): RegistrationState => state.registration;
 export const selectCurrentStep = (state: RootState) => state.registration.currentStep;
 export const selectRegistrationData = (state: RootState) => state.registration.registrationData;
 export const selectStep1Data = (state: RootState) => state.registration.registrationData.step1;

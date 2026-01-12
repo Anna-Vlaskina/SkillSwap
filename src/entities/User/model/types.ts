@@ -9,6 +9,4 @@ export interface User {
   age: string;
   about: string;
   password: string;
-  skillsToLearn?: string[];
-  skillsToTeach?: string[];
 }

@@ -27,6 +27,11 @@ export interface RegistrationData {
   step3: Step3Data;
 }
 
+// 3. Ответ после регистрации
+export interface RegistrationResponse {
+  userId: number;
+}
+
 // 3. Состояние в Redux
 export interface RegistrationState {
   currentStep: number;

@@ -1,7 +1,9 @@
-import { User } from '@/entities/User/model/types';
 import { userApi } from '@/entities/User/api/UserApi';
-import { RegistrationData } from '../model/types';
+import { RegistrationData, RegistrationResponse } from '../model/types';
 import { fileToBase64 } from '../lib/imageUtils';
+import { skillStorage } from '../lib/skillStorage';
+import type { User } from '@/entities/User/model/types';
+import type { Skill } from '@/entities/Skill/model/types';
 
 /**
  * Вычисляет возраст из даты рождения
@@ -21,7 +23,7 @@ const calculateAge = (birthDate: string): string => {
 
 export const registrationApi = {
   // Регистрация пользователя
-  async register(data: RegistrationData): Promise<User> {
+  async register(data: RegistrationData): Promise<RegistrationResponse> {
     // 1. Проверка email через entities/user
     const allUsers = await userApi.getAll();
     const emailExists = allUsers.some(user => user.email === data.step1.email);
@@ -48,9 +50,10 @@ export const registrationApi = {
     // 4. Валидация и нормализация gender
     const gender = data.step2.gender === 'female' ? 'female' : 'male';
     
-    // 5. Создание нового пользователя
+    // 5. Создание нового пользователя (без навыков)
+    const userId = Date.now();
     const newUser: User = {
-      id: Date.now(),
+      id: userId,
       name: data.step2.name || '',
       avatar: avatarBase64,
       city: data.step2.city || '',
@@ -60,14 +63,50 @@ export const registrationApi = {
       age: age,
       about: data.step3.about || '',
       password: data.step1.password,
-      skillsToLearn: data.step2.wantToLearn,
-      skillsToTeach: data.step3.canTeach,
     };
     
     // 6. Сохранение пользователя
     await userApi.create(newUser);
     
-    return newUser;
+    // 7. Создание навыков "Хочу научиться"
+    const now = new Date().toISOString();
+    let skillCounter = 0;
+    for (const skillId of data.step2.wantToLearn) {
+      const subcategoryId = Number(skillId);
+      if (!isNaN(subcategoryId)) {
+        const wantToLearnSkill: Skill = {
+          id: userId * 10000 + skillCounter++,
+          title: '',
+          description: '',
+          images: [],
+          wantToLearnSubcategoryId: subcategoryId,
+          authorId: userId,
+          likesCount: 0,
+          createdAt: now,
+        };
+        await skillStorage.create(wantToLearnSkill);
+      }
+    }
+    
+    // 8. Создание навыков "Могу научить"
+    for (const skillId of data.step3.canTeach) {
+      const subcategoryId = Number(skillId);
+      if (!isNaN(subcategoryId)) {
+        const canTeachSkill: Skill = {
+          id: userId * 10000 + skillCounter++,
+          title: '',
+          description: '',
+          images: [],
+          canTeachSubcategoryId: subcategoryId,
+          authorId: userId,
+          likesCount: 0,
+          createdAt: now,
+        };
+        await skillStorage.create(canTeachSkill);
+      }
+    }
+    
+    return { userId };
   },
   
   // Проверка существования email

@@ -1,6 +1,7 @@
 export type {
   RegistrationState,
   RegistrationData,
+  RegistrationResponse,
   Step1Data,
   Step2Data,
   Step3Data,
