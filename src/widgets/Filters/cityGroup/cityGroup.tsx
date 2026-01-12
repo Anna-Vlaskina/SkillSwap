@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ListItem } from '@/shared/ui/molecules/ListItem';
 import { ICityGroup } from './type';
 
-export const CityGroupUI = ({ array, onCityChange, showAll }: ICityGroup<IListItem>) => {
+export const CityGroupUI = ({ array, onCityChange, showAll, selectCity }: ICityGroup<IListItem>) => {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const onChange = (value: string, checked: boolean) => {
     setCheckedItems(prev => ({ ...prev, [value]: checked }));
@@ -19,7 +19,7 @@ export const CityGroupUI = ({ array, onCityChange, showAll }: ICityGroup<IListIt
         array={array.slice(0, visibleCount)}
         component={ListItem}
         mapProps={item => ({
-          checked: !!checkedItems[item.value],
+          checked: selectCity ? selectCity.includes(item.value) : !!checkedItems[item.value],
           onChange: (checked: boolean) => {
             onChange(item.value, checked);
             onCityChange?.(item.value, checked);

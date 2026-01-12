@@ -35,8 +35,8 @@ interface IFilterUI {
   resetFilters?: () => void;
 }
 
-
 export const FilterUI = ({
+  filter,
   onLearnChange,
   onGenderChange,
   onSkillsChange,
@@ -67,6 +67,7 @@ export const FilterUI = ({
               title: item.title,
               value: item.value,
               name: item.name,
+              checked: filter?.learnValue === item.value,
               onChange: onLearnChange,
             })}
             getKey={item => item.value}
@@ -81,6 +82,7 @@ export const FilterUI = ({
             iconCheckBoxItemAccordion={iconCheckBoxItemAccordion}
             onSkillsChange={onSkillsChange}
             showAll={showAllCategories}
+            skills={filter?.skills || []}
           />
           <ListExpander
             icon={iconAccordion}
@@ -100,6 +102,7 @@ export const FilterUI = ({
                 title: item.title,
                 value: item.value,
                 name: item.name,
+                checked: filter?.genderValue === item.value,
                 onChange: onGenderChange,
               })}
               getKey={item => item.value}
@@ -108,7 +111,7 @@ export const FilterUI = ({
         </section>
         <section className={styles.citySection}>
           <h3 className={styles.subTitle}>Город</h3>
-          <CityGroupUI array={cityArray} onCityChange={onCityChange} showAll={showAllCities} />
+          <CityGroupUI array={cityArray} onCityChange={onCityChange} showAll={showAllCities} selectCity={filter?.city} />
           <ListExpander
             icon={iconAccordion}
             text="Все города"

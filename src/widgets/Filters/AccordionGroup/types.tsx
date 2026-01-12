@@ -23,4 +23,5 @@ export interface IAccordionGroupUI {
   iconCheckBoxItemAccordion?: React.ReactNode;
   onSkillsChange?: (value: string, checked: boolean) => void
   showAll?: boolean;
+  skills: string[];
 }

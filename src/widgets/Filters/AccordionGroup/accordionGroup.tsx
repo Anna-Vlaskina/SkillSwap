@@ -16,6 +16,7 @@ export const AccordionGroup = ({
   iconAccordion,
   onSkillsChange,
   showAll,
+  skills,
 }: IAccordionGroupUI) => {
   // Состояние открытого аккордеона
   const [openId, setOpenId] = useState<string | null>(null);
@@ -35,7 +36,10 @@ export const AccordionGroup = ({
     <>
       <div className={styles.accordionsGroupContainer}>
         {array.slice(0, visibleCount).map(item => {
-          const isAnyChecked = Object.values(checkedItemsMap[item.labelId] || {}).some(Boolean);
+          const isAnyChecked = skills
+            .map(skill => item.items.find(item => item.label === skill))
+            .some(Boolean);
+
           return (
             <div key={item.labelId} className={styles.accordionsContainer}>
               <div className={styles.checkBoxWrapper}>
@@ -57,7 +61,8 @@ export const AccordionGroup = ({
                   array={item.items}
                   component={ListItem}
                   mapProps={child => ({
-                    checked: !!checkedItemsMap[item.labelId]?.[child.value],
+                    // checked: !!checkedItemsMap[item.labelId]?.[child.value],
+                    checked: skills.includes(child.label),
                     onChange: (checked: boolean) => {
                       setCheckedItemsMap(prev => ({
                         ...prev,
