@@ -1,5 +1,5 @@
 :root {
-    --expander-icon-size: clamp(20px, 1.5vw, 32px);
+    --expander-icon-size: clamp(10px, 1.3vw, 24px);
     --color-green: #508826;
 }
 
@@ -8,15 +8,22 @@
     flex-direction: row;
     align-items: center;
     column-gap: 8px;
-    /* justify-content: start; */
+
+    margin-block-start: 12px;
+
 
     background: inherit;
 }
 
 .iconContainer {
     width: var(--expander-icon-size);
+    transition: transform 0.5s ease;
 }
 
 .colorGreen {
     color: var(--color-green);
+}
+
+.listOpen {
+    transform: rotate(180deg);
 }

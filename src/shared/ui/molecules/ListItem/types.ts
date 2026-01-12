@@ -1,4 +1,4 @@
-export interface IListItem {
+export interface IListItemComponent {
   label: string;
   value: string;
   icon?: React.ReactNode;
