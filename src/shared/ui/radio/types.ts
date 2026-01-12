@@ -8,5 +8,5 @@ export interface IRadioItemUI {
   // Отмечена ли радио-кнопка
   checked?: boolean;
   // Колбек при изменении состояния радио-кнопки
-  onChange?: (value: string) => void;
+  onChange?: (setValue: string) => void;
 }

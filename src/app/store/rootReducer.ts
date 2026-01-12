@@ -1,8 +1,15 @@
-import { combineReducers } from '@reduxjs/toolkit';
-import { registrationReducer } from '@/features/registration';
+import { configureStore } from '@reduxjs/toolkit';
+import { favoritesReducer } from '@/features/favorites/model/slice';
 import { authReducer } from '@/features/auth';
+import { registrationReducer } from '@/features/registration';
 
-export const rootReducer = combineReducers({
-  auth: authReducer,
-  registration: registrationReducer,
+export const store = configureStore({
+  reducer: {
+    auth: authReducer,
+    favorites: favoritesReducer,
+    registration: registrationReducer,
+  },
 });
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

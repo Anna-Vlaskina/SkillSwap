@@ -16,7 +16,7 @@ export const CityGroupUI = ({ array }: ICityGroup<IListItem>) => {
   };
   return (
     <div className={styles.cityContainer}>
-      <OptionList
+      <OptionList<IListItem, IListItem>
         array={array}
         component={ListItem}
         mapProps={item => ({
