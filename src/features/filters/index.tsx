@@ -11,6 +11,7 @@ const Filter = () => {
     handleSelectSkills,
     handleSelectCity,
     countSelectedFilters,
+    resetFilters,
   } = useFilters();
 
   const { showAllCategories, showAllCities, toogleShowAllCategories, toggleShowAllCities } =
@@ -35,6 +36,7 @@ const Filter = () => {
       showAllCities={showAllCities}
       toggleShowAllCities={toggleShowAllCities}
       counter={counts}
+      resetFilters={resetFilters}
     />
   );
 };

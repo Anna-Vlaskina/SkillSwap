@@ -65,12 +65,20 @@
       8px);
 }
 
+.filterSection {
+  width: fit-content;
+}
+
 .filtersHeader {
   display: flex;
   flex-direction: row;
   column-gap: 10px;
-  /* justify-content: center; */
+  justify-content: space-between;
   align-items: center;
+}
+
+.filtersHeader button {
+  margin: 0;
 }
 
 h2, h3 {

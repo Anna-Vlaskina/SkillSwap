@@ -18,3 +18,26 @@ export const iconAccordion = (
     />
   </svg>
 );
+
+export const iconResetFilters = (
+  <svg width="5.3" height="5.3" viewBox="0 0 10.6 10.6" xmlns="http://www.w3.org/2000/svg">
+    <line
+      x1="1"
+      y1="1"
+      x2="9.6"
+      y2="9.6"
+      stroke="#508826"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+    <line
+      x1="9.6"
+      y1="1"
+      x2="1"
+      y2="9.6"
+      stroke="#508826"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);

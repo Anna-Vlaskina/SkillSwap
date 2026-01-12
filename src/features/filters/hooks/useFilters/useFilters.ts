@@ -14,12 +14,12 @@ export const useFilters = () => {
     city,
   };
 
-  // const resetFilters = () => {
-  //   setLearnValue('all');
-  //   setGenderValue('null');
-  //   setSkills([]);
-  //   setCity([]);
-  // };
+  const resetFilters = () => {
+    setLearnValue('all');
+    setGenderValue('null');
+    setSkills([]);
+    setCity([]);
+  };
 
   const countSelectedFilters = (): number => {
     // console.log(Object.values(selectFilter));
@@ -54,5 +54,6 @@ export const useFilters = () => {
     handleSelectSkills,
     handleSelectCity,
     countSelectedFilters,
+    resetFilters
   };
 };

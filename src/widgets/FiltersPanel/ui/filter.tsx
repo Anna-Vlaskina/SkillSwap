@@ -7,10 +7,19 @@ import { CityGroupUI } from '@/widgets/Filters/cityGroup';
 import { Heading } from '@/shared/ui/heading/Heading';
 import { TLearnRadio, TGenderRadio } from '@/features/filters/hooks/useFilters/types';
 import { useFilters } from '@/features/filters/hooks/useFilters';
-import { iconAccordion, iconCheckBoxAccordion, iconCheckBoxItemAccordion } from '../mock-data-filter/icon-svg-filter';
+import {
+  iconAccordion,
+  iconCheckBoxAccordion,
+  iconCheckBoxItemAccordion,
+  iconResetFilters,
+} from '../mock-data-filter/icon-svg-filter';
 import { accordionArray } from '../mock-data-filter/mock-accordion/mock-accordion';
 import { cityArray } from '../mock-data-filter/mock-city/mock-city';
-import { typeRadioArray, LearnRadioArray, GenderRadioArray } from '../mock-data-filter/mock-radio/mock-radio';
+import {
+  typeRadioArray,
+  LearnRadioArray,
+  GenderRadioArray,
+} from '../mock-data-filter/mock-radio/mock-radio';
 
 interface IFilterUI {
   filter?: { city: string[]; skills: string[]; learnValue: TLearnRadio; genderValue: TGenderRadio };
@@ -23,7 +32,9 @@ interface IFilterUI {
   showAllCities?: boolean;
   toggleShowAllCities?: () => void;
   counter: number;
+  resetFilters?: () => void;
 }
+
 
 export const FilterUI = ({
   onLearnChange,
@@ -35,15 +46,17 @@ export const FilterUI = ({
   showAllCities,
   toggleShowAllCities,
   counter,
+  resetFilters,
 }: IFilterUI) => {
   const { countSelectedFilters } = useFilters();
 
   return (
-    <>
+    <section className={styles.filterSection}>
       <div className={styles.filtersHeader} onClick={() => countSelectedFilters()}>
         <Heading fontWeight="medium" level={2} className={styles.title}>
           Фильтры {counter > 0 && `(${counter})`}
         </Heading>
+        <ListExpander icon={iconResetFilters} text="Сбросить" colorText="green" onClick={resetFilters} />
       </div>
       <div className={styles.container}>
         <div className={styles.radioGroup}>
@@ -74,6 +87,7 @@ export const FilterUI = ({
             text="Все категории"
             colorText="green"
             onClick={toogleShowAll}
+            isOpen={showAllCategories}
           />
         </section>
         <section>
@@ -100,11 +114,10 @@ export const FilterUI = ({
             text="Все города"
             colorText="green"
             onClick={toggleShowAllCities}
+            isOpen={showAllCities}
           />
         </section>
       </div>
-    </>
+    </section>
   );
 };
-
-
