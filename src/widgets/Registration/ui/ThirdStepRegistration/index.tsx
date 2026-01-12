@@ -117,7 +117,6 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
 
             <div className={styles.field}>
                 <FileUpload
-                    label="Изображение"
                     placeholder="Перетащите или выберите изображения навыка"
                     onFilesSelect={(files) => {
                         if (files && files.length > 0) {
@@ -135,14 +134,14 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                             label: 'Назад',
                             onClick: onBack || (() => {}),
                             variant: 'outlined',
-                            minWidth: '160px',
+                            minWidth: '200px',
                             disabled: !onBack
                         }}
                         rightButton={{
                             label: 'Продолжить',
                             onClick: onSubmit || (() => {}),
-                            variant: 'outlined',
-                            minWidth: '160px',
+                            variant: 'filled',
+                            minWidth: '200px',
                             disabled: !onSubmit
                         }}
                     />

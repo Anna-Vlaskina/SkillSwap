@@ -37,7 +37,7 @@
 }
 
 .filled{
-  background-color: var(--color-primary);
+  background-color: var(--color-primary,#ABD27A);
 }
 
 .filled:not([disabled]):hover {

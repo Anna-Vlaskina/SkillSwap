@@ -2,18 +2,24 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-text,16px);
+    color: var(--text-color);
 }
 
 .field {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    font-weight: var(--font-weight-regular);
+    color: var(--text-color);
 }
 
 .label {
-    font-weight: var(--font-weight-regular);
-    font-size: var(--font-size-text);
-    color: var(--text-color);
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text);
 }
 
 .actions {

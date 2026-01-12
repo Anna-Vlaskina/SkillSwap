@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useArgs } from 'storybook/internal/preview-api';
-import { ThirdStepRegistration } from './index';
+import { ThirdStepRegistration,ThirdStepRegistrationProps } from './index';
 
 const meta: Meta<typeof ThirdStepRegistration> = {
     title: 'widgets/Registration/ThirdStepRegistration',
