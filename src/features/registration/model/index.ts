@@ -1,3 +1,21 @@
-export * from './types';
-export * from './validation';
-export * from './slice';
+export type {
+  RegistrationState,
+  RegistrationData,
+  Step1Data,
+  Step2Data,
+  Step3Data,
+} from './types';
+export {
+  registrationReducer,
+  registrationActions,
+  selectRegistrationState,
+  selectCurrentStep,
+  selectRegistrationData,
+  selectStep1Data,
+  selectStep2Data,
+  selectStep3Data,
+  selectIsLoading,
+  selectError,
+  selectValidationErrors,
+} from './slice';
+export { validateStep1, validateStep2, validateStep3 } from './validation';

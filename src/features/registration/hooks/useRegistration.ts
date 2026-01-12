@@ -8,20 +8,10 @@ import {
   selectIsLoading,
   selectError,
   selectValidationErrors,
-  initializeFromStorage,
-  setCurrentStep,
-  updateStep1Data,
-  updateStep2Data,
-  updateStep3Data,
-  setValidationErrors,
-  clearStepValidationErrors,
-  setError,
-  clearError,
-  clearRegistrationData,
-  setLoading,
-} from '../model/slice';
+  registrationActions,
+} from '../model';
 import { validateStep1, validateStep2, validateStep3 } from '../model/validation';
-import { registrationApi } from '../api/registrationApi';
+import { registrationApi } from '../api/registationApi';
 import { registrationStorage } from '../lib/storage';
 import { REGISTRATION_STEPS } from '../lib/constants';
 import type { Step1Data, Step2Data, Step3Data } from '../model/types';
@@ -41,7 +31,7 @@ export const useRegistration = () => {
   useEffect(() => {
     const stored = registrationStorage.load();
     if (stored) {
-      dispatch(initializeFromStorage({
+      dispatch(registrationActions.initializeFromStorage({
         currentStep: stored.currentStep,
         registrationData: stored.registrationData,
       }));
@@ -50,34 +40,34 @@ export const useRegistration = () => {
 
   // Обновление данных шага 1
   const handleUpdateStep1Data = useCallback((data: Partial<Step1Data>) => {
-    dispatch(updateStep1Data(data));
+    dispatch(registrationActions.updateStep1Data(data));
     // Очищаем ошибки валидации при изменении данных
     if (validationErrors.step1) {
-      dispatch(clearStepValidationErrors(1));
+      dispatch(registrationActions.clearStepValidationErrors(1));
     }
   }, [dispatch, validationErrors.step1]);
 
   // Обновление данных шага 2
   const handleUpdateStep2Data = useCallback((data: Partial<Step2Data>) => {
-    dispatch(updateStep2Data(data));
+    dispatch(registrationActions.updateStep2Data(data));
     // Очищаем ошибки валидации при изменении данных
     if (validationErrors.step2) {
-      dispatch(clearStepValidationErrors(2));
+      dispatch(registrationActions.clearStepValidationErrors(2));
     }
   }, [dispatch, validationErrors.step2]);
 
   // Обновление данных шага 3
   const handleUpdateStep3Data = useCallback((data: Partial<Step3Data>) => {
-    dispatch(updateStep3Data(data));
+    dispatch(registrationActions.updateStep3Data(data));
     // Очищаем ошибки валидации при изменении данных
     if (validationErrors.step3) {
-      dispatch(clearStepValidationErrors(3));
+      dispatch(registrationActions.clearStepValidationErrors(3));
     }
   }, [dispatch, validationErrors.step3]);
 
   // Переход на конкретный шаг
   const handleGoToStep = useCallback((step: number) => {
-    dispatch(setCurrentStep(step));
+    dispatch(registrationActions.setCurrentStep(step));
   }, [dispatch]);
 
   // Переход к следующему шагу с валидацией
@@ -85,51 +75,51 @@ export const useRegistration = () => {
     if (currentStep === REGISTRATION_STEPS.STEP_1) {
       const errors = validateStep1(step1Data);
       if (Object.keys(errors).length > 0) {
-        dispatch(setValidationErrors({ step1: errors }));
+        dispatch(registrationActions.setValidationErrors({ step1: errors }));
         return;
       }
-      dispatch(setCurrentStep(REGISTRATION_STEPS.STEP_2));
+      dispatch(registrationActions.setCurrentStep(REGISTRATION_STEPS.STEP_2));
     } else if (currentStep === REGISTRATION_STEPS.STEP_2) {
       const errors = validateStep2(step2Data);
       if (Object.keys(errors).length > 0) {
-        dispatch(setValidationErrors({ step2: errors }));
+        dispatch(registrationActions.setValidationErrors({ step2: errors }));
         return;
       }
-      dispatch(setCurrentStep(REGISTRATION_STEPS.STEP_3));
+      dispatch(registrationActions.setCurrentStep(REGISTRATION_STEPS.STEP_3));
     }
   }, [dispatch, currentStep, step1Data, step2Data]);
 
   // Переход к предыдущему шагу
   const handleGoToPrevStep = useCallback(() => {
     if (currentStep > REGISTRATION_STEPS.MIN) {
-      dispatch(setCurrentStep(currentStep - 1));
+      dispatch(registrationActions.setCurrentStep(currentStep - 1));
     }
   }, [dispatch, currentStep]);
 
   // Отправка регистрации
   const handleSubmitRegistration = useCallback(async () => {
     // Валидация шага 3
-    const errors = validateStep3(step3Data);
-    if (Object.keys(errors).length > 0) {
-      dispatch(setValidationErrors({ step3: errors }));
-      return;
-    }
+      const errors = validateStep3(step3Data);
+      if (Object.keys(errors).length > 0) {
+        dispatch(registrationActions.setValidationErrors({ step3: errors }));
+        return;
+      }
 
-    // Валидация всех шагов перед отправкой
-    const step1Errors = validateStep1(step1Data);
-    const step2Errors = validateStep2(step2Data);
-    
-    if (Object.keys(step1Errors).length > 0 || Object.keys(step2Errors).length > 0) {
-      dispatch(setValidationErrors({
-        step1: step1Errors,
-        step2: step2Errors,
-        step3: errors,
-      }));
-      return;
-    }
+      // Валидация всех шагов перед отправкой
+      const step1Errors = validateStep1(step1Data);
+      const step2Errors = validateStep2(step2Data);
+      
+      if (Object.keys(step1Errors).length > 0 || Object.keys(step2Errors).length > 0) {
+        dispatch(registrationActions.setValidationErrors({
+          step1: step1Errors,
+          step2: step2Errors,
+          step3: errors,
+        }));
+        return;
+      }
 
-    dispatch(setLoading(true));
-    dispatch(clearError());
+    dispatch(registrationActions.setLoading(true));
+    dispatch(registrationActions.clearError());
 
     try {
       const registrationData = {
@@ -141,23 +131,23 @@ export const useRegistration = () => {
       await registrationApi.register(registrationData);
       
       // Очищаем данные после успешной регистрации
-      dispatch(clearRegistrationData());
+      dispatch(registrationActions.clearRegistrationData());
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Произошла ошибка при регистрации';
-      dispatch(setError(errorMessage));
+      dispatch(registrationActions.setError(errorMessage));
     } finally {
-      dispatch(setLoading(false));
+      dispatch(registrationActions.setLoading(false));
     }
   }, [dispatch, step1Data, step2Data, step3Data]);
 
   // Очистка ошибки
   const handleClearError = useCallback(() => {
-    dispatch(clearError());
+    dispatch(registrationActions.clearError());
   }, [dispatch]);
 
   // Очистка всех данных регистрации
   const handleClearRegistrationData = useCallback(() => {
-    dispatch(clearRegistrationData());
+    dispatch(registrationActions.clearRegistrationData());
   }, [dispatch]);
 
   return {

@@ -150,21 +150,8 @@ const registrationSlice = createSlice({
   },
 });
 
-export const {
-  initializeFromStorage,
-  setCurrentStep,
-  updateStep1Data,
-  updateStep2Data,
-  updateStep3Data,
-  setValidationErrors,
-  clearStepValidationErrors,
-  setError,
-  clearError,
-  clearRegistrationData,
-  setLoading,
-} = registrationSlice.actions;
-
 export const registrationReducer = registrationSlice.reducer;
+export const registrationActions = registrationSlice.actions;
 
 // Селекторы
 export const selectRegistrationState = (state: RootState) => state.registration;

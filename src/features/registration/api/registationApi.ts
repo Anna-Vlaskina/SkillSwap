@@ -1,5 +1,5 @@
 import { User } from '@/entities/User/model/types';
-import { userApi } from '@/entities/User/api/userApi';
+import { userApi } from '@/entities/User/api/UserApi';
 import { RegistrationData } from '../model/types';
 import { fileToBase64 } from '../lib/imageUtils';
 

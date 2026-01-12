@@ -19,7 +19,7 @@ export const OfferExchangeButtonUI: React.FC<OfferExchangeButtonProps> = ({
     setStatus('confirmed');
   };
 
-  // Смена классы для вида кнопки
+  // Смена класса для вида кнопки
   const buttonClasses = [
     styles['offer-exchange-button'], // Основной класс
     styles[`offer-exchange-button--${status}`], // Динамичекский статус
