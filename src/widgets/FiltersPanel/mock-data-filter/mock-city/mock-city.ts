@@ -18,7 +18,23 @@ export const cityArray: IListItem[] = [
     value: 'ekaterinburg',
   },
   {
-    label: 'Казань',
-    value: 'kazan',
+    label: 'Иваново',
+    value: 'ivanovo',
+  },
+  {
+    label: 'Тверь',
+    value: 'tver',
+  },
+  {
+    label: 'Ярославль',
+    value: 'yaroslavl',
+  },
+  {
+    label: 'Кострома',
+    value: 'kostroma',
+  },
+  {
+    label: 'Владимир',
+    value: 'vladimir',
   },
 ];

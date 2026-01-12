@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { TLearnRadio, TGenderRadio } from './types';
+import { applyFilters } from '../../lib/applyFilters';
 
 export const useFilters = () => {
   const [learnValue, setLearnValue] = useState<TLearnRadio>('all');
@@ -7,12 +8,10 @@ export const useFilters = () => {
   const [skills, setSkills] = useState<string[]>([]);
   const [city, setCity] = useState<string[]>([]);
 
-  const selectFilter = {
-    learnValue,
-    genderValue,
-    skills,
-    city,
-  };
+  const selectFilter = useMemo(
+    () => ({ learnValue, genderValue, skills, city }),
+    [learnValue, genderValue, skills, city]
+  );
 
   const resetFilters = () => {
     setLearnValue('all');
@@ -22,7 +21,6 @@ export const useFilters = () => {
   };
 
   const countSelectedFilters = (): number => {
-    // console.log(Object.values(selectFilter));
     const countArray: Array<number> = [];
     Object.values(selectFilter).forEach(item => {
       const count = Array.isArray(item) ? item.length : item !== 'all' && item !== 'null' ? 1 : 0;
@@ -47,6 +45,8 @@ export const useFilters = () => {
       checked ? [...new Set([...prev, label])] : prev.filter(item => item !== label)
     );
 
+  const filteredUsers = applyFilters({ users: [], selectFilter });
+
   return {
     selectFilter,
     handleSelectLearn,
@@ -54,6 +54,7 @@ export const useFilters = () => {
     handleSelectSkills,
     handleSelectCity,
     countSelectedFilters,
-    resetFilters
+    resetFilters,
+    filteredUsers,
   };
 };

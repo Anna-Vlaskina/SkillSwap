@@ -1,9 +1,10 @@
 import styles from './cityGroup.module.css';
 import { OptionList } from '@/shared/lib/helpers/optionList';
-import { iconCheckBoxAccordion, IListItem } from '../AccordionGroup/_data/_data';
 import { useState } from 'react';
 import { ListItem } from '@/shared/ui/molecules/ListItem';
 import { ICityGroup } from './type';
+import { IListItem } from '@/widgets/FiltersPanel/mock-data-filter/types';
+import { iconCheckBoxItemAccordion } from '@/widgets/FiltersPanel/mock-data-filter/icon-svg-filter';
 
 export const CityGroupUI = ({ array, onCityChange, showAll, selectCity }: ICityGroup<IListItem>) => {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
@@ -24,7 +25,7 @@ export const CityGroupUI = ({ array, onCityChange, showAll, selectCity }: ICityG
             onChange(item.value, checked);
             onCityChange?.(item.value, checked);
           },
-          icon: iconCheckBoxAccordion,
+          icon: iconCheckBoxItemAccordion,
           label: item.label,
           value: item.value,
         })}
