@@ -65,7 +65,13 @@
       8px);
 }
 
-
+.filtersHeader {
+  display: flex;
+  flex-direction: row;
+  column-gap: 10px;
+  /* justify-content: center; */
+  align-items: center;
+}
 
 h2, h3 {
   font-family: var(--font-family, 'Jost', sans-serif);

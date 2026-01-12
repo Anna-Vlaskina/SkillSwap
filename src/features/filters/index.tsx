@@ -1,41 +1,42 @@
-// import FilterUI from '@/widgets/FiltersPanel/ui/filter';
-// import { useEffect } from 'react';
-// import { useFilters } from './hooks/useFilters/useFilters';
-// import { useToogleExpender } from './hooks/useToogleExpender/useToogleExpender';
+import { useEffect } from 'react';
+import { useFilters } from './hooks/useFilters';
+import { useToogleExpender } from './hooks/useToogleExpender';
+import { FilterUI } from '@/widgets/FiltersPanel/ui/filter';
 
-// const Filter = () => {
-//   const {
-//     selectFilter,
-//     handleSelectLearn,
-//     handleSelectGender,
-//     handleSelectSkills,
-//     handleSelectCity,
-//   } = useFilters();
+const Filter = () => {
+  const {
+    selectFilter,
+    handleSelectLearn,
+    handleSelectGender,
+    handleSelectSkills,
+    handleSelectCity,
+    countSelectedFilters,
+  } = useFilters();
 
-//   const {
-//     showAllCategories, 
-//     showAllCities, 
-//     toogleShowAllCategories, 
-//     toggleShowAllCities
-//   } = useToogleExpender();
+  const { showAllCategories, showAllCities, toogleShowAllCategories, toggleShowAllCities } =
+    useToogleExpender();
 
-//   useEffect(() => {
-//     console.log('selectFilter changed:', selectFilter);
-//   }, [selectFilter]);
+  const counts = countSelectedFilters();
 
-//   return (
-//     <FilterUI
-//       onLearnChange={handleSelectLearn}
-//       onGenderChange={handleSelectGender}
-//       onSkillsChange={handleSelectSkills}
-//       onCityChange={handleSelectCity}
-//       filter={selectFilter}
-//       showAllCategories={showAllCategories}
-//       toogleShowAll={toogleShowAllCategories}
-//       showAllCities={showAllCities}
-//       toggleShowAllCities={toggleShowAllCities}
-//     />
-//   );
-// };
+  useEffect(() => {
+    console.log('selectFilter changed:', selectFilter);
+    console.log('Counts of selected filters:', counts);
+  }, [selectFilter]);
 
-// export default Filter
+  return (
+    <FilterUI
+      onLearnChange={handleSelectLearn}
+      onGenderChange={handleSelectGender}
+      onSkillsChange={handleSelectSkills}
+      onCityChange={handleSelectCity}
+      filter={selectFilter}
+      showAllCategories={showAllCategories}
+      toogleShowAll={toogleShowAllCategories}
+      showAllCities={showAllCities}
+      toggleShowAllCities={toggleShowAllCities}
+      counter={counts}
+    />
+  );
+};
+
+export default Filter;

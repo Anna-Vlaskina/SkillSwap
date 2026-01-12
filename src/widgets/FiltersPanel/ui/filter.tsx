@@ -1,14 +1,4 @@
 import { ListExpander } from '@/shared/ui/listExpander';
-import {
-  LearnRadioArray,
-  accordionArray,
-  iconAccordion,
-  iconCheckBoxAccordion,
-  iconCheckBoxItemAccordion,
-  GenderRadioArray,
-  cityArray,
-  typeRadioArray,
-} from '../data/_data';
 import styles from './filter.module.css';
 import { OptionList } from '@/shared/lib/helpers/optionList';
 import { RadioItemUI } from '@/shared/ui/radio';
@@ -16,6 +6,11 @@ import { AccordionGroup } from '@/widgets/Filters/AccordionGroup/accordionGroup'
 import { CityGroupUI } from '@/widgets/Filters/cityGroup';
 import { Heading } from '@/shared/ui/heading/Heading';
 import { TLearnRadio, TGenderRadio } from '@/features/filters/hooks/useFilters/types';
+import { useFilters } from '@/features/filters/hooks/useFilters';
+import { iconAccordion, iconCheckBoxAccordion, iconCheckBoxItemAccordion } from '../mock-data-filter/icon-svg-filter';
+import { accordionArray } from '../mock-data-filter/mock-accordion/mock-accordion';
+import { cityArray } from '../mock-data-filter/mock-city/mock-city';
+import { typeRadioArray, LearnRadioArray, GenderRadioArray } from '../mock-data-filter/mock-radio/mock-radio';
 
 interface IFilterUI {
   filter?: { city: string[]; skills: string[]; learnValue: TLearnRadio; genderValue: TGenderRadio };
@@ -27,9 +22,10 @@ interface IFilterUI {
   toogleShowAll?: () => void;
   showAllCities?: boolean;
   toggleShowAllCities?: () => void;
+  counter: number;
 }
 
-const FilterUI = ({
+export const FilterUI = ({
   onLearnChange,
   onGenderChange,
   onSkillsChange,
@@ -38,12 +34,17 @@ const FilterUI = ({
   toogleShowAll,
   showAllCities,
   toggleShowAllCities,
+  counter,
 }: IFilterUI) => {
+  const { countSelectedFilters } = useFilters();
+
   return (
     <>
-      <Heading fontWeight="medium" level={2} className={styles.title}>
-        Фильтры
-      </Heading>
+      <div className={styles.filtersHeader} onClick={() => countSelectedFilters()}>
+        <Heading fontWeight="medium" level={2} className={styles.title}>
+          Фильтры {counter > 0 && `(${counter})`}
+        </Heading>
+      </div>
       <div className={styles.container}>
         <div className={styles.radioGroup}>
           <OptionList<typeRadioArray, typeRadioArray>
@@ -106,4 +107,4 @@ const FilterUI = ({
   );
 };
 
-export default FilterUI;
+

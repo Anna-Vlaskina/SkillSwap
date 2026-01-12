@@ -14,6 +14,28 @@ export const useFilters = () => {
     city,
   };
 
+  // const resetFilters = () => {
+  //   setLearnValue('all');
+  //   setGenderValue('null');
+  //   setSkills([]);
+  //   setCity([]);
+  // };
+
+  const countSelectedFilters = (): number => {
+    // console.log(Object.values(selectFilter));
+    const countArray: Array<number> = [];
+    Object.values(selectFilter).forEach(item => {
+      const count = Array.isArray(item) ? item.length : item !== 'all' && item !== 'null' ? 1 : 0;
+      countArray.push(+count);
+    });
+
+    const sum = countArray.reduce((acc, count) => {
+      return acc + count;
+    });
+
+    return sum;
+  };
+
   const handleSelectLearn = (value: TLearnRadio) => setLearnValue(value);
   const handleSelectGender = (value: TGenderRadio) => setGenderValue(value);
   const handleSelectSkills = (label: string, checked: boolean) =>
@@ -31,5 +53,6 @@ export const useFilters = () => {
     handleSelectGender,
     handleSelectSkills,
     handleSelectCity,
+    countSelectedFilters,
   };
 };
