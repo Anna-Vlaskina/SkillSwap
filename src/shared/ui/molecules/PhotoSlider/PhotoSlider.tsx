@@ -1,16 +1,16 @@
-import { useRef, useState } from "react";
-import clsx from "clsx";
-import type { Swiper as SwiperClass} from "swiper";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y } from "swiper/modules";
+import { useRef, useState } from 'react';
+import clsx from 'clsx';
+import type { Swiper as SwiperClass} from 'swiper';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y } from 'swiper/modules';
 
-import "swiper/css"
-import "swiper/css/a11y";
+import 'swiper/css'
+import 'swiper/css/a11y';
 
-import styles from "./PhotoSlider.module.css"
-import type { PhotoSliderProps } from "./PhotoSlider.types";
-import { ThumbItem } from "./ThumbItem";
-import { NavigationArrows } from "./NavigationArrows";
+import styles from './PhotoSlider.module.css'
+import type { PhotoSliderProps } from './PhotoSlider.types';
+import { ThumbItem } from './ThumbItem';
+import { NavigationArrows } from './NavigationArrows';
 
 export function PhotoSlider({images, className}: PhotoSliderProps) {
   const swiperRef = useRef<SwiperClass | null>(null)
@@ -89,9 +89,7 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
             isEnd={isEnd}
           />
         )}
-
-    </div>  
-
+    </div>
         {showThumbs && (
           <div className={styles.thumbs}>
             {thumbs.map((thumb, index) => (
@@ -107,7 +105,6 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
           ))}
           </div>
         )}
-
     </div>
   )
 

@@ -22,7 +22,7 @@ export function SkillDescription({
         <SkillCategoriesUI category={categories} subcategory={subcategory}/>
       </div>
 
-      <CardDescription description={description}/>
+      <CardDescription description={description} align={'left'} maxLines={7}/>
     </div>
   )
 }
