@@ -33,10 +33,7 @@ export interface HeaderAuthProps {
     onLikes?: () => void;       
     onProfile?: () => void;      
 
-    user: {
-        name: string;
-        avatar?: string;
-    };
+    userId: number;
 
     searchValue?: string;
     selectedSkill?: string;
