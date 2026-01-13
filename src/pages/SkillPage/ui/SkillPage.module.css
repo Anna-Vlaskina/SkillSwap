@@ -1,0 +1,60 @@
+﻿.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f6f6f4;
+}
+
+.main {
+  flex: 1;
+  padding: 32px 0 60px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.skillSection {
+  margin-bottom: 40px;
+}
+
+.usersSection {
+  margin-top: 60px;
+}
+
+.usersHeading {
+  margin: 0 0 32px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 6%);
+}
+
+.state p {
+  margin: 0;
+  color: #3d3d3d;
+}
+
+@media (width <= 768px) {
+  .main {
+    padding: 24px 0 48px;
+  }
+
+  .skillSection {
+    margin-bottom: 32px;
+  }
+}
