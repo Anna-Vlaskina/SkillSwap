@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { HeaderAuth } from '@/widgets/Layout/Header';
 import { Footer } from '@/widgets/Layout/Footer';
 import { UserCardsList } from '@/widgets/user-cards-list';
@@ -17,7 +17,6 @@ export interface FavoritesPageProps {
   onUserClick?: (userId: number) => void;
   onLikeClick?: (userId: number) => void;
   searchValue?: string;
-  /** Функция для загрузки избранных пользователей */
   loadFavorites?: (params: {
     page: number;
     limit: number;
@@ -39,18 +38,32 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   searchValue,
   loadFavorites,
 }) => {
-  // Функция по умолчанию для загрузки избранных пользователей
+  const [hasUsers, setHasUsers] = useState<boolean | null>(null);
+
   const defaultLoadFavorites = async ({
     page,
     limit,
   }: {
     page: number;
     limit: number;
-    sortOptions?: Array<{ field: string; direction: 'asc' | 'desc' }>;
   }): Promise<User[]> => {
-    // Моковая реализация - в реальном приложении здесь будет API вызов
     await new Promise((resolve) => setTimeout(resolve, 500));
     return [];
+  };
+
+  const loadUsersWithTracking = async (params: {
+    page: number;
+    limit: number;
+  }): Promise<User[]> => {
+    const users = await (loadFavorites || defaultLoadFavorites)(params);
+    if (
+      hasUsers === null ||
+      (hasUsers === false && users.length > 0) ||
+      (hasUsers === true && users.length === 0)
+    ) {
+      setHasUsers(users.length > 0);
+    }
+    return users;
   };
 
   return (
@@ -70,15 +83,16 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
       />
 
       <main className={styles.main}>
-        <h1 className={styles.title}>Избранное</h1>
+        {hasUsers !== false && <h1 className={styles.title}>Избранное</h1>}
+
         <UserCardsList
-          loadUsers={loadFavorites || defaultLoadFavorites}
-          title="Избранное"
+          loadUsers={loadUsersWithTracking}
           initialLimit={12}
           showShowAllButton={false}
           onUserClick={onUserClick}
           onLikeClick={onLikeClick}
           listId="favorites"
+          className={styles.favoritesList}
         />
       </main>
 
