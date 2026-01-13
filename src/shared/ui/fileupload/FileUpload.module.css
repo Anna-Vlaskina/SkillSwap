@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--color-primary);
+  color: var(--place-holder-color,#508826);
 }
 
 .fileList {

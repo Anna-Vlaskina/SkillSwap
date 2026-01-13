@@ -36,8 +36,8 @@
   flex-direction: row-reverse;
 }
 
-.filled {
-  background-color: var(--color-primary);
+.filled{
+  background-color: var(--color-primary,#ABD27A);
 }
 
 .filled:not([disabled]):hover {

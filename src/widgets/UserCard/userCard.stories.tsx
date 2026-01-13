@@ -184,12 +184,12 @@ type Story = StoryObj<typeof UserCard>;
 const mockUser: UserCardProps['user'] = {
   id: 1,
   name: 'Анна Петрова',
-  avatarUrl: 'https://i.pravatar.cc/150?img=1',
+  avatar: 'https://i.pravatar.cc/150?img=1',
   title: 'Frontend Developer',
   rating: 4.8,
   reviewsCount: 12,
   age: 28,
-  location: 'Москва',
+  city: 'Москва',
   isLiked: false,
 };
 
@@ -210,7 +210,7 @@ export const DefaultCard: Story = {
       ...mockUser,
       id: 2,
       name: 'Дмитрий Иванов',
-      avatarUrl: 'https://i.pravatar.cc/150?img=2',
+      avatar: 'https://i.pravatar.cc/150?img=2',
     },
     learnSkills: [{ id: '4', name: 'TypeScript' }],
     teachSkills: [
