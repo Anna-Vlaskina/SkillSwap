@@ -8,7 +8,7 @@
   margin-bottom: 8px;
   font-family: var(--font-family-text);
   font-size: 16px;
-  color: #1a1a1a;
+  color: #253017;
 }
 
 .selectWrapper {
@@ -22,12 +22,12 @@
   width: 100%;
   height: 44px;
   padding: 0 14px;
-  font-size: 18px;
+  font-size: 16px;
   font-family: var(--font-family-text);
   line-height: 1;
   background: #ffffff;
   border: 1px solid #c9d2c0;
-  border-radius: 16px;
+  border-radius: 12px;
   cursor: pointer;
   user-select: none;
 }
@@ -49,14 +49,14 @@
 
 .value {
   overflow: hidden;
-  color: #1a1a1a;
+  color: #253017;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .placeholder {
   overflow: hidden;
-  color: #6f7a66;
+  color: #69735D;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -105,7 +105,7 @@
   overflow: auto;
   background: #ffffff;
   border: 1px solid #c9d2c0;
-  border-radius: 16px;
+  border-radius: 12px;
   box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
 
@@ -132,8 +132,8 @@
 }
 
 .selectAllLabel {
-  color: #1a1a1a;
-  font-size: 18px;
+  color: #253017;
+  font-size: 16px;
   font-family: var(--font-family-text);
   cursor: pointer;
   user-select: none;
@@ -168,8 +168,8 @@
 }
 
 .optionLabel {
-  color: #1a1a1a;
-  font-size: 18px;
+  color: #253017;
+  font-size: 16px;
   font-family: var(--font-family-text);
   cursor: pointer;
   user-select: none;
@@ -182,7 +182,7 @@
 
 .emptyMessage {
   padding: 12px 14px;
-  color: #6f7a66;
+  color: #69735D;
   font-size: 16px;
   font-family: var(--font-family-text);
   text-align: center;
