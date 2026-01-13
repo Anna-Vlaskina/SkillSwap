@@ -3,6 +3,16 @@ import { User } from '../model/types';
 
 export const userApi = {
   async getAll(): Promise<User[]> {
+    // Check localStorage first for updated users
+    const localUsers = api.getLocal<{ users: User[] }>('skillswap_users');
+    if (localUsers?.users) {
+      return localUsers.users.map(user => ({
+        ...user,
+        id: Number(user.id),
+      }));
+    }
+
+    // Fallback to JSON file
     const data = await api.get<{ users: User[] }>('users');
 
     return data.users.map(user => ({
@@ -19,6 +29,13 @@ export const userApi = {
       throw new Error(`Пользователь с id ${id} не найден`);
     }
 
+    return user;
+  },
+
+  async create(user: User): Promise<User> {
+    const users = await this.getAll();
+    users.push(user);
+    localStorage.setItem('users', JSON.stringify({ users }));
     return user;
   },
 };
