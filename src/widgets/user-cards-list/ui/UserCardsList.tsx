@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ScrollContainerUI } from '@/shared/ui/scrollContainer';
 import { UserCard } from '@/widgets/UserCard';
-import { User } from '@/entities/User/model/types'; // Используем реальный тип User
+import { User } from '@/entities/User/model/types';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { ButtonUI } from '@/shared/ui/button';
 import styles from './UserCardsList.module.css';
@@ -12,38 +12,19 @@ interface SortOption {
 }
 
 interface UserCardsListProps {
-  /** Функция для загрузки пользователей (page, limit, sortOptions) */
   loadUsers: (params: {
     page: number;
     limit: number;
     sortOptions?: SortOption[];
   }) => Promise<User[]>;
-
-  /** Начальное количество карточек (для главной страницы) */
   initialLimit?: number;
-
-  /** Показывать ли кнопку "Смотреть всех" */
   showShowAllButton?: boolean;
-
-  /** Текст кнопки "Смотреть всех" */
   showAllButtonText?: string;
-
-  /** Опции сортировки (будет использоваться в будущем) */
   sortOptions?: SortOption[];
-
-  /** Колбек при клике на карточку */
   onUserClick?: (userId: number) => void;
-
-  /** Колбек при клике на лайк */
   onLikeClick?: (userId: number) => void;
-
-  /** Идентификатор списка для ключей */
   listId?: string;
-
-  /** Заголовок раздела */
   title?: string;
-
-  /** Дополнительный CSS класс */
   className?: string;
 }
 
@@ -70,57 +51,65 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
   const scrollTriggerRef = useRef<HTMLDivElement>(null);
 
   // Преобразование User из entities в формат для UserCard
-  const formatUserForCard = useCallback((user: User) => ({
-    id: user.id,                    // number
-    name: user.name,
-    avatarUrl: user.avatar,         // avatar → avatarUrl
-    age: user.age,                  // string
-    location: user.city,            // city → location
-    isLiked: false,                 // по умолчанию
-    title: user.about?.split(' ').slice(0, 3).join(' ') || '', // из about
-    rating: 4.5,
-    reviewsCount: 12,
-  }), []);
+  const formatUserForCard = useCallback((user: User) => {
+    // Приведение типа для доступа к дополнительным полям
+    const userAny = user as any;
+
+    return {
+      id: user.id,
+      name: user.name,
+      avatar: user.avatar, // Исправлено: avatar вместо avatarUrl
+      age: userAny.age || 0,
+      city: userAny.city || '',
+      isLiked: userAny.isLiked || false,
+      title: user.about?.split(' ').slice(0, 3).join(' ') || '',
+      rating: userAny.rating || 4.5,
+      reviewsCount: userAny.reviewsCount || 12,
+      gender: user.gender,
+      email: user.email,
+      birthDate: user.birthDate,
+      about: user.about,
+    };
+  }, []);
 
   // Загрузка пользователей
-  const fetchUsers = useCallback(async (
-    pageNum: number, 
-    limit: number, 
-    reset = false
-  ) => {
-    if (isLoading) return;
+  const fetchUsers = useCallback(
+    async (pageNum: number, limit: number, reset = false) => {
+      if (isLoading) return;
 
-    setIsLoading(true);
-    setError(null);
+      setIsLoading(true);
+      setError(null);
 
-    try {
-      const newUsers = await loadUsers({
-        page: pageNum,
-        limit,
-        sortOptions,
-      });
+      try {
+        const newUsers = await loadUsers({
+          page: pageNum,
+          limit,
+          sortOptions,
+        });
 
-      if (newUsers.length === 0) {
-        setHasMore(false);
-      } else {
-        if (reset) {
-          setUsers(newUsers);
-        } else {
-          setUsers(prev => [...prev, ...newUsers]);
-        }
-
-        if (newUsers.length < limit) {
+        if (newUsers.length === 0) {
           setHasMore(false);
+        } else {
+          if (reset) {
+            setUsers(newUsers);
+          } else {
+            setUsers(prev => [...prev, ...newUsers]);
+          }
+
+          if (newUsers.length < limit) {
+            setHasMore(false);
+          }
         }
+      } catch (err) {
+        setError('Не удалось загрузить пользователей');
+        console.error('Ошибка загрузки пользователей:', err);
+      } finally {
+        setIsLoading(false);
+        setIsInitialLoading(false);
       }
-    } catch (err) {
-      setError('Не удалось загрузить пользователей');
-      console.error('Ошибка загрузки пользователей:', err);
-    } finally {
-      setIsLoading(false);
-      setIsInitialLoading(false);
-    }
-  }, [loadUsers, sortOptions, isLoading]);
+    },
+    [loadUsers, sortOptions, isLoading]
+  );
 
   // Первоначальная загрузка
   useEffect(() => {
@@ -160,10 +149,12 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
   }, [users.length, initialLimit, hasMore, loadMore]);
 
   // Обработчик клика по лайку
-  const handleLikeClick = useCallback((userId: number) => {
-    onLikeClick?.(userId);
-    // Лайк обрабатывается внутри UserCard, здесь только колбек
-  }, [onLikeClick]);
+  const handleLikeClick = useCallback(
+    (userId: number) => {
+      onLikeClick?.(userId);
+    },
+    [onLikeClick]
+  );
 
   // Пользователи для отображения
   const usersToShow = showAll ? users : users.slice(0, initialLimit);
@@ -187,9 +178,9 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
         {title && <h2 className={styles.title}>{title}</h2>}
         <div className={styles.error}>
           <p>{error}</p>
-          <ButtonUI 
-            label="Повторить" 
-            variant="outlined" 
+          <ButtonUI
+            label="Повторить"
+            variant="outlined"
             onClick={() => {
               setIsInitialLoading(true);
               fetchUsers(1, initialLimit, true);
@@ -214,21 +205,21 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
 
   return (
     <div className={`${styles.container} ${className}`}>
-      
+      {title && <h2 className={styles.title}>{title}</h2>}
 
-      <ScrollContainerUI 
-        variant="scrollsite"
-        className={styles.scrollContainer}
-      >
+      <ScrollContainerUI variant="scrollsite" className={styles.scrollContainer}>
         <div className={styles.grid}>
           {usersToShow.map((user, index) => {
             const formattedUser = formatUserForCard(user);
-            
+            const userAny = user as any; // Для доступа к навыкам
+
             return (
               <div key={`${listId}-${user.id}-${index}`} className={styles.cardWrapper}>
                 <UserCard
                   user={formattedUser}
-                  // Навыки НЕ передаем - UserCard сам загрузит через API
+                  learnSkills={userAny.learnSkills || []} // Передаем навыки
+                  teachSkills={userAny.teachSkills || []} // Передаем навыки
+                  isLiked={formattedUser.isLiked}
                   onLikeClick={() => handleLikeClick(user.id)}
                   onUserClick={() => onUserClick?.(user.id)}
                   maxSkillsToShow={3}
