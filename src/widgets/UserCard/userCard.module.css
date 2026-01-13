@@ -5,6 +5,7 @@
   max-width: 324px;
   max-height: 368px;
   border-radius: 12px;
+  background-color: #fff;
   gap: 20px;
 }
 
@@ -13,7 +14,4 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-}
-.Button {
-  margin: 4px 0;
 }

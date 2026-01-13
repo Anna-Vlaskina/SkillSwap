@@ -14,7 +14,7 @@ export const OptionList = <T, P>({
   return (
     <>
       {array.map(item => (
-        <Component key={getKey(item)} {...mapProps(item)} />
+        <Component key={getKey(item)} {...mapProps(item)}/>
       ))}
     </>
   );

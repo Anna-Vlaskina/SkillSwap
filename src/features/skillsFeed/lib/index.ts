@@ -1,0 +1,1 @@
+export { buildSkillsFeed } from './buildSkillsfeed';
