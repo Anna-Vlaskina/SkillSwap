@@ -1,6 +1,7 @@
 import React, { useRef, useState, ChangeEvent, DragEvent } from 'react';
 import { FileUploadProps } from './types';
 import styles from './FileUpload.module.css';
+import { Icon } from '@/shared/ui/icon';
 
 export const FileUpload: React.FC<FileUploadProps> = (props) => {
   const {
@@ -83,7 +84,7 @@ export const FileUpload: React.FC<FileUploadProps> = (props) => {
           <p className={styles.placeholder}>{placeholder}</p>
           <div className={styles.buttonWrapper}>
              {/* Здесь может быть иконка iconName */}
-            <span className={styles.btnLink}>{buttonText}</span>
+            <span className={styles.btnLink}>{<Icon name="gallery-add" size={20} />}{buttonText}</span>
           </div>
         </div>
       </div>

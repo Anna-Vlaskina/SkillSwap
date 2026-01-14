@@ -4,6 +4,7 @@
   gap: 12px;
   color: var(--text-color);
   text-decoration: none;
+  background-color: var(--bg-color, #f5f5f5);
 }
 
 .icon {

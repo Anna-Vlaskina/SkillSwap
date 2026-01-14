@@ -1,0 +1,132 @@
+.profileCard {
+  display: flex;
+  gap: 24px; 
+  min-height: 752px; 
+}
+
+/* Контейнер навигации */
+.navContainer {
+  flex: 0 0 auto;
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  min-width: 324px; 
+  min-height: 752px; 
+  box-sizing: border-box;
+}
+
+/* Контейнер формы и аватара */
+.formContainer {
+  flex: 1;
+  background: #fff;
+  border-radius: 24px;
+  padding: 60px;
+  min-width: 1020px; 
+  min-height: 752px; 
+  box-sizing: border-box;
+}
+
+/* Внутренний контейнер для формы и аватара */
+.formLayout {
+  display: flex;
+  height: 100%;
+  gap: 196px; 
+}
+
+/* Адаптивное расстояние между формой и аватаром */
+@media (max-width: 1440px) {
+  .formLayout {
+    gap: 120px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .formLayout {
+    gap: 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .formLayout {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .formLayout {
+    gap: 40px;
+    flex-direction: column;
+  }
+  
+  .avatarSection {
+    align-self: center;
+  }
+}
+
+/* Левая часть: поля формы */
+.formFields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
+  max-width: 424px; 
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  color: #333;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Контейнер для полей в одной строке */
+.rowFields {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Поля в строке занимают равную ширину */
+.rowFields > .formField {
+  flex: 1;
+}
+
+/* Стили для текста "Изменить пароль" */
+.changePassword {
+  color: #508826; 
+  font-size: 16px; 
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+/* Правая часть: аватар */
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.avatarHint {
+  color: #666;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  margin-top: 8px;
+  max-width: 200px;
+}
+
+.saveButton {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%; 
+}
+

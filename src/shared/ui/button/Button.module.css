@@ -1,10 +1,10 @@
-:root{
-  --color-primary: #ABD27A;
-  --color-disabled: #E4E8DF;
-  --color-white: #FFFFFF;
+:root {
+  --color-primary: #abd27a;
+  --color-disabled: #e4e8df;
+  --color-white: #ffffff;
   --color-text: #253017;
-  --color-text-disabled: #69735D;
-  --color-border-outlined: #ABD27A;
+  --color-text-disabled: #69735d;
+  --color-border-outlined: #abd27a;
   --color-filled-hover: #6fc76f;
   --color-outlined-hover: rgb(76 175 80 / 10%);
   --transition-speed: 0.2s;
@@ -18,7 +18,7 @@
   min-width: 92px;
   height: 48px;
   padding: 12px 24px;
-  margin: 4px 8px;
+  margin: auto;
   color: var(--color-text);
   font-size: 16px;
   text-align: center;
@@ -26,22 +26,22 @@
   border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  transition: 
-    background-color var(--transition-speed), 
-    border-color var(--transition-speed), 
+  transition:
+    background-color var(--transition-speed),
+    border-color var(--transition-speed),
     opacity var(--transition-speed);
 }
 
-.iconRight{
+.iconRight {
   flex-direction: row-reverse;
 }
 
 .filled{
-  background-color: var(--color-primary);
+  background-color: var(--color-primary,#ABD27A);
 }
 
 .filled:not([disabled]):hover {
-  background-color: var(--color-filled-hover)
+  background-color: var(--color-filled-hover);
 }
 
 .fullWidth {
@@ -66,10 +66,10 @@
   background-color: var(--color-outlined-hover);
 }
 
-.button[disabled]{
+.button[disabled] {
   color: var(--color-text-disabled);
   background-color: var(--color-disabled);
-  cursor:not-allowed;
+  cursor: not-allowed;
 }
 
 .iconWrapper {
