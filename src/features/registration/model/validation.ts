@@ -29,9 +29,16 @@ export const validateStep1 = (data: Step1Data): Record<string, string> => {
 export const validateStep2 = (data: Step2Data): Record<string, string> => {
   const errors: Record<string, string> = {};
 
-  // массив обязательный по типам и логике
+  // Правильная проверка для SkillSelection[]
   if (!Array.isArray(data.wantToLearn) || data.wantToLearn.length === 0) {
     errors.wantToLearn = 'Выберите хотя бы один навык';
+  } else {
+    const invalidSkills = data.wantToLearn.filter(
+      (skill) => !skill?.name || !skill?.categoryId || !skill?.subcategoryId
+    );
+    if (invalidSkills.length > 0) {
+      errors.wantToLearn = 'Некоторые навыки выбраны некорректно';
+    }
   }
 
   // остальное — опционально (по ТЗ)
@@ -43,6 +50,13 @@ export const validateStep3 = (data: Step3Data): Record<string, string> => {
 
   if (!Array.isArray(data.canTeach) || data.canTeach.length === 0) {
     errors.canTeach = 'Выберите хотя бы один навык';
+  } else {
+    const invalidSkills = data.canTeach.filter(
+      (skill) => !skill?.name || !skill?.categoryId || !skill?.subcategoryId
+    );
+    if (invalidSkills.length > 0) {
+      errors.canTeach = 'Некоторые навыки выбраны некорректно';
+    }
   }
 
   return errors;

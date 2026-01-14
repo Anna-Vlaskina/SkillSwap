@@ -29,9 +29,11 @@ export const getInitialRegistrationData = (): RegistrationData => {
         step2: {
             name: '',
             wantToLearn: [],
+            avatarBase64: undefined,
         },
         step3: {
             canTeach: [],
+            imagesBase64: undefined,
         }
     }
 };

@@ -6,6 +6,8 @@ import SelectWithArrowIcon from '@/shared/ui/molecules/SelectWithArrowIcon/Selec
 import SelectWithSearchAndClear from '@/shared/ui/molecules/SelectWithSearchAndClear/SelectWithSearchAndClear';
 import SelectWithCheckboxes from '@/shared/ui/molecules/select-with-checkboxes';
 import { ActionButtons } from '@/shared/ui/molecules/action-buttons';
+import type { SkillSelection } from '@/features/registration';
+import { fileToBase64 } from '@/features/registration/lib/imageUtils';
 import styles from './SecondStepRegistration.module.css';
 
 export interface SecondStepRegistrationProps {
@@ -14,8 +16,8 @@ export interface SecondStepRegistrationProps {
     birthDate?: string;     // Формат: 'YYYY-MM-DD'
     gender?: string;        // 'male' | 'female' | 'not_specified'
     city?: string;          // Значение из mockCities
-    wantToLearn?: string[]; // Массив выбранных навыков ['react', 'typescript']
-    canTeach?: string[];    // Массив выбранных навыков ['design', 'English']
+    wantToLearn?: SkillSelection[]; // Массив выбранных навыков
+    avatarBase64?: string;
   };
   onChange: (data: Partial<SecondStepRegistrationProps['data']>) => void;
   //  Кнопки навигации (опционально)
@@ -42,15 +44,20 @@ const mockCities = [
 ];
 
 // Моки для навыков (будут заменены на JSON в следующих задачах)
-const mockSkills = [
-  { value: 'react', label: 'React' },
-  { value: 'typescript', label: 'TypeScript' },
-  { value: 'design', label: 'Дизайн' },
-  { value: 'english', label: 'Английский язык' },
-  { value: 'marketing', label: 'Маркетинг' },
-  { value: 'cooking', label: 'Кулинария' },
-  { value: 'music', label: 'Музыка' },
+// Важно: UI работает со SkillSelection, а SelectWithCheckboxes принимает string value.
+const mockSkills: SkillSelection[] = [
+  { name: 'React', categoryId: 1, subcategoryId: 101 },
+  { name: 'TypeScript', categoryId: 1, subcategoryId: 102 },
+  { name: 'Дизайн', categoryId: 2, subcategoryId: 201 },
+  { name: 'Английский язык', categoryId: 3, subcategoryId: 301 },
+  { name: 'Маркетинг', categoryId: 4, subcategoryId: 401 },
+  { name: 'Кулинария', categoryId: 5, subcategoryId: 501 },
+  { name: 'Музыка', categoryId: 6, subcategoryId: 601 },
 ];
+
+const skillToValue = (s: SkillSelection) => `${s.categoryId}:${s.subcategoryId}`;
+const skillsByValue = new Map(mockSkills.map((s) => [skillToValue(s), s] as const));
+const skillOptions = mockSkills.map((s) => ({ value: skillToValue(s), label: s.name }));
 
 export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   data,
@@ -58,17 +65,25 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   onBack,
   onNext,
 }) => {
-  const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined);
 
   // Обработчик изменения аватара
-  const handleAvatarChange = (file: File | null) => {
-    setAvatarFile(file);
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setAvatarUrl(url);
-    } else {
+  const handleAvatarChange = async (file: File | null) => {
+    if (!file) {
       setAvatarUrl(undefined);
+      onChange({ ...data, avatarBase64: undefined });
+      return;
+    }
+
+    // Конвертируем File -> base64 сразу здесь (в redux храним только base64)
+    const base64 = await fileToBase64(file);
+    if (base64) {
+      setAvatarUrl(base64); // AvatarUpload умеет работать с dataURL
+      onChange({ ...data, avatarBase64: base64 });
+    } else {
+      // если не удалось — просто пропускаем
+      setAvatarUrl(undefined);
+      onChange({ ...data, avatarBase64: undefined });
     }
   };
 
@@ -104,12 +119,10 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
 
   // Обработчик изменения навыков для изучения
   const handleWantToLearnChange = (selected: string[]) => {
-    onChange({ ...data, wantToLearn: selected });
-  };
-
-  // Обработчик изменения навыков для преподавания
-  const handleCanTeachChange = (selected: string[]) => {
-    onChange({ ...data, canTeach: selected });
+    const selections = selected
+      .map((val) => skillsByValue.get(val))
+      .filter(Boolean) as SkillSelection[];
+    onChange({ ...data, wantToLearn: selections });
   };
 
   return (
@@ -174,8 +187,8 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
       <div className={styles.skillsSection}>
         <SelectWithCheckboxes
           label="Категория навыка, которому хотите научиться"
-          options={mockSkills}
-          selectedValues={data.wantToLearn || []}
+          options={skillOptions}
+          selectedValues={(data.wantToLearn || []).map(skillToValue)}
           onChange={handleWantToLearnChange}
           placeholder="Выберите категорию"
           selectAllLabel="Выбрать все"
@@ -183,17 +196,6 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
       </div>
 
       {/* Навыки для преподавания */}
-      <div className={styles.skillsSection}>
-        <SelectWithCheckboxes
-          label="Подкатегория навыка, которому хотите научиться"
-          options={mockSkills}
-          selectedValues={data.canTeach || []}
-          onChange={handleCanTeachChange}
-          placeholder="Выберите подкатегорию"
-          selectAllLabel="Выбрать все"
-        />
-      </div>
-
       {/* Кнопки навигации */}
       {(onBack || onNext) && (
         <ActionButtons

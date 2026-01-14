@@ -4,52 +4,54 @@ import SelectWithCheckboxes from '@/shared/ui/molecules/select-with-checkboxes';
 import { TextDisplay } from '@/shared/ui/textdisplay';
 import { FileUpload } from '@/shared/ui/fileupload';
 import { ActionButtons } from '@/shared/ui/molecules/action-buttons';
+import { fileToBase64 } from '@/features/registration/lib/imageUtils';
 
 import styles from './ThirdStepRegistration.module.css';
 
 const mockCategories = [
-    { value: 'programming', label: 'Программирование' },
-    { value: 'design', label: 'Дизайн' },
-    { value: 'languages', label: 'Языки' },
-    { value: 'music', label: 'Музыка' },
-    { value: 'sports', label: 'Спорт' },
+    { value: '1', label: 'Программирование' },
+    { value: '2', label: 'Дизайн' },
+    { value: '3', label: 'Языки' },
+    { value: '4', label: 'Музыка' },
+    { value: '5', label: 'Спорт' },
 ];
 
 const mockSubcategories: Record<string, { value: string; label: string }[]> = {
-    programming: [
-        { value: 'frontend', label: 'Frontend разработка' },
-        { value: 'backend', label: 'Backend разработка' },
-        { value: 'mobile', label: 'Мобильная разработка' },
+    '1': [
+        { value: '101', label: 'Frontend разработка' },
+        { value: '102', label: 'Backend разработка' },
+        { value: '103', label: 'Мобильная разработка' },
     ],
-    design: [
-        { value: 'ui', label: 'UI дизайн' },
-        { value: 'ux', label: 'UX дизайн' },
-        { value: 'graphic', label: 'Графический дизайн' },
+    '2': [
+        { value: '201', label: 'UI дизайн' },
+        { value: '202', label: 'UX дизайн' },
+        { value: '203', label: 'Графический дизайн' },
     ],
-    languages: [
-        { value: 'english', label: 'Английский язык' },
-        { value: 'spanish', label: 'Испанский язык' },
-        { value: 'german', label: 'Немецкий язык' },
+    '3': [
+        { value: '301', label: 'Английский язык' },
+        { value: '302', label: 'Испанский язык' },
+        { value: '303', label: 'Немецкий язык' },
     ],
-    music: [
-        { value: 'guitar', label: 'Гитара' },
-        { value: 'piano', label: 'Фортепиано' },
-        { value: 'vocal', label: 'Вокал' },
+    '4': [
+        { value: '401', label: 'Гитара' },
+        { value: '402', label: 'Фортепиано' },
+        { value: '403', label: 'Вокал' },
     ],
-    sports: [
-        { value: 'yoga', label: 'Йога' },
-        { value: 'fitness', label: 'Фитнес' },
-        { value: 'running', label: 'Бег' },
+    '5': [
+        { value: '501', label: 'Йога' },
+        { value: '502', label: 'Фитнес' },
+        { value: '503', label: 'Бег' },
     ],
 };
 
 export interface ThirdStepRegistrationProps {
     data: {
         skillName?: string;
-        category?: string;
-        subcategory?: string;
+        categoryId?: number;
+        subcategoryId?: number;
         description?: string;
-        image?: string;
+        image?: string; // objectURL для превью в UI
+        imagesBase64?: string; // base64 для сохранения в redux
     };
     onChange: (data: Partial<ThirdStepRegistrationProps['data']>) => void;
     onBack?: () => void;
@@ -64,11 +66,12 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
 }) => {
     // Зависимость подкатегорий от выбранной категории
     const currentSubcategories = useMemo(() => {
-        if (data.category && data.category in mockSubcategories) {
-            return mockSubcategories[data.category];
+        const key = data.categoryId ? String(data.categoryId) : undefined;
+        if (key && key in mockSubcategories) {
+            return mockSubcategories[key];
         }
         return [];
-    }, [data.category]);
+    }, [data.categoryId]);
 
     return (
         <div className={styles.container}>
@@ -87,10 +90,11 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                     label="Категория навыка"
                     placeholder="Выберите категорию навыка"
                     options={mockCategories}
-                    selectedValues={data.category ? [data.category] : []}
+                    selectedValues={data.categoryId ? [String(data.categoryId)] : []}
                     onChange={(values) => {
                         const newVal = values[values.length - 1];
-                        onChange({ category: newVal, subcategory: '' });
+                        const categoryId = newVal ? Number(newVal) : undefined;
+                        onChange({ categoryId, subcategoryId: undefined });
                     }}
                 />
             </div>
@@ -100,9 +104,13 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                     label="Подкатегория навыка"
                     placeholder="Выберите подкатегорию навыка"
                     options={currentSubcategories}
-                    selectedValues={data.subcategory ? [data.subcategory] : []}
-                    disabled={!data.category} // Дизейблится, пока не выбрана категория
-                    onChange={(values) => onChange({ subcategory: values[values.length - 1] })}
+                    selectedValues={data.subcategoryId ? [String(data.subcategoryId)] : []}
+                    disabled={!data.categoryId} // Дизейблится, пока не выбрана категория
+                    onChange={(values) => {
+                        const newVal = values[values.length - 1];
+                        const subcategoryId = newVal ? Number(newVal) : undefined;
+                        onChange({ subcategoryId });
+                    }}
                 />
             </div>
 
@@ -118,10 +126,12 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
             <div className={styles.field}>
                 <FileUpload
                     placeholder="Перетащите или выберите изображения навыка"
-                    onFilesSelect={(files) => {
+                    onFilesSelect={async (files) => {
                         if (files && files.length > 0) {
-                            const imageUrl = URL.createObjectURL(files[0]);
-                            onChange({ image: imageUrl });
+                            const file = files[0];
+                            const imageUrl = URL.createObjectURL(file);
+                            const base64 = await fileToBase64(file);
+                            onChange({ image: imageUrl, imagesBase64: base64 || undefined });
                         }
                     }}
                 />

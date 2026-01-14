@@ -5,6 +5,7 @@ export type {
   Step1Data,
   Step2Data,
   Step3Data,
+  SkillSelection,
 } from './types';
 export {
   registrationReducer,

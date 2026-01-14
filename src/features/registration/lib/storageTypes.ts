@@ -1,4 +1,4 @@
-import type { Step1Data } from '../model/types';
+import type { Step1Data, SkillSelection } from '../model/types';
 
 /**
  * Типы для хранения в localStorage (File объекты заменены на base64 строки)
@@ -8,14 +8,14 @@ export interface StoredStep2Data {
   birthDate?: string;
   gender?: string;
   city?: string;
-  wantToLearn: string[];
+  wantToLearn: SkillSelection[];
   avatarBase64?: string; // base64 строка вместо File
 }
 
 export interface StoredStep3Data {
   about?: string;
   imagesBase64?: string; // base64 строка вместо File
-  canTeach: string[];
+  canTeach: SkillSelection[];
 }
 
 export interface StoredRegistrationData {

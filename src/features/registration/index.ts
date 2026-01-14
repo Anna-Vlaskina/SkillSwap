@@ -6,6 +6,7 @@ export type {
   Step1Data,
   Step2Data,
   Step3Data,
+  SkillSelection,
 } from './model/types';
 export { useRegistration } from './hooks/useRegistration';
 export { registrationApi } from './api/registationApi';

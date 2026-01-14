@@ -13,6 +13,7 @@ import {
   registrationReducer,
   registrationActions,
 } from '@/features/registration';
+import type { SkillSelection } from '@/features/registration';
 
 import { REGISTRATION_STEPS } from '@/features/registration/lib/constants';
 import styles from './Registration.stories.module.css';
@@ -51,16 +52,18 @@ const RegistrationFlow: React.FC = () => {
   // В частности, `skillName` и `description` — разные поля UI, а в Step3Data есть только `about`.
   const [thirdStepUi, setThirdStepUi] = useState<{
     skillName: string;
-    category?: string;
-    subcategory?: string;
+    categoryId?: number;
+    subcategoryId?: number;
     description: string;
     image?: string;
+    imagesBase64?: string;
   }>(() => ({
     skillName: '',
-    category: step3Data.canTeach?.[0],
-    subcategory: step3Data.canTeach?.[1],
+    categoryId: step3Data.canTeach?.[0]?.categoryId,
+    subcategoryId: step3Data.canTeach?.[0]?.subcategoryId,
     description: step3Data.about || '',
     image: undefined,
+    imagesBase64: step3Data.imagesBase64,
   }));
 
   useEffect(() => {
@@ -74,10 +77,11 @@ const RegistrationFlow: React.FC = () => {
     if (currentStep === REGISTRATION_STEPS.STEP_3) {
       setThirdStepUi((prev) => ({
         ...prev,
-        category: step3Data.canTeach?.[0],
-        subcategory: step3Data.canTeach?.[1],
+        categoryId: step3Data.canTeach?.[0]?.categoryId,
+        subcategoryId: step3Data.canTeach?.[0]?.subcategoryId,
         description: step3Data.about || '',
         // image не сериализуем/не подтягиваем из redux
+        imagesBase64: step3Data.imagesBase64,
       }));
     }
     // intentionally: не подписываемся на step3Data, чтобы не перетирать ввод в процессе набора
@@ -98,10 +102,11 @@ const RegistrationFlow: React.FC = () => {
 
   const handleStep3Change = (data: Partial<{
     skillName?: string;
-    category?: string;
-    subcategory?: string;
+    categoryId?: number;
+    subcategoryId?: number;
     description?: string;
     image?: string;
+    imagesBase64?: string;
   }>) => {
     // Сначала обновляем UI, чтобы поля не были "одинаковые"
     setThirdStepUi((prev) => ({ ...prev, ...data }));
@@ -112,25 +117,21 @@ const RegistrationFlow: React.FC = () => {
       update.about = data.description;
     }
 
-    if (data.category !== undefined || data.subcategory !== undefined) {
-      const skills: string[] = [];
+    // Собираем SkillSelection из UI-полей 3 шага
+    const nextCategoryId = data.categoryId ?? thirdStepUi.categoryId;
+    const nextSubcategoryId = data.subcategoryId ?? thirdStepUi.subcategoryId;
+    const nextName = data.skillName ?? thirdStepUi.skillName;
+    if (nextCategoryId && nextSubcategoryId && nextName) {
+      const selection: SkillSelection = {
+        name: nextName,
+        categoryId: nextCategoryId,
+        subcategoryId: nextSubcategoryId,
+      };
+      update.canTeach = [selection];
+    }
 
-      if (data.category !== undefined) {
-        if (data.subcategory) {
-          skills.push(data.category, data.subcategory);
-        } else {
-          skills.push(data.category);
-        }
-      } else if (data.subcategory !== undefined) {
-        const currentCategory = step3Data.canTeach?.[0];
-        if (currentCategory) {
-          skills.push(currentCategory, data.subcategory);
-        } else {
-          skills.push(data.subcategory);
-        }
-      }
-
-      update.canTeach = skills.length ? skills : step3Data.canTeach;
+    if (data.imagesBase64 !== undefined) {
+      update.imagesBase64 = data.imagesBase64;
     }
 
     updateStep3Data(update);
@@ -180,10 +181,11 @@ const RegistrationFlow: React.FC = () => {
           <ThirdStepRegistration
             data={{
               skillName: thirdStepUi.skillName,
-              category: thirdStepUi.category,
-              subcategory: thirdStepUi.subcategory,
+              categoryId: thirdStepUi.categoryId,
+              subcategoryId: thirdStepUi.subcategoryId,
               description: thirdStepUi.description,
-              image: undefined,
+              image: thirdStepUi.image,
+              imagesBase64: thirdStepUi.imagesBase64,
             }}
             onChange={handleStep3Change}
             onBack={goToPrevStep}
@@ -271,7 +273,10 @@ export const Step2: Story = {
         birthDate: '1990-05-15',
         gender: 'male',
         city: 'moscow',
-        wantToLearn: ['react', 'typescript'],
+        wantToLearn: [
+          { name: 'React', categoryId: 1, subcategoryId: 101 },
+          { name: 'TypeScript', categoryId: 1, subcategoryId: 102 },
+        ],
       })
     );
 
@@ -301,13 +306,16 @@ export const Step3: Story = {
         birthDate: '1990-05-15',
         gender: 'male',
         city: 'moscow',
-        wantToLearn: ['react', 'typescript'],
+        wantToLearn: [
+          { name: 'React', categoryId: 1, subcategoryId: 101 },
+          { name: 'TypeScript', categoryId: 1, subcategoryId: 102 },
+        ],
       })
     );
     store.dispatch(
       registrationActions.updateStep3Data({
         about: 'Опытный React-разработчик',
-        canTeach: ['react', 'typescript'],
+        canTeach: [{ name: 'React', categoryId: 1, subcategoryId: 101 }],
       })
     );
 

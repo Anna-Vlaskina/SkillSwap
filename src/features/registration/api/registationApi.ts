@@ -1,6 +1,5 @@
 import { userApi } from '@/entities/User/api/UserApi';
 import { RegistrationData, RegistrationResponse } from '../model/types';
-import { fileToBase64 } from '../lib/imageUtils';
 import { skillStorage } from '../lib/skillStorage';
 import type { User } from '@/entities/User/model/types';
 import type { Skill } from '@/entities/Skill/model/types';
@@ -32,16 +31,8 @@ export const registrationApi = {
       throw new Error('Email уже занят');
     }
     
-    // 2. Конвертируем avatar в base64 строку, если есть
-    let avatarBase64 = '';
-    if (data.step2.avatar) {
-      try {
-        avatarBase64 = await fileToBase64(data.step2.avatar);
-      } catch (error) {
-        console.error('Error converting avatar to base64:', error);
-        throw new Error('Ошибка при обработке аватара');
-      }
-    }
+    // 2. avatarBase64 уже подготовлен на UI уровне
+    const avatarBase64 = data.step2.avatarBase64 || '';
     
     // 3. Вычисляем возраст из даты рождения
     const birthDate = data.step2.birthDate || new Date().toISOString();
@@ -71,39 +62,33 @@ export const registrationApi = {
     // 7. Создание навыков "Хочу научиться"
     const now = new Date().toISOString();
     let skillCounter = 0;
-    for (const skillId of data.step2.wantToLearn) {
-      const subcategoryId = Number(skillId);
-      if (!isNaN(subcategoryId)) {
-        const wantToLearnSkill: Skill = {
-          id: userId * 10000 + skillCounter++,
-          title: '',
-          description: '',
-          images: [],
-          wantToLearnSubcategoryId: subcategoryId,
-          authorId: userId,
-          likesCount: 0,
-          createdAt: now,
-        };
-        await skillStorage.create(wantToLearnSkill);
-      }
+    for (const skill of data.step2.wantToLearn) {
+      const wantToLearnSkill: Skill = {
+        id: userId * 10000 + skillCounter++,
+        title: skill.name,
+        description: `Хочу научиться: ${skill.name}`,
+        images: [],
+        wantToLearnSubcategoryId: skill.subcategoryId,
+        authorId: userId,
+        likesCount: 0,
+        createdAt: now,
+      };
+      await skillStorage.create(wantToLearnSkill);
     }
     
     // 8. Создание навыков "Могу научить"
-    for (const skillId of data.step3.canTeach) {
-      const subcategoryId = Number(skillId);
-      if (!isNaN(subcategoryId)) {
-        const canTeachSkill: Skill = {
-          id: userId * 10000 + skillCounter++,
-          title: '',
-          description: '',
-          images: [],
-          canTeachSubcategoryId: subcategoryId,
-          authorId: userId,
-          likesCount: 0,
-          createdAt: now,
-        };
-        await skillStorage.create(canTeachSkill);
-      }
+    for (const skill of data.step3.canTeach) {
+      const canTeachSkill: Skill = {
+        id: userId * 10000 + skillCounter++,
+        title: skill.name,
+        description: `Могу научить: ${skill.name}`,
+        images: [],
+        canTeachSubcategoryId: skill.subcategoryId,
+        authorId: userId,
+        likesCount: 0,
+        createdAt: now,
+      };
+      await skillStorage.create(canTeachSkill);
     }
     
     return { userId };

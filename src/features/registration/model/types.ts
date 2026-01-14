@@ -5,19 +5,31 @@ export interface Step1Data {
   confirmPassword: string;
 }
 
+export interface SkillSelection {
+  name: string;
+  categoryId: number;
+  subcategoryId: number;
+}
+
 export interface Step2Data {
   name?: string;
   birthDate?: string;
   gender?: string;
   city?: string;
-  wantToLearn: string[];
-  avatar?: File;
+  wantToLearn: SkillSelection[];
+  /**
+   * base64 строка для хранения/отправки (File не храним в redux state)
+   */
+  avatarBase64?: string;
 }
 
 export interface Step3Data {
   about?: string;
-  images?: File;
-  canTeach: string[];
+  canTeach: SkillSelection[];
+  /**
+   * base64 строка для хранения/отправки (File не храним в redux state)
+   */
+  imagesBase64?: string;
 }
 
 // 2. Все данные регистрации

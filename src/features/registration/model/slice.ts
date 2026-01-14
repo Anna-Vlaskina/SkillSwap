@@ -20,11 +20,11 @@ const snapshotRegistrationData = (draft: RegistrationData): RegistrationData => 
     step1: { ...snap.step1 },
     step2: {
       ...snap.step2,
-      wantToLearn: [...(snap.step2.wantToLearn || [])],
+      wantToLearn: (snap.step2.wantToLearn || []).map((s) => ({ ...s })),
     },
     step3: {
       ...snap.step3,
-      canTeach: [...(snap.step3.canTeach || [])],
+      canTeach: (snap.step3.canTeach || []).map((s) => ({ ...s })),
     },
   };
 };
