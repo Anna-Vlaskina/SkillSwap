@@ -36,7 +36,7 @@ export const IllustrationBlock: React.FC<IllustrationBlockProps> = ({
           {title}
         </Heading>
         
-        <Text className={styles.description}>
+        <Text className={styles.description} align={align}>
           {description}
         </Text>
       </div>
