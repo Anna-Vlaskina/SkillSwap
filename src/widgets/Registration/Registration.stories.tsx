@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { MemoryRouter } from 'react-router-dom';
@@ -47,11 +47,42 @@ const RegistrationFlow: React.FC = () => {
     clearRegistrationData,
   } = useRegistration();
 
+  // Локальное UI-состояние для шага 3 (потому что форма шага 3 не совпадает 1-в-1 с Step3Data)
+  // В частности, `skillName` и `description` — разные поля UI, а в Step3Data есть только `about`.
+  const [thirdStepUi, setThirdStepUi] = useState<{
+    skillName: string;
+    category?: string;
+    subcategory?: string;
+    description: string;
+    image?: string;
+  }>(() => ({
+    skillName: '',
+    category: step3Data.canTeach?.[0],
+    subcategory: step3Data.canTeach?.[1],
+    description: step3Data.about || '',
+    image: undefined,
+  }));
+
   useEffect(() => {
     return () => {
       // ничего не чистим — Storybook контролирует жизненный цикл
     };
   }, []);
+
+  // При переходе на шаг 3 инициализируем UI-значения из redux (но skillName оставляем как есть)
+  useEffect(() => {
+    if (currentStep === REGISTRATION_STEPS.STEP_3) {
+      setThirdStepUi((prev) => ({
+        ...prev,
+        category: step3Data.canTeach?.[0],
+        subcategory: step3Data.canTeach?.[1],
+        description: step3Data.about || '',
+        // image не сериализуем/не подтягиваем из redux
+      }));
+    }
+    // intentionally: не подписываемся на step3Data, чтобы не перетирать ввод в процессе набора
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep]);
 
   const handleStep1Change = (data: { email?: string; password?: string }) => {
     updateStep1Data({
@@ -72,12 +103,13 @@ const RegistrationFlow: React.FC = () => {
     description?: string;
     image?: string;
   }>) => {
+    // Сначала обновляем UI, чтобы поля не были "одинаковые"
+    setThirdStepUi((prev) => ({ ...prev, ...data }));
+
     const update: Partial<typeof step3Data> = {};
 
     if (data.description !== undefined) {
       update.about = data.description;
-    } else if (data.skillName !== undefined) {
-      update.about = data.skillName;
     }
 
     if (data.category !== undefined || data.subcategory !== undefined) {
@@ -147,10 +179,10 @@ const RegistrationFlow: React.FC = () => {
         {currentStep === REGISTRATION_STEPS.STEP_3 && (
           <ThirdStepRegistration
             data={{
-              skillName: step3Data.about || '',
-              category: step3Data.canTeach?.[0],
-              subcategory: step3Data.canTeach?.[1],
-              description: step3Data.about || '',
+              skillName: thirdStepUi.skillName,
+              category: thirdStepUi.category,
+              subcategory: thirdStepUi.subcategory,
+              description: thirdStepUi.description,
               image: undefined,
             }}
             onChange={handleStep3Change}

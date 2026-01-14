@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, current } from '@reduxjs/toolkit';
 import { RegistrationState, RegistrationData, Step1Data, Step2Data, Step3Data } from './types';
 import { REGISTRATION_STEPS, getInitialRegistrationData } from '../lib/constants';
 import { registrationStorage } from '../lib/storage';
@@ -9,6 +9,24 @@ const initialState: RegistrationState = {
   isLoading: false,
   error: null,
   validationErrors: {},
+};
+
+const snapshotRegistrationData = (draft: RegistrationData): RegistrationData => {
+  // `current()` гарантирует, что мы больше не держим ссылок на immer-proxy,
+  // которые отзываются после завершения reducer.
+  const snap = current(draft) as RegistrationData;
+
+  return {
+    step1: { ...snap.step1 },
+    step2: {
+      ...snap.step2,
+      wantToLearn: [...(snap.step2.wantToLearn || [])],
+    },
+    step3: {
+      ...snap.step3,
+      canTeach: [...(snap.step3.canTeach || [])],
+    },
+  };
 };
 
 type InitializePayload = {
@@ -46,9 +64,11 @@ const registrationSlice = createSlice({
         state.currentStep = nextStep;
 
         // Асинхронное сохранение (не блокируем reducer)
+        const currentStep = state.currentStep;
+        const registrationData = snapshotRegistrationData(state.registrationData);
         void registrationStorage.save({
-            currentStep: state.currentStep,
-            registrationData: state.registrationData,
+            currentStep,
+            registrationData,
         });
     },
 
@@ -61,9 +81,11 @@ const registrationSlice = createSlice({
         ...action.payload,
       };
       // Асинхронное сохранение (не блокируем reducer)
+      const currentStep = state.currentStep;
+      const registrationData = snapshotRegistrationData(state.registrationData);
       void registrationStorage.save({
-        currentStep: state.currentStep,
-        registrationData: state.registrationData,
+        currentStep,
+        registrationData,
       });
     },
 
@@ -76,9 +98,11 @@ const registrationSlice = createSlice({
         ...action.payload,
       };
       // Асинхронное сохранение (не блокируем reducer)
+      const currentStep = state.currentStep;
+      const registrationData = snapshotRegistrationData(state.registrationData);
       void registrationStorage.save({
-        currentStep: state.currentStep,
-        registrationData: state.registrationData,
+        currentStep,
+        registrationData,
       });
     },
 
@@ -91,9 +115,11 @@ const registrationSlice = createSlice({
         ...action.payload,
       };
       // Асинхронное сохранение (не блокируем reducer)
+      const currentStep = state.currentStep;
+      const registrationData = snapshotRegistrationData(state.registrationData);
       void registrationStorage.save({
-        currentStep: state.currentStep,
-        registrationData: state.registrationData,
+        currentStep,
+        registrationData,
       });
     },
 
