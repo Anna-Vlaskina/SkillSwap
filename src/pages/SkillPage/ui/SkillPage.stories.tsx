@@ -1,8 +1,44 @@
-﻿import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
+import { Provider } from 'react-redux';
+import { configureStore, type PreloadedState } from '@reduxjs/toolkit';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { SkillPage } from './SkillPage';
 import type { SkillCardProps } from '@/widgets/SkillCard/SkillCard.type';
 import type { User } from '@/entities/User/model/types';
+import { authReducer } from '@/features/auth';
+import { favoritesReducer } from '@/features/favorites/model/slice';
+import type { AuthState } from '@/features/auth';
+import type { FavoritesState } from '@/features/favorites/model/types';
+
+type MockState = {
+  auth: AuthState;
+  favorites: FavoritesState;
+};
+
+const preloadedState: PreloadedState<MockState> = {
+  auth: {
+    user: null,
+    token: null,
+    isAuthenticated: false,
+    isLoading: false,
+    error: null,
+    isInitialized: true,
+  },
+  favorites: {
+    likedSkillIds: [],
+    status: 'idle',
+    error: null,
+  },
+};
+
+const createMockStore = () =>
+  configureStore({
+    reducer: {
+      auth: authReducer,
+      favorites: favoritesReducer,
+    },
+    preloadedState,
+  });
 
 const meta = {
   title: 'Pages/SkillPage',
@@ -12,11 +48,13 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <MemoryRouter initialEntries={['/skill/1']}>
-        <Routes>
-          <Route path="/skill/:id" element={<Story />} />
-        </Routes>
-      </MemoryRouter>
+      <Provider store={createMockStore()}>
+        <MemoryRouter initialEntries={['/skill/1']}>
+          <Routes>
+            <Route path="/skill/:id" element={<Story />} />
+          </Routes>
+        </MemoryRouter>
+      </Provider>
     ),
   ],
 } satisfies Meta<typeof SkillPage>;
@@ -31,9 +69,9 @@ const mockSkillCard: SkillCardProps = {
     categories: ['Music', 'Drums'],
     description: 'I teach rhythm and basic drum techniques with practice sessions.',
     images: [
-      { id: '1', src: 'https://picsum.photos/seed/skill-1/640/420', alt: 'Drums 1' },
-      { id: '2', src: 'https://picsum.photos/seed/skill-2/640/420', alt: 'Drums 2' },
-      { id: '3', src: 'https://picsum.photos/seed/skill-3/640/420', alt: 'Drums 3' },
+      { id: '1', src: '/school-board.png', alt: 'Drums 1' },
+      { id: '2', src: '/light-bulb.png', alt: 'Drums 2' },
+      { id: '3', src: '/user-info.png', alt: 'Drums 3' },
     ],
   },
   user: {
