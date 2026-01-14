@@ -31,7 +31,6 @@ export const userApi = {
 
     return user;
   },
-<<<<<<< HEAD:src/entities/User/api/userApi.ts
 
   async create(user: User): Promise<User> {
     const users = await this.getAll();
@@ -40,6 +39,3 @@ export const userApi = {
     return user;
   },
 };
-=======
-};
->>>>>>> origin/develop:src/entities/User/api/UserApi.ts
