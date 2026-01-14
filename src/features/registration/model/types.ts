@@ -17,18 +17,12 @@ export interface Step2Data {
   gender?: string;
   city?: string;
   wantToLearn: SkillSelection[];
-  /**
-   * base64 строка для хранения/отправки (File не храним в redux state)
-   */
   avatarBase64?: string;
 }
 
 export interface Step3Data {
   about?: string;
   canTeach: SkillSelection[];
-  /**
-   * base64 строка для хранения/отправки (File не храним в redux state)
-   */
   imagesBase64?: string;
 }
 

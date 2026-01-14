@@ -11,11 +11,9 @@ const toStorableRegistrationData = (data: RegistrationData): StoredRegistrationD
     step1: { ...data.step1 },
     step2: {
       ...data.step2,
-      // avatarBase64 уже есть в data.step2
     },
     step3: {
       ...data.step3,
-      // imagesBase64 уже есть в data.step3
     },
   };
 };

@@ -12,8 +12,6 @@ const initialState: RegistrationState = {
 };
 
 const snapshotRegistrationData = (draft: RegistrationData): RegistrationData => {
-  // `current()` гарантирует, что мы больше не держим ссылок на immer-proxy,
-  // которые отзываются после завершения reducer.
   const snap = current(draft) as RegistrationData;
 
   return {
@@ -114,7 +112,6 @@ const registrationSlice = createSlice({
         ...state.registrationData.step3,
         ...action.payload,
       };
-      // Асинхронное сохранение (не блокируем reducer)
       const currentStep = state.currentStep;
       const registrationData = snapshotRegistrationData(state.registrationData);
       void registrationStorage.save({
