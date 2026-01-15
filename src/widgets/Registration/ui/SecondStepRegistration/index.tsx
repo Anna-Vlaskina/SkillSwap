@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import AvatarUpload from '@/shared/ui/molecules/avatar-upload/AvatarUpload';
 import Input from '@/shared/ui/input/Input';
 import { DatePicker } from '@/shared/ui/molecules/date-picker/DatePicker';
@@ -13,19 +13,17 @@ import styles from './SecondStepRegistration.module.css';
 export interface SecondStepRegistrationProps {
   data: {
     name?: string;
-    birthDate?: string;     // Формат: 'YYYY-MM-DD'
-    gender?: string;        // 'male' | 'female' | 'not_specified'
-    city?: string;          // Значение из mockCities
-    wantToLearn?: SkillSelection[]; // Массив выбранных навыков
+    birthDate?: string;
+    gender?: string;
+    city?: string;
+    wantToLearn?: SkillSelection[];
     avatarBase64?: string;
   };
   onChange: (data: Partial<SecondStepRegistrationProps['data']>) => void;
-  //  Кнопки навигации (опционально)
-  onBack?: () => void;      // Кнопка "Назад"
-  onNext?: () => void;      // Кнопка "Продолжить"
+  onBack?: () => void;
+  onNext?: () => void;
 }
 
-// Моковые данные внутри компонента
 const mockGenders = [
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
@@ -43,21 +41,58 @@ const mockCities = [
   { value: 'rostov', label: 'Ростов-на-Дону' },
 ];
 
-// Моки для навыков (будут заменены на JSON в следующих задачах)
-// Важно: UI работает со SkillSelection, а SelectWithCheckboxes принимает string value.
-const mockSkills: SkillSelection[] = [
-  { name: 'React', categoryId: 1, subcategoryId: 101 },
-  { name: 'TypeScript', categoryId: 1, subcategoryId: 102 },
-  { name: 'Дизайн', categoryId: 2, subcategoryId: 201 },
-  { name: 'Английский язык', categoryId: 3, subcategoryId: 301 },
-  { name: 'Маркетинг', categoryId: 4, subcategoryId: 401 },
-  { name: 'Кулинария', categoryId: 5, subcategoryId: 501 },
-  { name: 'Музыка', categoryId: 6, subcategoryId: 601 },
+// Оставляем короткие названия категорий как в исходном коде
+const mockCategories = [
+  { id: 1, name: 'React' },
+  { id: 2, name: 'Дизайн' },
+  { id: 3, name: 'Языки' },
+  { id: 4, name: 'Маркетинг' },
+  { id: 5, name: 'Кулинария' },
+  { id: 6, name: 'Музыка' },
 ];
+
+// Подкатегории с короткими названиями
+const mockSubcategories = [
+  // Подкатегории для "React" (categoryId: 1)
+  { id: 101, categoryId: 1, name: 'Frontend' },
+  { id: 102, categoryId: 1, name: 'Backend' },
+  
+  // Подкатегории для "Дизайн" (categoryId: 2)
+  { id: 201, categoryId: 2, name: 'UI/UX' },
+  { id: 202, categoryId: 2, name: 'Графика' },
+  
+  // Подкатегории для "Языки" (categoryId: 3)
+  { id: 301, categoryId: 3, name: 'Английский' },
+  { id: 302, categoryId: 3, name: 'Испанский' },
+  
+  // Подкатегории для "Маркетинг" (categoryId: 4)
+  { id: 401, categoryId: 4, name: 'SMM' },
+  { id: 402, categoryId: 4, name: 'Контент' },
+  
+  // Подкатегории для "Кулинария" (categoryId: 5)
+  { id: 501, categoryId: 5, name: 'Итальянская' },
+  { id: 502, categoryId: 5, name: 'Выпечка' },
+  
+  // Подкатегории для "Музыка" (categoryId: 6)
+  { id: 601, categoryId: 6, name: 'Гитара' },
+  { id: 602, categoryId: 6, name: 'Фортепиано' },
+];
+
+// Создаем mockSkills из подкатегорий
+const mockSkills: SkillSelection[] = mockSubcategories.map(sub => ({
+  name: sub.name,
+  categoryId: sub.categoryId,
+  subcategoryId: sub.id
+}));
 
 const skillToValue = (s: SkillSelection) => `${s.categoryId}:${s.subcategoryId}`;
 const skillsByValue = new Map(mockSkills.map((s) => [skillToValue(s), s] as const));
-const skillOptions = mockSkills.map((s) => ({ value: skillToValue(s), label: s.name }));
+
+// Создаем список категорий из mockCategories
+const categoryOptions = mockCategories.map(cat => ({
+  value: cat.id.toString(),
+  label: cat.name
+}));
 
 export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   data,
@@ -66,8 +101,14 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   onNext,
 }) => {
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined);
+  
+  // Инициализируем selectedCategories из выбранных навыков
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
+    return Array.from(new Set(
+      (data.wantToLearn || []).map(skill => skill.categoryId.toString())
+    ));
+  });
 
-  // Обработчик изменения аватара
   const handleAvatarChange = async (file: File | null) => {
     if (!file) {
       setAvatarUrl(undefined);
@@ -75,59 +116,89 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
       return;
     }
 
-    // Конвертируем File -> base64 сразу здесь (в redux храним только base64)
     const base64 = await fileToBase64(file);
     if (base64) {
-      setAvatarUrl(base64); // AvatarUpload умеет работать с dataURL
+      setAvatarUrl(base64);
       onChange({ ...data, avatarBase64: base64 });
     } else {
-      // если не удалось — просто пропускаем
       setAvatarUrl(undefined);
       onChange({ ...data, avatarBase64: undefined });
     }
   };
 
-  // Обработчик изменения имени
   const handleNameChange = (value: string) => {
     onChange({ ...data, name: value });
   };
 
-  // Обработчик изменения даты рождения
   const handleBirthDateChange = (date: Date | null) => {
     if (date) {
-      const formattedDate = date.toISOString().split('T')[0]; // 'YYYY-MM-DD'
+      const formattedDate = date.toISOString().split('T')[0];
       onChange({ ...data, birthDate: formattedDate });
     } else {
       onChange({ ...data, birthDate: undefined });
     }
   };
 
-  // Преобразование строки в Date для DatePicker
   const birthDateValue = data.birthDate 
     ? new Date(data.birthDate + 'T00:00:00')
     : null;
 
-  // Обработчик изменения пола
   const handleGenderChange = (value: string) => {
     onChange({ ...data, gender: value });
   };
 
-  // Обработчик изменения города
   const handleCityChange = (value: string) => {
     onChange({ ...data, city: value });
   };
 
-  // Обработчик изменения навыков для изучения
-  const handleWantToLearnChange = (selected: string[]) => {
-    const selections = selected
+  // Обработчик изменения категории
+  const handleCategoryChange = (selectedCatValues: string[]) => {
+    // Обновляем состояние сразу
+    setSelectedCategories(selectedCatValues);
+    
+    // Фильтруем выбранные навыки, оставляя только те, чьи категории еще выбраны
+    const filteredSkills = (data.wantToLearn || []).filter(skill => 
+      selectedCatValues.includes(skill.categoryId.toString())
+    );
+    
+    onChange({ ...data, wantToLearn: filteredSkills });
+  };
+
+  // Обработчик изменения подкатегории
+  const handleSubcategoryChange = (selectedSubcatValues: string[]) => {
+    const selections = selectedSubcatValues
       .map((val) => skillsByValue.get(val))
       .filter(Boolean) as SkillSelection[];
     onChange({ ...data, wantToLearn: selections });
   };
 
+  // Подкатегории только для выбранных категорий
+  const availableSubcategories = useMemo(() => {
+    if (selectedCategories.length === 0) {
+      return [];
+    }
+    
+    return mockSubcategories
+      .filter(sub => selectedCategories.includes(sub.categoryId.toString()))
+      .map(sub => ({
+        value: skillToValue({
+          name: sub.name,
+          categoryId: sub.categoryId,
+          subcategoryId: sub.id
+        }),
+        label: sub.name
+      }));
+  }, [selectedCategories]);
+
+  // Значения для подкатегорий, фильтруем только те, чьи категории выбраны
+  const selectedSubcategoryValues = useMemo(() => {
+    return (data.wantToLearn || [])
+      .filter(skill => selectedCategories.includes(skill.categoryId.toString()))
+      .map(skillToValue);
+  }, [data.wantToLearn, selectedCategories]);
+
   return (
     <div className={styles.container}>
-      {/* Аватар */}
       <div className={styles.avatarSection}>
         <AvatarUpload
           avatarUrl={avatarUrl}
@@ -137,7 +208,6 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         />
       </div>
 
-      {/* Имя */}
       <div className={styles.formField}>
         <label className={styles.label}>Имя</label>
         <Input
@@ -149,7 +219,6 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         />
       </div>
 
-      {/* Дата рождения и Пол в одной строке */}
       <div className={styles.row}>
         <div className={styles.formField}>
           <label className={styles.label}>Дата рождения</label>
@@ -157,7 +226,7 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
             selected={birthDateValue}
             onChange={handleBirthDateChange}
             placeholder="дд.мм.гггг"
-            maxDate={new Date()} // Максимальная дата = сегодня
+            maxDate={new Date()}
           />
         </div>
 
@@ -172,7 +241,6 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         </div>
       </div>
 
-      {/* Город */}
       <div className={styles.formField}>
         <label className={styles.label}>Город</label>
         <SelectWithSearchAndClear
@@ -183,41 +251,53 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         />
       </div>
 
-      {/* Навыки для изучения */}
+      {/* Категория навыков */}
       <div className={styles.skillsSection}>
         <SelectWithCheckboxes
           label="Категория навыка, которому хотите научиться"
-          options={skillOptions}
-          selectedValues={(data.wantToLearn || []).map(skillToValue)}
-          onChange={handleWantToLearnChange}
+          options={categoryOptions}
+          selectedValues={selectedCategories}
+          onChange={handleCategoryChange}
           placeholder="Выберите категорию"
           selectAllLabel="Выбрать все"
         />
       </div>
 
-      {/* Навыки для преподавания */}
-      {/* Кнопки навигации */}
-      {(onBack || onNext) && (
-        <ActionButtons
-          leftButton={{
-            label: 'Назад',
-            onClick: onBack || (() => {}),
-            variant: 'outlined',
-            fullWidth: true,
-          }}
-          rightButton={{
-            label: 'Продолжить',
-            onClick: onNext || (() => {}),
-            variant: 'filled',
-            fullWidth: true,
-          }}
-          layout="horizontal"
-          gap="md"
-          align="stretch"
-          justify="space-between"
+            {/* Подкатегория навыков */}
+            <div className={styles.skillsSection}>
+        <SelectWithCheckboxes
+          label="Подкатегория навыка, которому хотите научиться"
+          options={availableSubcategories}
+          selectedValues={selectedSubcategoryValues}
+          onChange={handleSubcategoryChange}
+          placeholder={selectedCategories.length > 0 ? "Выберите подкатегорию" : "Сначала выберите категорию"}
+          selectAllLabel="Выбрать все"
+          disabled={selectedCategories.length === 0}
         />
+      </div>
+
+      {(onBack || onNext) && (
+        <div className={styles.buttonContainer}>
+          <ActionButtons
+            leftButton={{
+              label: 'Назад',
+              onClick: onBack || (() => {}),
+              variant: 'outlined',
+              fullWidth: true,
+            }}
+            rightButton={{
+              label: 'Продолжить',
+              onClick: onNext || (() => {}),
+              variant: 'filled',
+              fullWidth: true,
+            }}
+            layout="horizontal"
+            gap="md"
+            align="stretch"
+            justify="space-between"
+          />
+        </div>
       )}
     </div>
   );
 };
-

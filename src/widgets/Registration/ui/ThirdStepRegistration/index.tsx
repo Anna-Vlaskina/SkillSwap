@@ -148,7 +148,7 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
               disabled: !onBack,
             }}
             rightButton={{
-              label: 'Зарегистрироваться',
+              label: 'Продолжить',
               onClick: onSubmit || (() => {}),
               variant: 'filled',
               minWidth: '200px',
