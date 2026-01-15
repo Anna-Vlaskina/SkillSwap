@@ -46,3 +46,20 @@
   margin-top: 16px;
   width: 100%;
 }
+
+.errorMessage {
+  color: #ff4d4f;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.primaryAction {
+  background-color: #abd27a ;
+  border-color: #abd27a;
+  color: #253017;
+}
+
+.primaryAction:not([disabled]):hover {
+  background-color: #deebc5;
+  border-color: #deebc5;
+}

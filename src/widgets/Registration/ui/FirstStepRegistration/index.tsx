@@ -12,6 +12,12 @@ export interface FirstStepRegistrationProps {
     email?: string;
     password?: string;
   };
+  /** Ошибки валидации */
+  errors?: {
+    email?: string;
+    password?: string;
+    confirmPassword?: string;
+  };
   /** Колбэк для обновления данных */
   onChange: (data: { email?: string; password?: string }) => void;
   /** Колбэк для перехода к следующему шагу */
@@ -20,6 +26,7 @@ export interface FirstStepRegistrationProps {
 
 export const FirstStepRegistration: React.FC<FirstStepRegistrationProps> = ({
   data,
+  errors,
   onChange,
   onNext,
 }) => {
@@ -78,8 +85,10 @@ export const FirstStepRegistration: React.FC<FirstStepRegistrationProps> = ({
           placeholder="Введите email"
           value={data.email || ''}
           onChange={handleEmailChange}
+          error={Boolean(errors?.email)}
           fullWidth
         />
+        {errors?.email && <span className={styles.errorMessage}>{errors.email}</span>}
       </div>
 
       <div className={styles.formField}>
@@ -91,6 +100,8 @@ export const FirstStepRegistration: React.FC<FirstStepRegistrationProps> = ({
           isPasswordVisible={isPasswordVisible}
           onToggleVisibility={handleTogglePasswordVisibility}
           requirementsText="Пароль должен содержать не менее 8 знаков"
+          error={Boolean(errors?.password || errors?.confirmPassword)}
+          errorMessage={errors?.password || errors?.confirmPassword}
           toggleButtonAriaLabel={{
             show: 'Показать пароль',
             hide: 'Скрыть пароль',
