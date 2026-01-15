@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback} from 'react';
 import { LoginForm } from '../index';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
@@ -10,15 +10,8 @@ onLoginSuccess?: () => void;
 }
 
 export const LoginFormContainer = (props: LoginFormContainerProps) => {
-const { login, isLoading, error, clearError, isAuthenticated } = useAuth();
+const { login, isLoading, error, clearError } = useAuth();
 const [formData, setFormData] = useState({ email: '', password: '' });
-
-// Вызываем onLoginSuccess при успешной аутентификации
-useEffect(() => {
-if (isAuthenticated && props.onLoginSuccess) {
-props.onLoginSuccess();
-}
-}, [isAuthenticated, props.onLoginSuccess]);
 
 const handleChange = useCallback((data: { email?: string; password?: string }) => {
 setFormData(prev => ({ ...prev, ...data }));
@@ -27,8 +20,15 @@ if (error) clearError();
 
 const handleLogin = useCallback(async () => {
 if (!formData.email || !formData.password) return;
-await login({ email: formData.email, password: formData.password });
-}, [formData, login]);
+try {
+  await login({ email: formData.email, password: formData.password });
+  // Вызываем onLoginSuccess после успешного входа
+  if (props.onLoginSuccess) {
+    props.onLoginSuccess();
+  }
+} catch (error) {
+}
+}, [formData, login, props.onLoginSuccess]);
 
 return (
 <LoginForm
