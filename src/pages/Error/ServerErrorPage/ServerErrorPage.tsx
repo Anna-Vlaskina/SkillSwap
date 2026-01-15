@@ -6,7 +6,7 @@ import { Footer } from '@/widgets/Layout/Footer';
 import { IllustrationBlock } from '@/shared/ui/illustration-block';
 import { ActionButtons } from '@/shared/ui/molecules/action-buttons';
 
-import styles from './ServerErrorPage.module.css';
+import styles from '../ErrorPage.module.css';
 
 export const ServerErrorPage: FC = () => {
   const navigate = useNavigate();
@@ -53,6 +53,7 @@ export const ServerErrorPage: FC = () => {
           gap={'lg'}
         />
       </main>
+      
       <div className={styles.footer}>
           <Footer />
       </div>
