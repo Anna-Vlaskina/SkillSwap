@@ -26,14 +26,14 @@
 .nextButton {
   margin: 0;
   margin-top: 8px;
-  background-color: #abd27a !important;
-  border-color: #abd27a !important;
-  color: #253017 !important;
+  background-color: #abd27a ;
+  border-color: #abd27a;
+  color: #253017;
 }
 
 .nextButton:not([disabled]):hover {
-  background-color: #deebc5 !important;
-  border-color: #deebc5 !important;
+  background-color: #deebc5;
+  border-color: #deebc5;
 }
 
 .errorMessage {
