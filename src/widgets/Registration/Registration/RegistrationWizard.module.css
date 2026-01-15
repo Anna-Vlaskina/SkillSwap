@@ -1,0 +1,145 @@
+.page {
+  display: flex;
+  background-color: var( --background-page-color, #F9FAF7);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 556px) minmax(0, 556px);
+  gap: 24px;
+  width: min(100%, 1136px);
+  margin: 0 auto;
+}
+
+.illustrationColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  min-height: 692px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.formColumn {
+  display: flex;
+  background-color: #ffffff;
+  min-height: 692px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  /* Добавляем возможность расширения */
+  height: auto;
+  min-height: 692px;
+}
+
+/* Паддинг для шага 1 */
+.formColumnStep1 {
+  padding: 121px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Паддинг для шага 2 */
+.formColumnStep2 {
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Паддинг для шага 3 - ИСПРАВЛЕНО */
+.formColumnStep3 {
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  /* Убираем ограничения по высоте */
+  height: auto;
+  min-height: 100%;
+  /* Скролл если контент больше 692px */
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* Если контент третьей формы не помещается, делаем скролл на уровне .formColumn */
+.formColumn.thirdStep {
+  overflow-y: auto;
+}
+
+/* Контейнер для контента внутри формы */
+.formContent {
+  width: 100%;
+  max-width: 436px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.progressContainer {
+  margin-bottom: 32px;
+  max-width: 436px;
+}
+
+.errorMessage {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 436px;
+}
+
+/* Стили для компонентов внутри форм */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-text, 16px);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 436px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-color);
+  width: 100%;
+}
+
+.label {
+  color: var(--text-color, #253017);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-text, 16px);
+  font-family: var(--font-family-text);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 436px;
+}

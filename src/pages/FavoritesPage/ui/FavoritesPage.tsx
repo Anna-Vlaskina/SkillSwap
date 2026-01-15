@@ -110,7 +110,9 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
         />
       </main>
 
-      <Footer />
+      <div className={styles.footer}>
+          <Footer />
+      </div>
     </div>
   );
 };
