@@ -1,9 +1,8 @@
-:root{
+:root {
   --color-text: #253017;
-  --progress-active-color: #ABD27A;
-  --progress-inactive-color: #E4E8DF;
+  --progress-active-color: #abd27a;
+  --progress-inactive-color: #e4e8df;
 }
-
 
 .wrapper {
   display: flex;
@@ -15,9 +14,9 @@
 }
 
 .label {
-  color: var(--color-text);
+  color: var(--text-color, #253017);
   font-weight: 500;
-  font-size: 24px
+  font-size: 24px;
 }
 
 .container {

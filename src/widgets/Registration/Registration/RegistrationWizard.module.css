@@ -1,0 +1,124 @@
+.page {
+  display: flex;
+  background-color: var(--bg-color, #f5f5f5);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 32px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+.illustrationColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 132px 128px;
+  max-width: 556px;
+  max-height: 692px;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  align-items: center;
+  max-width: 556px;
+  max-height: 692px;
+}
+
+/* Паддинг для шага 1 */
+.formColumnStep1 {
+  padding: 121px 60px;
+}
+
+/* Паддинг для шага 2 */
+.formColumnStep2 {
+  padding: 40px 60px;
+}
+
+/* Паддинг для шага 3 */
+.formColumnStep3 {
+  padding: 50px 60px;
+}
+
+.progressContainer {
+  margin-bottom: 32px;
+}
+
+.errorMessage {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .illustrationColumn {
+    order: -1;
+    min-height: 300px;
+  }
+
+  .formColumn {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 24px 16px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+  }
+
+  .layout {
+    gap: 32px;
+  }
+
+  .formColumn {
+    padding: 32px 24px;
+  }
+
+  .illustrationColumn {
+    padding: 40px 24px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 16px 12px;
+  }
+
+  .formColumn {
+    padding: 24px 16px;
+  }
+
+  .illustrationColumn {
+    padding: 32px 16px;
+  }
+}
