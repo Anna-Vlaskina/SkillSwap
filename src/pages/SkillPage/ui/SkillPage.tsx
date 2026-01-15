@@ -263,7 +263,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
                   key={`skill-users-${skillId}`}
                   loadUsers={loadUsers}
                   initialLimit={6}
-                  showShowAllButton={false}
+                  showExpandButton={false}
                   listId={`skill-${skillId}`}
                 />
               </section>

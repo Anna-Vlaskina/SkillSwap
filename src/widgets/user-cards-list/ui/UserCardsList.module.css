@@ -4,13 +4,26 @@
   padding: 0;
 }
 
-.title {
+/* Заголовок и кнопка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
   color: #333333;
   font-size: 24px;
   font-weight: 600;
 }
 
+.expandButton {
+  background-color: var( --color-white);
+}
+
+/* Остальные стили остаются как были */
 .scrollContainer {
   width: 100%;
   padding: 0;
@@ -47,15 +60,6 @@
   content-visibility: auto;
   contain-intrinsic-size: 368px;
   height: 100%;
-}
-
-.showAllContainer {
-  display: flex;
-  justify-content: center;
-  margin-top: 32px;
-  margin-bottom: 32px;
-  padding: 16px 0;
-  border-top: 1px solid #e0e0e0;
 }
 
 .loadingMore {

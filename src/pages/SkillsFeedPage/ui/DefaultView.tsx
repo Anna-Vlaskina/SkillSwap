@@ -13,13 +13,13 @@ export const DefaultView = ({ popularUsers, newUsers, recommendedUsers }: Defaul
   return (
     <div className={styles.sections}>
       <section className={styles.section}>
-        <Heading level={2}>Популярное</Heading>
 
         <UserCardsList
           loadUsers={popularUsers}
           listId="popular"
-          initialLimit={6}
-          showShowAllButton
+          title="Популярное"
+          initialLimit={3}
+          showExpandButton={true}
           className={styles.cardsList}
           scrollClassName={styles.cardsScroll}
           gridClassName={styles.cardsGrid}
@@ -27,13 +27,13 @@ export const DefaultView = ({ popularUsers, newUsers, recommendedUsers }: Defaul
       </section>
       
       <section className={styles.section}>
-        <Heading level={2}>Новое</Heading>
 
         <UserCardsList
           loadUsers={newUsers}
           listId="new"
-          initialLimit={6}
-          showShowAllButton
+          initialLimit={3}
+          showExpandButton={true}
+          title="Новое"
           className={styles.cardsList}
           scrollClassName={styles.cardsScroll}
           gridClassName={styles.cardsGrid}
@@ -41,12 +41,13 @@ export const DefaultView = ({ popularUsers, newUsers, recommendedUsers }: Defaul
       </section>
 
       <section className={styles.section}>
-        <Heading level={2}>Рекомендуем</Heading>
 
         <UserCardsList
           loadUsers={recommendedUsers}
           listId="recommended"
-          initialLimit={6}
+          initialLimit={9}
+          showExpandButton={true}
+          title="Рекомендуем"
           showShowAllButton
           className={styles.cardsList}
           scrollClassName={styles.cardsScroll}

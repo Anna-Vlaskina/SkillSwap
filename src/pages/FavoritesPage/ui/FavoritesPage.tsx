@@ -138,7 +138,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
         <UserCardsList
           loadUsers={loadUsersWithTracking}
           initialLimit={12}
-          showShowAllButton={false}
+          showExpandButton={false}          
           onUserClick={onUserClick}
           onLikeClick={onLikeClick}
           listId="favorites"
