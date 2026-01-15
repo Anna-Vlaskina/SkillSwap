@@ -4,6 +4,8 @@ import { UserCard } from '@/widgets/UserCard';
 import { User } from '@/entities/User/model/types';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { ButtonUI } from '@/shared/ui/button';
+import { Icon } from '@/shared/ui/icon';
+import { Heading } from '@/shared/ui/heading';
 import styles from './UserCardsList.module.css';
 
 interface SortOption {
@@ -18,13 +20,13 @@ export interface UserCardsListProps {
     sortOptions?: SortOption[];
   }) => Promise<User[]>;
   initialLimit?: number;
-  showShowAllButton?: boolean;
-  showAllButtonText?: string;
   sortOptions?: SortOption[];
   onUserClick?: (userId: number) => void;
   onLikeClick?: (userId: number) => void;
   listId?: string;
   title?: string;
+  showExpandButton?: boolean;
+  expandButtonText?: string;
   className?: string;
   scrollClassName?: string;
   gridClassName?: string;
@@ -33,13 +35,13 @@ export interface UserCardsListProps {
 export const UserCardsList: React.FC<UserCardsListProps> = ({
   loadUsers,
   initialLimit = 6,
-  showShowAllButton = false,
-  showAllButtonText = 'Смотреть всех',
   sortOptions,
   onUserClick,
   onLikeClick,
   listId = 'default',
   title,
+  showExpandButton = true,
+  expandButtonText = 'Смотреть ещё',
   className = '',
   scrollClassName = '',
   gridClassName = '',
@@ -49,20 +51,18 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
-  const [showAll, setShowAll] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const scrollTriggerRef = useRef<HTMLDivElement>(null);
 
-  // Преобразование User из entities в формат для UserCard
   const formatUserForCard = useCallback((user: User) => {
-    // Приведение типа для доступа к дополнительным полям
     const userAny = user as any;
 
     return {
       id: user.id,
       name: user.name,
-      avatar: user.avatar, // Исправлено: avatar вместо avatarUrl
+      avatar: user.avatar,
       age: userAny.age || 0,
       city: userAny.city || '',
       isLiked: userAny.isLiked || false,
@@ -76,7 +76,6 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     };
   }, []);
 
-  // Загрузка пользователей
   const fetchUsers = useCallback(
     async (pageNum: number, limit: number, reset = false) => {
       if (isLoading) return;
@@ -115,7 +114,6 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     [loadUsers, sortOptions, isLoading]
   );
 
-  // Первоначальная загрузка
   useEffect(() => {
     const loadInitialData = async () => {
       await fetchUsers(1, initialLimit, true);
@@ -125,34 +123,22 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     loadInitialData();
   }, []);
 
-  // Загрузка следующей страницы
   const loadMore = useCallback(async () => {
-    if (!isLoading && hasMore) {
+    if (!isLoading && hasMore && isExpanded) {
       await fetchUsers(page, 12);
       setPage(prev => prev + 1);
     }
-  }, [page, isLoading, hasMore, fetchUsers]);
+  }, [page, isLoading, hasMore, isExpanded, fetchUsers]);
 
-  // Бесконечная прокрутка
   useInfiniteScroll({
     target: scrollTriggerRef,
     onLoadMore: loadMore,
-    hasMore: hasMore && showAll,
-    enabled: showAll,
+    hasMore: hasMore && isExpanded,
+    enabled: isExpanded,
     isLoading,
     rootMargin: '100px',
   });
 
-  // Обработчик кнопки "Смотреть всех"
-  const handleShowAll = useCallback(() => {
-    setShowAll(true);
-    // Если уже есть данные, загружаем следующую страницу
-    if (users.length <= initialLimit && hasMore) {
-      loadMore();
-    }
-  }, [users.length, initialLimit, hasMore, loadMore]);
-
-  // Обработчик клика по лайку
   const handleLikeClick = useCallback(
     (userId: number) => {
       onLikeClick?.(userId);
@@ -160,14 +146,33 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     [onLikeClick]
   );
 
-  // Пользователи для отображения
-  const usersToShow = showAll ? users : users.slice(0, initialLimit);
+  const handleExpandClick = useCallback(() => {
+    const newExpandedState = !isExpanded;
+    setIsExpanded(newExpandedState);
+    
+    // Если раскрываем и есть еще данные для загрузки
+    if (newExpandedState && hasMore && users.length <= initialLimit) {
+      loadMore();
+    }
+  }, [isExpanded, hasMore, users.length, initialLimit, loadMore]);
 
-  // Загрузка
+  // Пользователи для отображения
+  const usersToShow = isExpanded ? users : users.slice(0, initialLimit);
+
+  // Отладка
+  console.log('users.length:', users.length);
+  console.log('initialLimit:', initialLimit);
+  console.log('showExpandButton:', showExpandButton);
+  console.log('should show button:', showExpandButton && users.length > initialLimit);
+
   if (isInitialLoading) {
     return (
       <div className={`${styles.container} ${className}`}>
-        {title && <h2 className={styles.title}>{title}</h2>}
+        {title && (
+          <div className={styles.header}>
+            <Heading level={2} className={styles.title}>{title}</Heading>
+          </div>
+        )}
         <div className={styles.loading}>
           <p>Загрузка...</p>
         </div>
@@ -175,31 +180,29 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     );
   }
 
-  // Ошибка
   if (error) {
     return (
       <div className={`${styles.container} ${className}`}>
-        {title && <h2 className={styles.title}>{title}</h2>}
+        {title && (
+          <div className={styles.header}>
+            <Heading level={2} className={styles.title}>{title}</Heading>
+          </div>
+        )}
         <div className={styles.error}>
           <p>{error}</p>
-          <ButtonUI
-            label="Повторить"
-            variant="outlined"
-            onClick={() => {
-              setIsInitialLoading(true);
-              fetchUsers(1, initialLimit, true);
-            }}
-          />
         </div>
       </div>
     );
   }
 
-  // Пустой список
   if (users.length === 0) {
     return (
       <div className={`${styles.container} ${className}`}>
-        {title && <h2 className={styles.title}>{title}</h2>}
+        {title && (
+          <div className={styles.header}>
+            <Heading level={2} className={styles.title}>{title}</Heading>
+          </div>
+        )}
         <div className={styles.empty}>
           <p>Пользователи не найдены</p>
         </div>
@@ -209,7 +212,21 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
 
   return (
     <div className={`${styles.container} ${className}`}>
-      {title && <h2 className={styles.title}>{title}</h2>}
+      <div className={styles.header}>
+        {title && <Heading level={2} className={styles.title}>{title}</Heading>}
+        
+        {showExpandButton && users.length >= initialLimit && (
+          <div className={styles.buttonContainer}>
+            <ButtonUI
+              onClick={handleExpandClick}
+              className={styles.expandButton}
+              icon={<Icon name="chevron-right" size={16} />}
+              iconPosition="right"
+              label={isExpanded ? 'Скрыть' : expandButtonText}
+            />
+          </div>
+        )}
+      </div>
 
       <ScrollContainerUI
         variant="scrollsite"
@@ -218,14 +235,14 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
         <div className={`${styles.grid} ${gridClassName}`.trim()}>
           {usersToShow.map((user, index) => {
             const formattedUser = formatUserForCard(user);
-            const userAny = user as any; // Для доступа к навыкам
+            const userAny = user as any;
 
             return (
               <div key={`${listId}-${user.id}-${index}`} className={styles.cardWrapper}>
                 <UserCard
                   user={formattedUser}
-                  learnSkills={userAny.learnSkills || []} // Передаем навыки
-                  teachSkills={userAny.teachSkills || []} // Передаем навыки
+                  learnSkills={userAny.learnSkills || []}
+                  teachSkills={userAny.teachSkills || []}
                   isLiked={formattedUser.isLiked}
                   onLikeClick={() => handleLikeClick(user.id)}
                   onUserClick={() => onUserClick?.(user.id)}
@@ -236,32 +253,17 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
           })}
         </div>
 
-        {/* Кнопка "Смотреть всех" */}
-        {!showAll && showShowAllButton && users.length >= initialLimit && (
-          <div className={styles.showAllContainer}>
-            <ButtonUI
-              label={showAllButtonText}
-              variant="outlined"
-              onClick={handleShowAll}
-              disabled={isLoading}
-            />
-          </div>
-        )}
-
-        {/* Индикатор загрузки при бесконечной прокрутке */}
-        {showAll && isLoading && (
+        {isExpanded && isLoading && (
           <div className={styles.loadingMore}>
             <p>Загрузка...</p>
           </div>
         )}
 
-        {/* Триггер для Intersection Observer */}
-        {showAll && hasMore && !isLoading && (
+        {isExpanded && hasMore && !isLoading && (
           <div ref={scrollTriggerRef} className={styles.scrollTrigger} />
         )}
 
-        {/* Конец списка */}
-        {showAll && !hasMore && users.length > 0 && (
+        {isExpanded && !hasMore && users.length > 0 && (
           <div className={styles.endMessage}>
             <p>Вы просмотрели всех пользователей</p>
           </div>

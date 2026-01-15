@@ -19,7 +19,7 @@ export const FilteredView = ({ loadUsers, total }: FilteredViewProps) => {
         loadUsers={loadUsers}
         listId="filtered"
         initialLimit={12}
-        showShowAllButton={false}
+        showExpandButton={false}
         className={styles.cardsList}
         scrollClassName={styles.cardsScroll}
         gridClassName={styles.cardsGrid}
