@@ -19,6 +19,9 @@ export interface SecondStepRegistrationProps {
     wantToLearn?: SkillSelection[];
     avatarBase64?: string;
   };
+  errors?: {
+    wantToLearn?: string;
+  };
   onChange: (data: Partial<SecondStepRegistrationProps['data']>) => void;
   onBack?: () => void;
   onNext?: () => void;
@@ -96,6 +99,7 @@ const categoryOptions = mockCategories.map(cat => ({
 
 export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
   data,
+  errors,
   onChange,
   onBack,
   onNext,
@@ -263,8 +267,8 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
         />
       </div>
 
-            {/* Подкатегория навыков */}
-            <div className={styles.skillsSection}>
+      {/* Подкатегория навыков */}
+      <div className={styles.skillsSection}>
         <SelectWithCheckboxes
           label="Подкатегория навыка, которому хотите научиться"
           options={availableSubcategories}
@@ -275,6 +279,9 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
           disabled={selectedCategories.length === 0}
         />
       </div>
+      {errors?.wantToLearn && (
+        <span className={styles.errorMessage}>{errors.wantToLearn}</span>
+      )}
 
       {(onBack || onNext) && (
         <div className={styles.buttonContainer}>
@@ -290,6 +297,7 @@ export const SecondStepRegistration: React.FC<SecondStepRegistrationProps> = ({
               onClick: onNext || (() => {}),
               variant: 'filled',
               fullWidth: true,
+              className: styles.primaryAction,
             }}
             layout="horizontal"
             gap="md"
