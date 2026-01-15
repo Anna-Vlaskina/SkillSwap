@@ -152,3 +152,5 @@ export const LoginForm = ({
     </div>
   );
 };
+
+export { LoginFormContainer } from './containers/LoginFormContainer';
