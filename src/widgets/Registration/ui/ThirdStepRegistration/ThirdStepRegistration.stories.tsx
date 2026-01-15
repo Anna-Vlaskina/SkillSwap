@@ -47,7 +47,7 @@ export const Interactive: Story = {
 export const CategorySelected: Story = {
     args: {
         data: {
-            category: 'design',
+            categoryId: 2,
         },
         onBack: () => {},
         onSubmit: () => {},
@@ -71,8 +71,8 @@ export const Filled: Story = {
     args: {
         data: {
             skillName: 'React разработка',
-            category: 'programming',
-            subcategory: 'frontend',
+            categoryId: 1,
+            subcategoryId: 101,
             description: 'Помогу освоить React и экосистему с нуля до профи',
             image: 'https://via.placeholder.com/150',
         },

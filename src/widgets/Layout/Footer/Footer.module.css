@@ -1,4 +1,4 @@
-@import url('../../../app/styles/_variables.css');
+﻿@import url('../../../app/styles/_variables.css');
 
 .footer__container {
   padding: 32px 36px;
@@ -35,7 +35,7 @@
 }
 
 .about__list li.with-dot::before {
-  content: '•';
+  content: '';
   position: absolute;
   left: 15px;
   top: 50%;

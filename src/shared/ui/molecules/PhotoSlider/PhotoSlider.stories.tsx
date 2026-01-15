@@ -16,22 +16,22 @@ type Story = StoryObj<typeof PhotoSlider>;
 const baseImages = [
   {
     id: '1',
-    src: 'https://picsum.photos/seed/slider-1/600/600',
+    src: '/school-board.png',
     alt: 'Photo 1',
   },
   {
     id: '2',
-    src: 'https://picsum.photos/seed/slider-2/600/600',
+    src: '/light-bulb.png',
     alt: 'Photo 2',
   },
   {
     id: '3',
-    src: 'https://picsum.photos/seed/slider-3/600/600',
+    src: '/user-info.png',
     alt: 'Photo 3',
   },
   {
     id: '4',
-    src: 'https://picsum.photos/seed/slider-4/600/600',
+    src: '/logo-icon.png',
     alt: 'Photo 4',
   },
 ];
@@ -54,12 +54,12 @@ export const WithOverflow: Story = {
       ...baseImages,
       {
         id: '5',
-        src: 'https://picsum.photos/seed/slider-5/600/600',
+        src: '/error-404.png',
         alt: 'Photo 5',
       },
       {
         id: '6',
-        src: 'https://picsum.photos/seed/slider-6/600/600',
+        src: '/error-500.png',
         alt: 'Photo 6',
       },
     ],

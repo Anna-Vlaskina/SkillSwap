@@ -1,109 +1,109 @@
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
-  
-  .title {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 24px;
-    color: #333;
-  }
-  
-  .scrollContainer {
-    width: 100%;
-    padding: 8px;
-  }
-  
+﻿.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: #333333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.scrollContainer {
+  width: 100%;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 324px));
+  gap: 24px;
+}
+
+@media (width <= 1200px) {
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(324px, 1fr));
-    gap: 25px;
-    
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  
-  @media (max-width: 1024px) {
-    .grid {
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    }
+}
+
+@media (width <= 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  @media (max-width: 768px) {
-    .grid {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
+}
+
+@media (width <= 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  
-  @media (max-width: 480px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  
-  .cardWrapper {
-    min-width: 0;
-  }
-  
-  .showAllContainer {
-    display: flex;
-    justify-content: center;
-    margin-top: 32px;
-    margin-bottom: 32px;
-    padding: 16px 0;
-    border-top: 1px solid #e0e0e0;
-  }
-  
-  .loadingMore {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 32px 0;
-    color: #666;
-  }
-  
-  .scrollTrigger {
-    height: 1px;
-    width: 100%;
-    margin: 20px 0;
-  }
-  
-  .empty,
-  .error,
-  .endMessage,
-  .loading {
-    text-align: center;
-    padding: 64px 20px;
-    background-color: #f5f5f5;
-    border-radius: 12px;
-    margin: 20px 0;
-    color: #666;
-  }
-  
-  .empty p,
-  .error p,
-  .endMessage p,
-  .loading p {
-    font-size: 16px;
-    margin-bottom: 16px;
-  }
-  
-  .error {
-    border: 1px solid #ff4444;
-    background-color: #ffe6e6;
-  }
-  
-  .error button {
-    margin-top: 16px;
-  }
-  
-  .endMessage {
-    color: #888;
-    font-style: italic;
-    margin-top: 32px;
-    padding: 32px 20px;
-    background-color: transparent;
-    border-top: 1px solid #e0e0e0;
-  }
+}
+
+.cardWrapper {
+  min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 368px;
+}
+
+.showAllContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+  margin-bottom: 32px;
+  padding: 16px 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+.loadingMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  color: #666666;
+}
+
+.scrollTrigger {
+  width: 100%;
+  height: 1px;
+  margin: 20px 0;
+}
+
+.empty,
+.error,
+.endMessage,
+.loading {
+  margin: 20px 0;
+  padding: 64px 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: #666666;
+  background-color: #f5f5f5;
+}
+
+.empty p,
+.error p,
+.endMessage p,
+.loading p {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.error {
+  border: 1px solid #ff4444;
+  background-color: #ffe6e6;
+}
+
+.error button {
+  margin-top: 16px;
+}
+
+.endMessage {
+  margin-top: 32px;
+  padding: 32px 20px;
+  border-top: 1px solid #e0e0e0;
+  color: #888888;
+  background-color: transparent;
+  font-style: italic;
+}
