@@ -71,6 +71,10 @@
   gap: 24px;
 }
 
+.footer {
+  background-color: #ffffff;
+}
+
 @media (width <= 1200px) {
   .main {
     grid-template-columns: 1fr;

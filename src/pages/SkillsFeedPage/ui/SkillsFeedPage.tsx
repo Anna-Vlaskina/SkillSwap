@@ -36,7 +36,10 @@ export const SkillsFeedPage = () => {
           )}
         </div>
       </main>
-      <Footer/>
+      
+      <div className={styles.footer}>
+          <Footer />
+      </div>
 
     </div>
   )
