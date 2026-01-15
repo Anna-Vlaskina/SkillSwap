@@ -59,10 +59,10 @@ export interface ThirdStepRegistrationProps {
 }
 
 export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
-    data,
-    onChange,
-    onBack,
-    onSubmit,
+  data,
+  onChange,
+  onBack,
+  onSubmit,
 }) => {
     // Зависимость подкатегорий от выбранной категории
     const currentSubcategories = useMemo(() => {
@@ -73,17 +73,17 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
         return [];
     }, [data.categoryId]);
 
-    return (
-        <div className={styles.container}>
-            <div className={styles.field}>
-                <label className={styles.label}>Название навыка</label>
-                <Input
-                    placeholder="Введите название вашего навыка"
-                    value={data.skillName || ''}
-                    onChange={(val) => onChange({ skillName: val })}
-                    fullWidth
-                />
-            </div>
+  return (
+    <div className={styles.container}>
+      <div className={styles.field}>
+        <label className={styles.label}>Название навыка</label>
+        <Input
+          placeholder="Введите название вашего навыка"
+          value={data.skillName || ''}
+          onChange={val => onChange({ skillName: val })}
+          fullWidth
+        />
+      </div>
 
             <div className={styles.field}>
                 <SelectWithCheckboxes
@@ -114,14 +114,14 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                 />
             </div>
 
-            <div className={styles.field}>
-                <TextDisplay
-                    label="Описание"
-                    placeholder="Коротко опишите, чему можете научить"
-                    value={data.description || ''}
-                    onChange={(val: string) => onChange({ description: val })}
-                />
-            </div>
+      <div className={styles.field}>
+        <TextDisplay
+          label="Описание"
+          placeholder="Коротко опишите, чему можете научить"
+          value={data.description || ''}
+          onChange={(val: string) => onChange({ description: val })}
+        />
+      </div>
 
             <div className={styles.field}>
                 <FileUpload
@@ -137,26 +137,26 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                 />
             </div>
 
-            {(onBack || onSubmit) && (
-                <div className={styles.actions}>
-                    <ActionButtons 
-                        leftButton={{
-                            label: 'Назад',
-                            onClick: onBack || (() => {}),
-                            variant: 'outlined',
-                            minWidth: '200px',
-                            disabled: !onBack
-                        }}
-                        rightButton={{
-                            label: 'Продолжить',
-                            onClick: onSubmit || (() => {}),
-                            variant: 'filled',
-                            minWidth: '200px',
-                            disabled: !onSubmit
-                        }}
-                    />
-                </div>
-            )}
+      {(onBack || onSubmit) && (
+        <div className={styles.actions}>
+          <ActionButtons
+            leftButton={{
+              label: 'Назад',
+              onClick: onBack || (() => {}),
+              variant: 'outlined',
+              minWidth: '200px',
+              disabled: !onBack,
+            }}
+            rightButton={{
+              label: 'Продолжить',
+              onClick: onSubmit || (() => {}),
+              variant: 'filled',
+              minWidth: '200px',
+              disabled: !onSubmit,
+            }}
+          />
         </div>
-    );
+      )}
+    </div>
+  );
 };
