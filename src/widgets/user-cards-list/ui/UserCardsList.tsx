@@ -11,7 +11,7 @@ interface SortOption {
   direction: 'asc' | 'desc';
 }
 
-interface UserCardsListProps {
+export interface UserCardsListProps {
   loadUsers: (params: {
     page: number;
     limit: number;
