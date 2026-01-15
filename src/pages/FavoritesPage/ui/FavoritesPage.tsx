@@ -69,10 +69,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   return (
     <div className={`${styles.page} ${className || ''}`}>
       <HeaderAuth
-        user={{
-          name: user.name,
-          avatar: user.avatar,
-        }}
+        userId={user.id}
         onLogoClick={onLogoClick}
         onSearch={onSearch}
         onThemeToggle={onThemeToggle}

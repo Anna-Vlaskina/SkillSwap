@@ -21,7 +21,7 @@ import styles from './SkillPage.module.css';
 type SkillPageMockState = {
   skillCardData?: SkillCardProps | null;
   mentors?: User[];
-  headerUser?: HeaderAuthProps['user'] | null;
+  headerUserId?: HeaderAuthProps['userId'] | null;
   error?: string | null;
   notFound?: boolean;
   isLoading?: boolean;
@@ -31,10 +31,6 @@ export interface SkillPageProps {
   mockState?: SkillPageMockState;
 }
 
-const DEFAULT_HEADER_USER: HeaderAuthProps['user'] = {
-  name: 'Пользователь',
-};
-
 export const SkillPage = ({ mockState }: SkillPageProps) => {
   const { id } = useParams();
   const skillId = Number(id);
@@ -43,8 +39,8 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
     mockState?.skillCardData ?? null
   );
   const [mentorUsers, setMentorUsers] = useState<User[]>(mockState?.mentors ?? []);
-  const [headerUser, setHeaderUser] = useState<HeaderAuthProps['user']>(
-    mockState?.headerUser ?? DEFAULT_HEADER_USER
+  const [headerUserId, setHeaderUserId] = useState<HeaderAuthProps['userId'] | null>(
+    mockState?.headerUserId ?? null
   );
 
   const [error, setError] = useState<string | null>(mockState?.error ?? null);
@@ -137,7 +133,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
       }
 
       const currentUser = users[0] ?? author;
-      setHeaderUser({ name: currentUser.name, avatar: currentUser.avatar });
+      setHeaderUserId(currentUser.id);
 
       const categories = buildCategoryLabels(skill, categoriesData);
       const images = skill.images.map((src, index) => ({
@@ -218,7 +214,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
 
   return (
     <div className={styles.page}>
-      <HeaderAuth user={headerUser} />
+      {headerUserId !== null && <HeaderAuth userId={headerUserId} />}
 
       <main className={styles.main} aria-busy={isLoading}>
         <div className={styles.container}>
