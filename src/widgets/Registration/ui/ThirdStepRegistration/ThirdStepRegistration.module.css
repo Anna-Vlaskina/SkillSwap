@@ -33,3 +33,20 @@
       max-width: 400px; /* ДОБАВИТЬ ЭТУ СТРОКУ */
 
   }
+
+  .errorMessage {
+    color: #ff4d4f;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .primaryAction {
+    background-color: #abd27a !important;
+    border-color: #abd27a !important;
+    color: #253017 !important;
+  }
+
+  .primaryAction:not([disabled]):hover {
+    background-color: #deebc5 !important;
+    border-color: #deebc5 !important;
+  }

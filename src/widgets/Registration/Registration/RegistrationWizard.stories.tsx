@@ -1,6 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { registrationReducer } from '@/features/registration';
 import { RegistrationWizard } from './RegistrationWizard';
+
+const createStore = () =>
+  configureStore({
+    reducer: {
+      registration: registrationReducer,
+    },
+  });
 
 const meta: Meta<typeof RegistrationWizard> = {
   title: 'Widgets/Registration/RegistrationWizard',
@@ -29,6 +39,16 @@ const meta: Meta<typeof RegistrationWizard> = {
       action: 'onCancel',
     },
   },
+  decorators: [
+    (Story) => {
+      const store = createStore();
+      return (
+        <Provider store={store}>
+          <Story />
+        </Provider>
+      );
+    },
+  ],
   tags: ['autodocs'],
 };
 
