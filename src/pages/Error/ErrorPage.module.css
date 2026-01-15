@@ -17,6 +17,8 @@
   justify-content: center;
   gap: 32px;
   text-align: center;
+  padding-top: 100px; /* Добавили паддинги */
+  padding-bottom: 84px;
 }
 
 .footer {
