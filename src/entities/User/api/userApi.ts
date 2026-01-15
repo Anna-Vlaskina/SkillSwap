@@ -35,7 +35,7 @@ export const userApi = {
   async create(user: User): Promise<User> {
     const users = await this.getAll();
     users.push(user);
-    localStorage.setItem('users', JSON.stringify({ users }));
+    localStorage.setItem('skillswap_users', JSON.stringify({ users }));
     return user;
   },
 };

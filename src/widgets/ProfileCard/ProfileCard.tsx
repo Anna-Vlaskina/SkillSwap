@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useCallback, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { UserActionsList } from '@/shared/ui/molecules/UserActionsList';
 import { AvatarUpload } from '@/shared/ui/molecules/avatar-upload';
 import { Text } from '@/shared/ui/text';
@@ -8,9 +9,17 @@ import { SelectWithArrowIcon } from '@/shared/ui/molecules/SelectWithArrowIcon';
 import { SelectWithSearchAndClear } from '@/shared/ui/molecules/SelectWithSearchAndClear';
 import { TextDisplay } from '@/shared/ui/textdisplay';
 import { ButtonUI } from '@/shared/ui/button';
+import { UserCardsList } from '@/widgets/user-cards-list';
 import { ProfileCardProps } from '@/widgets/ProfileCard/types';
 import styles from '@/widgets/ProfileCard/ProfileCard.module.css';
 import { Icon } from '@/shared/ui/icon'; 
+import { userApi } from '@/entities/User/api/UserApi';
+import type { User } from '@/entities/User/model/types';
+import {
+  initializeFavorites,
+  selectFavoritesStatus,
+  selectLikedSkillIds,
+} from '@/features/favorites/model/slice';
 
 // Примеры опций для селектов
 const genderOptions = [
@@ -38,6 +47,11 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
   className,
   saveButtonDisabled = false,
 }) => {
+  const dispatch = useDispatch();
+  const isProfileActive = !activeActionId || activeActionId === 'profile';
+  const isFavoritesActive = activeActionId === 'favorites';
+  const favoritesStatus = useSelector(selectFavoritesStatus);
+  const likedUserIds = useSelector(selectLikedSkillIds);
   const handleFieldChange = (field: keyof typeof formData) => (value: unknown) => {
     onChange(field, value);
   };
@@ -47,6 +61,26 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
       onAvatarChange(file);
     }
   };
+
+  useEffect(() => {
+    if (favoritesStatus === 'idle') {
+      dispatch(initializeFavorites());
+    }
+  }, [dispatch, favoritesStatus]);
+
+  const loadFavoritesUsers = useCallback(
+    async ({ page, limit }: { page: number; limit: number }) => {
+      const allUsers = await userApi.getAll();
+      const usersById = new Map(allUsers.map(current => [current.id, current]));
+      const favorites = likedUserIds
+        .map(userId => usersById.get(userId))
+        .filter(Boolean) as User[];
+      const start = (page - 1) * limit;
+      return favorites.slice(start, start + limit);
+    },
+    [likedUserIds]
+  );
+
 
   // Заглушка для кнопки "Изменить пароль"
   const handleChangePassword = () => {
@@ -68,7 +102,8 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
 
       {/* Контейнер формы и аватара */}
       <div className={styles.formContainer}>
-        <div className={styles.formLayout}>
+        {isProfileActive ? (
+          <div className={styles.formLayout}>
           {/* Левая часть: поля формы */}
           <div className={styles.formFields}>
             {/* Почта */}
@@ -210,6 +245,30 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
             />
           </div>
         </div>
+        ) : isFavoritesActive ? (
+          <div className={styles.favoritesSection}>
+            <h2 className={styles.favoritesTitle}>Избранное</h2>
+            <UserCardsList
+              loadUsers={loadFavoritesUsers}
+              initialLimit={12}
+              showShowAllButton={false}
+              listId="profile-favorites"
+              className={styles.favoritesList}
+            />
+          </div>
+        ) : (
+          <div className={styles.placeholder}>
+            <h2 className={styles.placeholderTitle}>Раздел в разработке</h2>
+            <p className={styles.placeholderText}>
+              Здесь появится содержимое раздела. Пока можно вернуться к личным данным.
+            </p>
+            <ButtonUI
+              label="Личные данные"
+              variant="outlined"
+              onClick={() => onActionSelect?.('profile')}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

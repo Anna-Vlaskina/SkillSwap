@@ -21,11 +21,18 @@ const CategorySection: React.FC<CategorySectionProps> = ({
         <div className={styles.categories__wrapper}>
           <Heading level="2">{title}</Heading>
           <div className={styles.subcategories}>
-            {subcategories.map((subcategory, index) => (
-              <Text color="var(--text-color)" key={index}>
-                {subcategory}
-              </Text>
-            ))}
+            {subcategories.map((subcategory: any, index) => {
+              const label =
+                typeof subcategory === 'string'
+                  ? subcategory
+                  : subcategory?.title ?? subcategory?.name ?? '';
+
+              return (
+                <Text color="var(--text-color)" key={subcategory?.id ?? label ?? index}>
+                  {label}
+                </Text>
+              );
+            })}
           </div>
         </div>
       </div>
