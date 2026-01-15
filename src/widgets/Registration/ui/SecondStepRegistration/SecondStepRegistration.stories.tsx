@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { SecondStepRegistration, SecondStepRegistrationProps } from './index';
+import type { SkillSelection } from '@/features/registration';
+
+const s = (name: string, categoryId: number, subcategoryId: number): SkillSelection => ({
+  name,
+  categoryId,
+  subcategoryId,
+});
 
 const meta: Meta<typeof SecondStepRegistration> = {
   title: 'Widgets/Registration/SecondStepRegistration',
@@ -46,7 +53,6 @@ const SecondStepRegistrationWithState = (args: SecondStepRegistrationProps) => {
       gender: undefined,
       city: undefined,
       wantToLearn: [],
-      canTeach: [],
     }
   );
 
@@ -73,7 +79,6 @@ export const Default: Story = {
       gender: undefined,
       city: undefined,
       wantToLearn: [],
-      canTeach: [],
     },
     onChange: () => {},
   },
@@ -90,8 +95,7 @@ export const Filled: Story = {
       birthDate: '1990-05-15',
       gender: 'male',
       city: 'moscow',
-      wantToLearn: ['react', 'typescript'],
-      canTeach: ['design', 'english'],
+      wantToLearn: [s('React', 1, 101), s('TypeScript', 1, 102)],
     },
     onChange: () => {},
     onBack: () => {},
@@ -110,8 +114,12 @@ export const WithSelectedSkills: Story = {
       birthDate: '1995-08-20',
       gender: 'female',
       city: 'spb',
-      wantToLearn: ['react', 'typescript', 'design', 'english'],
-      canTeach: ['cooking', 'music', 'marketing'],
+      wantToLearn: [
+        s('React', 1, 101),
+        s('TypeScript', 1, 102),
+        s('Дизайн', 2, 201),
+        s('Английский язык', 3, 301),
+      ],
     },
     onChange: () => {},
     onBack: () => {},

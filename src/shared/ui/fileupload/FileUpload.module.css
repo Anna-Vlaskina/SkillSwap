@@ -16,7 +16,7 @@
 }
 
 .dropzone {
-  width: 436px;
+  max-width: 436px;
   padding: 24px;
   text-align: center;
   background-color: transparent;
