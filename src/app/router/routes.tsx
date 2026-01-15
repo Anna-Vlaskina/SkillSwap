@@ -5,6 +5,7 @@ import {
   SkillPage,
   FavoritesPage,
   LoginPage,
+  RegistrationPage,
   UserProfilePage,
   NotFoundPage,
   ServerErrorPage,
@@ -28,6 +29,10 @@ export const routes: RouteObject[] = [
     element: <LoginPage />,
   },
   {
+    path: '/registration',
+    element: <RegistrationPage />,
+  },
+  {
     path: '/profile',
     element: <UserProfilePage />,
   },
@@ -38,6 +43,10 @@ export const routes: RouteObject[] = [
   {
     path: '/500',
     element: <ServerErrorPage />,
+  },
+  {
+    path: '/404',
+    element: <NotFoundPage />,
   },
   {
     path: '*',

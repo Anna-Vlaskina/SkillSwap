@@ -1,4 +1,4 @@
-﻿.container {
+.container {
   width: 100%;
   margin: 0 auto;
   padding: 0;
@@ -18,19 +18,20 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 324px));
+  grid-template-columns: repeat(3, minmax(0, 324px));
   gap: 24px;
+  grid-auto-rows: 1fr;
 }
 
 @media (width <= 1200px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (width <= 900px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
 
@@ -45,6 +46,7 @@
   min-width: 0;
   content-visibility: auto;
   contain-intrinsic-size: 368px;
+  height: 100%;
 }
 
 .showAllContainer {

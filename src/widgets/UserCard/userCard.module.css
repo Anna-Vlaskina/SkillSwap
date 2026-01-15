@@ -1,12 +1,15 @@
-﻿.CardWrapper {
+.CardWrapper {
   display: flex;
   flex-direction: column;
   padding: 20px;
+  width: 100%;
   max-width: 324px;
-  max-height: 368px;
+  min-width: 0;
+  height: 100%;
   border-radius: 12px;
   background-color: #fff;
   gap: 20px;
+  box-sizing: border-box;
 }
 
 .UserInfoWrapper {
@@ -14,4 +17,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
+  width: 100%;
+  min-width: 0;
 }

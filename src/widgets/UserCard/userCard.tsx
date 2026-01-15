@@ -160,7 +160,8 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
   }, [user.id]);
 
   const onDetailsClick = () => {
-    navigate(`/user/${user.id}`);
+    if (!primarySkillId) return;
+    navigate(`/skill/${primarySkillId}`);
   };
 
   const handleLikeToggle = () => {
@@ -211,6 +212,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
         label="Подробнее"
         variant="filled"
         fullWidth
+        disabled={!primarySkillId}
         onClick={onDetailsClick}
       />
     </div>
