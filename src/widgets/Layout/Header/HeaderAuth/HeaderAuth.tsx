@@ -38,19 +38,6 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = props => {
   const [error, setError] = useState(false);
   const [skillsData, setSkillsData] = useState<any>(null);
 
-  // fallback категорий до появления бэка
-  const getIconForCategory = (name: string): string => {
-    const icons: Record<string, string> = {
-      'Бизнес и карьера': 'briefcase',
-      'Творчество и искусство': 'palette',
-      'Иностранные языки': 'globe',
-      'Образование и развитие': 'book',
-      'Дом и уют': 'home',
-      'Здоровье и лайфстайл': 'heart',
-    };
-    return icons[name] || 'star';
-  };
-
   // Загрузка навыков и категорий
   useEffect(() => {
     const loadSkills = async () => {
@@ -67,7 +54,7 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = props => {
         const processedData = categories.map(cat => ({
           id: cat.id,
           title: cat.name,
-          icon: getIconForCategory(cat.name),
+          icon: cat.name,
           backgroundColor: colorMap.get(cat.id) || 'another',
           subcategories: subcategories
             .filter(sub => sub.categoryId === cat.id)
@@ -159,7 +146,7 @@ export const HeaderAuth: React.FC<HeaderAuthProps> = props => {
           ) : (
             <>
               <UserName name={userData?.name || 'Гость'} size="sm" />
-              <AvatarUI src={userData?.avatar} size="small" alt={userData?.name} />
+              <AvatarUI src={userData?.avatar} size="small" alt={userData?.name ?? 'Аватар пользователя'} />
             </>
           )}
         </div>

@@ -4,11 +4,18 @@ import styles from './allSkills.module.css';
 import { mockCategories } from './mock';
 import { CategorySection } from '../CategorySection';
 
-const AllSkillsDropDown: React.FC = () => {
+interface AllSkillsDropDownProps {
+  skillsData: any;
+}
+
+const AllSkillsDropDown: React.FC<AllSkillsDropDownProps> = ({ skillsData }) => {
+  const data = skillsData;
+
   return (
     <div className={styles.dropDownWrapper}>
-      {mockCategories.map(category => (
+      {data.map((category: any) => (
         <CategorySection
+          key={category.id}
           title={category.title}
           icon={category.icon}
           backgroundColor={category.backgroundColor}
