@@ -3,7 +3,11 @@ import { useFilters } from './hooks/useFilters';
 import { useToogleExpender } from './hooks/useToogleExpender';
 import { FilterUI } from '@/widgets/FiltersPanel/ui/filter';
 
-const Filter = () => {
+type FilterProps = {
+  onActiveChange?:  (isActive:boolean) => void
+}
+
+const Filter = ({ onActiveChange }: FilterProps) => {
   const {
     selectFilter,
     handleSelectLearn,
@@ -18,6 +22,13 @@ const Filter = () => {
     useToogleExpender();
 
   const counts = countSelectedFilters();
+
+  const isActive = counts > 0;
+
+  useEffect(() => {
+    onActiveChange?.(isActive)
+  }, [isActive, onActiveChange]
+  )
 
   useEffect(() => {
     console.log('selectFilter changed:', selectFilter);
