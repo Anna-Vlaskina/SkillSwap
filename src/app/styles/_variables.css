@@ -48,5 +48,14 @@
   --color-focus: #4d90fe;
   --accent-color: #ABD27A;
   --button-hover-color: #DEEBC5;
+  --background-page-color: #F9FAF7;
 
+  --color-primary: #abd27a;
+  --color-disabled: #e4e8df;
+  --color-white: #ffffff;
+  --color-text-disabled: #69735d;
+  --color-border-outlined: #abd27a;
+  --color-filled-hover: #6fc76f;
+  --color-outlined-hover: rgb(76 175 80 / 10%);
+  --transition-speed: 0.2s;
 }

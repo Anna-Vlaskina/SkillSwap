@@ -11,7 +11,7 @@ interface SortOption {
   direction: 'asc' | 'desc';
 }
 
-interface UserCardsListProps {
+export interface UserCardsListProps {
   loadUsers: (params: {
     page: number;
     limit: number;
@@ -26,6 +26,8 @@ interface UserCardsListProps {
   listId?: string;
   title?: string;
   className?: string;
+  scrollClassName?: string;
+  gridClassName?: string;
 }
 
 export const UserCardsList: React.FC<UserCardsListProps> = ({
@@ -39,6 +41,8 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
   listId = 'default',
   title,
   className = '',
+  scrollClassName = '',
+  gridClassName = '',
 }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [page, setPage] = useState(1);
@@ -207,8 +211,11 @@ export const UserCardsList: React.FC<UserCardsListProps> = ({
     <div className={`${styles.container} ${className}`}>
       {title && <h2 className={styles.title}>{title}</h2>}
 
-      <ScrollContainerUI variant="scrollsite" className={styles.scrollContainer}>
-        <div className={styles.grid}>
+      <ScrollContainerUI
+        variant="scrollsite"
+        className={`${styles.scrollContainer} ${scrollClassName}`.trim()}
+      >
+        <div className={`${styles.grid} ${gridClassName}`.trim()}>
           {usersToShow.map((user, index) => {
             const formattedUser = formatUserForCard(user);
             const userAny = user as any; // Для доступа к навыкам
