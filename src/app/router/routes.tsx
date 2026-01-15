@@ -37,6 +37,26 @@ export const routes: RouteObject[] = [
     element: <UserProfilePage />,
   },
   {
+    path: '/profile/details',
+    element: <UserProfilePage />,
+  },
+  {
+    path: '/profile/requests',
+    element: <UserProfilePage />,
+  },
+  {
+    path: '/profile/exchanges',
+    element: <UserProfilePage />,
+  },
+  {
+    path: '/profile/skills',
+    element: <UserProfilePage />,
+  },
+  {
+    path: '/profile/favorites',
+    element: <UserProfilePage />,
+  },
+  {
     path: '/skill/:id',
     element: <SkillPage />,
   },

@@ -1,8 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { HeaderAuth } from '@/widgets/Layout/Header';
 import { Footer } from '@/widgets/Layout/Footer';
 import { UserCardsList } from '@/widgets/user-cards-list';
 import { User } from '@/entities/User/model/types';
+import { userApi } from '@/entities/User/api/UserApi';
+import { useAuth } from '@/features/auth';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  initializeFavorites,
+  selectFavoritesStatus,
+  selectLikedSkillIds,
+} from '@/features/favorites/model/slice';
 import styles from './FavoritesPage.module.css';
 
 export interface FavoritesPageProps {
@@ -51,25 +60,53 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   searchValue,
   loadFavorites,
 }) => {
-  const activeUser = user ?? DEFAULT_USER;
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { user: authUser } = useAuth();
+  const activeUser = authUser ?? user ?? DEFAULT_USER;
   const [hasUsers, setHasUsers] = useState<boolean | null>(null);
+  const favoritesStatus = useSelector(selectFavoritesStatus);
+  const likedUserIds = useSelector(selectLikedSkillIds);
 
-  const defaultLoadFavorites = async ({
+  useEffect(() => {
+    if (favoritesStatus === 'idle') {
+      dispatch(initializeFavorites());
+    }
+  }, [dispatch, favoritesStatus]);
+
+  const handleLogoClick = useCallback(() => {
+    (onLogoClick ?? (() => navigate('/')))();
+  }, [navigate, onLogoClick]);
+
+  const handleProfile = useCallback(() => {
+    (onProfile ?? (() => navigate('/profile/details')))();
+  }, [navigate, onProfile]);
+
+  const handleLikes = useCallback(() => {
+    (onLikes ?? (() => navigate('/favorites')))();
+  }, [navigate, onLikes]);
+
+  const loadFavoritesFromStorage = async ({
     page,
     limit,
   }: {
     page: number;
     limit: number;
   }): Promise<User[]> => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    return [];
+    const allUsers = await userApi.getAll();
+    const usersById = new Map(allUsers.map(current => [current.id, current]));
+    const favorites = likedUserIds
+      .map(userId => usersById.get(userId))
+      .filter(Boolean) as User[];
+    const start = (page - 1) * limit;
+    return favorites.slice(start, start + limit);
   };
 
   const loadUsersWithTracking = async (params: {
     page: number;
     limit: number;
   }): Promise<User[]> => {
-    const users = await (loadFavorites || defaultLoadFavorites)(params);
+    const users = await (loadFavorites || loadFavoritesFromStorage)(params);
     if (
       hasUsers === null ||
       (hasUsers === false && users.length > 0) ||
@@ -82,19 +119,18 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
 
   return (
     <div className={`${styles.page} ${className || ''}`}>
-      <HeaderAuth
-        user={{
-          name: activeUser.name,
-          avatar: activeUser.avatar,
-        }}
-        onLogoClick={onLogoClick}
-        onSearch={onSearch}
-        onThemeToggle={onThemeToggle}
-        onNotifications={onNotifications}
-        onLikes={onLikes}
-        onProfile={onProfile}
-        searchValue={searchValue}
-      />
+      {activeUser.id ? (
+        <HeaderAuth
+          userId={activeUser.id}
+          onLogoClick={handleLogoClick}
+          onSearch={onSearch}
+          onThemeToggle={onThemeToggle}
+          onNotifications={onNotifications}
+          onLikes={handleLikes}
+          onProfile={handleProfile}
+          searchValue={searchValue}
+        />
+      ) : null}
 
       <main className={styles.main}>
         {hasUsers !== false && <h1 className={styles.title}>Избранное</h1>}

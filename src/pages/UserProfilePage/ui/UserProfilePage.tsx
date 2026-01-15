@@ -1,9 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { HeaderAuth } from '@/widgets/Layout/Header';
 import { Footer } from '@/widgets/Layout/Footer';
 import { ProfileCard, ProfileFormData } from '@/widgets/ProfileCard';
 import { User } from '@/entities/User/model/types';
 import { UserActionId } from '@/shared/ui/molecules/UserActionsList';
+import { useAuth } from '@/features/auth';
 import styles from './UserProfilePage.module.css';
 
 export interface UserProfilePageProps {
@@ -48,7 +50,10 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   onAvatarChange,
   searchValue,
 }) => {
-  const activeUser = user ?? DEFAULT_USER;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user: authUser } = useAuth();
+  const activeUser = authUser ?? user ?? DEFAULT_USER;
   // Преобразование данных пользователя в формат ProfileFormData
   const initialFormData: ProfileFormData = useMemo(() => {
     return {
@@ -62,7 +67,14 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   }, [activeUser]);
 
   const [formData, setFormData] = useState<ProfileFormData>(initialFormData);
-  const [activeActionId, setActiveActionId] = useState<UserActionId>('profile');
+  const activeActionId = useMemo<UserActionId>(() => {
+    const path = location.pathname;
+    if (path.startsWith('/profile/requests')) return 'requests';
+    if (path.startsWith('/profile/exchanges')) return 'exchanges';
+    if (path.startsWith('/profile/favorites')) return 'favorites';
+    if (path.startsWith('/profile/skills')) return 'skills';
+    return 'profile';
+  }, [location.pathname]);
 
   // Синхронизация formData с user при изменении user
   useEffect(() => {
@@ -80,12 +92,21 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleActionSelect = (id: UserActionId) => {
-    setActiveActionId(id);
-    if (onActionSelect) {
-      onActionSelect(id);
-    }
-  };
+  const handleActionSelect = useCallback((id: UserActionId) => {
+    const nextPathMap: Record<UserActionId, string> = {
+      requests: '/profile/requests',
+      exchanges: '/profile/exchanges',
+      favorites: '/profile/favorites',
+      skills: '/profile/skills',
+      profile: '/profile/details',
+    };
+    navigate(nextPathMap[id]);
+    onActionSelect?.(id);
+  }, [navigate, onActionSelect]);
+
+  const handleLogoClick = useCallback(() => {
+    (onLogoClick ?? (() => navigate('/')))();
+  }, [navigate, onLogoClick]);
 
   const handleSave = () => {
     if (onSave) {
@@ -104,19 +125,18 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
 
   return (
     <div className={`${styles.page} ${className || ''}`}>
-      <HeaderAuth
-        user={{
-          name: activeUser.name,
-          avatar: activeUser.avatar,
-        }}
-        onLogoClick={onLogoClick}
-        onSearch={onSearch}
-        onThemeToggle={onThemeToggle}
-        onNotifications={onNotifications}
-        onLikes={onLikes}
-        onProfile={onProfile}
-        searchValue={searchValue}
-      />
+      {activeUser.id ? (
+        <HeaderAuth
+          userId={activeUser.id}
+          onLogoClick={handleLogoClick}
+          onSearch={onSearch}
+          onThemeToggle={onThemeToggle}
+          onNotifications={onNotifications}
+          onLikes={onLikes}
+          onProfile={onProfile}
+          searchValue={searchValue}
+        />
+      ) : null}
       
       <main className={styles.main}>
         <ProfileCard
