@@ -1,0 +1,2 @@
+export { SkillsFeedPage } from './SkillsFeedPage';
+

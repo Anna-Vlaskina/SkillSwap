@@ -6,7 +6,7 @@ import { User } from '@/entities/User/model/types';
 import styles from './FavoritesPage.module.css';
 
 export interface FavoritesPageProps {
-  user: User;
+  user?: User;
   className?: string;
   onLogoClick?: () => void;
   onSearch?: (value: string) => void;
@@ -24,6 +24,19 @@ export interface FavoritesPageProps {
   }) => Promise<User[]>;
 }
 
+const DEFAULT_USER: User = {
+  id: 0,
+  name: 'Гость',
+  avatar: '',
+  city: '',
+  email: '',
+  gender: 'male',
+  birthDate: '',
+  age: '',
+  about: '',
+  password: '',
+};
+
 export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   user,
   className,
@@ -38,6 +51,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   searchValue,
   loadFavorites,
 }) => {
+  const activeUser = user ?? DEFAULT_USER;
   const [hasUsers, setHasUsers] = useState<boolean | null>(null);
 
   const defaultLoadFavorites = async ({
@@ -70,8 +84,8 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
     <div className={`${styles.page} ${className || ''}`}>
       <HeaderAuth
         user={{
-          name: user.name,
-          avatar: user.avatar,
+          name: activeUser.name,
+          avatar: activeUser.avatar,
         }}
         onLogoClick={onLogoClick}
         onSearch={onSearch}

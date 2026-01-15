@@ -7,7 +7,7 @@ import { UserActionId } from '@/shared/ui/molecules/UserActionsList';
 import styles from './UserProfilePage.module.css';
 
 export interface UserProfilePageProps {
-  user: User;
+  user?: User;
   className?: string;
   onLogoClick?: () => void;
   onSearch?: (value: string) => void;
@@ -20,6 +20,19 @@ export interface UserProfilePageProps {
   onAvatarChange?: (file: File) => void;
   searchValue?: string;
 }
+
+const DEFAULT_USER: User = {
+  id: 0,
+  name: 'Гость',
+  avatar: '',
+  city: '',
+  email: '',
+  gender: 'male',
+  birthDate: '',
+  age: '',
+  about: '',
+  password: '',
+};
 
 export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   user,
@@ -35,17 +48,18 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   onAvatarChange,
   searchValue,
 }) => {
+  const activeUser = user ?? DEFAULT_USER;
   // Преобразование данных пользователя в формат ProfileFormData
   const initialFormData: ProfileFormData = useMemo(() => {
     return {
-      name: user.name || '',
-      email: user.email || '',
-      birthDate: user.birthDate ? new Date(user.birthDate) : null,
-      gender: user.gender || '',
-      city: user.city || '',
-      about: user.about || '',
+      name: activeUser.name || '',
+      email: activeUser.email || '',
+      birthDate: activeUser.birthDate ? new Date(activeUser.birthDate) : null,
+      gender: activeUser.gender || '',
+      city: activeUser.city || '',
+      about: activeUser.about || '',
     };
-  }, [user]);
+  }, [activeUser]);
 
   const [formData, setFormData] = useState<ProfileFormData>(initialFormData);
   const [activeActionId, setActiveActionId] = useState<UserActionId>('profile');
@@ -53,14 +67,14 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   // Синхронизация formData с user при изменении user
   useEffect(() => {
     setFormData({
-      name: user.name || '',
-      email: user.email || '',
-      birthDate: user.birthDate ? new Date(user.birthDate) : null,
-      gender: user.gender || '',
-      city: user.city || '',
-      about: user.about || '',
+      name: activeUser.name || '',
+      email: activeUser.email || '',
+      birthDate: activeUser.birthDate ? new Date(activeUser.birthDate) : null,
+      gender: activeUser.gender || '',
+      city: activeUser.city || '',
+      about: activeUser.about || '',
     });
-  }, [user]);
+  }, [activeUser]);
 
   const handleFieldChange = (field: keyof ProfileFormData, value: unknown) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -92,8 +106,8 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
     <div className={`${styles.page} ${className || ''}`}>
       <HeaderAuth
         user={{
-          name: user.name,
-          avatar: user.avatar,
+          name: activeUser.name,
+          avatar: activeUser.avatar,
         }}
         onLogoClick={onLogoClick}
         onSearch={onSearch}
@@ -111,7 +125,7 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
           formData={formData}
           onChange={handleFieldChange}
           onSave={handleSave}
-          avatarUrl={user.avatar}
+          avatarUrl={activeUser.avatar}
           onAvatarChange={onAvatarChange}
           saveButtonDisabled={!isFormValid}
         />
