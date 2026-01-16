@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { TLearnRadio, TGenderRadio } from './types';
 import { applyFilters } from '../../lib/applyFilters';
+import { User } from '@/entities/User/model';
 
-export const useFilters = () => {
+export const useFilters = (users: User[]) => {
   const [learnValue, setLearnValue] = useState<TLearnRadio>('all');
   const [genderValue, setGenderValue] = useState<TGenderRadio>('null');
   const [skills, setSkills] = useState<string[]>([]);
@@ -12,6 +13,10 @@ export const useFilters = () => {
     () => ({ learnValue, genderValue, skills, city }),
     [learnValue, genderValue, skills, city]
   );
+
+  const filteredUsers = useMemo(() => {
+    return applyFilters({ users, selectFilter });
+  }, [users, selectFilter]);
 
   const resetFilters = () => {
     setLearnValue('all');
@@ -44,8 +49,6 @@ export const useFilters = () => {
     setCity(prev =>
       checked ? [...new Set([...prev, label])] : prev.filter(item => item !== label)
     );
-
-  const filteredUsers = applyFilters({ users: [], selectFilter });
 
   return {
     selectFilter,

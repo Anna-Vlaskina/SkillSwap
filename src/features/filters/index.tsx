@@ -1,23 +1,38 @@
 import { useEffect } from 'react';
-import { useFilters } from './hooks/useFilters';
 import { useToogleExpender } from './hooks/useToogleExpender';
 import { FilterUI } from '@/widgets/FiltersPanel/ui/filter';
+import { ISelectedFilter } from '@/widgets/FiltersPanel/types';
+import { TLearnRadio, TGenderRadio } from './hooks/useFilters/types';
 
-type FilterProps = {
-  onActiveChange?:  (isActive:boolean) => void
+// type FilterProps = {
+//   onActiveChange?: (isActive: boolean) => void;
+//   filter: Record<string, any>;
+//   resetFilters?: () => void;
+//   counter: number;
+// };
+
+export interface FilterProps {
+  filter: ISelectedFilter;
+  onLearnChange: (value: TLearnRadio) => void;
+  onGenderChange: (value: TGenderRadio) => void;
+  onSkillsChange: (label: string, checked: boolean) => void;
+  onCityChange: (label: string, checked: boolean) => void;
+  resetFilters: () => void;
+  // counter: number;
+  onActiveChange?: (isActive: boolean) => void;
+  countSelectedFilters: () => number;
 }
 
-const Filter = ({ onActiveChange }: FilterProps) => {
-  const {
-    selectFilter,
-    handleSelectLearn,
-    handleSelectGender,
-    handleSelectSkills,
-    handleSelectCity,
-    countSelectedFilters,
-    resetFilters,
-  } = useFilters();
-
+const Filter = ({
+  filter,
+  onLearnChange,
+  onGenderChange,
+  onSkillsChange,
+  onCityChange,
+  resetFilters,
+  countSelectedFilters,
+  onActiveChange,
+}: FilterProps) => {
   const { showAllCategories, showAllCities, toogleShowAllCategories, toggleShowAllCities } =
     useToogleExpender();
 
@@ -26,22 +41,20 @@ const Filter = ({ onActiveChange }: FilterProps) => {
   const isActive = counts > 0;
 
   useEffect(() => {
-    onActiveChange?.(isActive)
-  }, [isActive, onActiveChange]
-  )
+    onActiveChange?.(isActive);
+  }, [isActive, onActiveChange]);
 
   useEffect(() => {
-    console.log('selectFilter changed:', selectFilter);
     console.log('Counts of selected filters:', counts);
-  }, [selectFilter]);
+  }, []);
 
   return (
     <FilterUI
-      onLearnChange={handleSelectLearn}
-      onGenderChange={handleSelectGender}
-      onSkillsChange={handleSelectSkills}
-      onCityChange={handleSelectCity}
-      filter={selectFilter}
+      onLearnChange={onLearnChange}
+      onGenderChange={onGenderChange}
+      onSkillsChange={onSkillsChange}
+      onCityChange={onCityChange}
+      filter={filter}
       showAllCategories={showAllCategories}
       toogleShowAll={toogleShowAllCategories}
       showAllCities={showAllCities}

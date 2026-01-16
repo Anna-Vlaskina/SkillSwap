@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { HeaderAuth, HeaderUnauthFiltered, HeaderUnauth } from "@/widgets/Layout/Header";
-import { Footer } from "@/widgets/Layout/Footer";
-import Filter from "@/features/filters";
+import { HeaderAuth, HeaderUnauthFiltered, HeaderUnauth } from '@/widgets/Layout/Header';
+import { Footer } from '@/widgets/Layout/Footer';
+import Filter from '@/features/filters';
 import { useAuth } from '@/features/auth';
 import { DefaultView } from './DefaultView';
 import { FilteredView } from './FilteredView';
@@ -14,9 +14,12 @@ import {
   FILTERED_TOTAL,
 } from '../lib/mockLoadUsers';
 import styles from './SkillsFeedPage.module.css';
+import { useFilters } from '@/features/filters/hooks/useFilters';
+import { User } from '@/entities/User/model';
 
 export const SkillsFeedPage = () => {
-  const [isFiltersApplied, setIsFiltersApplied] = useState(false)
+  const [isFiltersApplied, setIsFiltersApplied] = useState(false);
+  const [users, setUsers] = useState<User[]>([]);
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
 
@@ -25,6 +28,21 @@ export const SkillsFeedPage = () => {
   const handleRegister = () => navigate('/registration');
   const handleProfile = () => navigate('/profile');
   const handleLikes = () => navigate('/favorites');
+
+  const {
+    selectFilter,
+    handleSelectLearn,
+    handleSelectGender,
+    handleSelectSkills,
+    handleSelectCity,
+    countSelectedFilters,
+    resetFilters,
+    filteredUsers,
+  } = useFilters(users);
+
+  useEffect(() => {
+    loadFilteredUsers({ page: 1, limit: 40 }).then(setUsers);
+  }, [filteredUsers]);
 
   return (
     <div className={styles.page}>
@@ -51,7 +69,16 @@ export const SkillsFeedPage = () => {
 
       <main className={styles.main}>
         <aside className={styles.filtersColumn}>
-          <Filter onActiveChange={setIsFiltersApplied} />
+          <Filter
+            filter={selectFilter}
+            onCityChange={handleSelectCity}
+            onGenderChange={handleSelectGender}
+            onLearnChange={handleSelectLearn}
+            countSelectedFilters={countSelectedFilters}
+            onActiveChange={setIsFiltersApplied}
+            onSkillsChange={handleSelectSkills}
+            resetFilters={resetFilters}
+          />
         </aside>
         <div className={styles.content}>
           {isFiltersApplied ? (
@@ -65,11 +92,10 @@ export const SkillsFeedPage = () => {
           )}
         </div>
       </main>
-      
-      <div className={styles.footer}>
-          <Footer />
-      </div>
 
+      <div className={styles.footer}>
+        <Footer />
+      </div>
     </div>
   );
-}
+};
