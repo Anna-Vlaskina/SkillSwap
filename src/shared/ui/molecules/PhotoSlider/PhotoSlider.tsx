@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type SyntheticEvent } from 'react';
 import clsx from 'clsx';
 import type { Swiper as SwiperClass} from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,6 +11,7 @@ import styles from './PhotoSlider.module.css'
 import type { PhotoSliderProps } from './PhotoSlider.types';
 import { ThumbItem } from './ThumbItem';
 import { NavigationArrows } from './NavigationArrows';
+import { getFallbackImage } from './fallbackImages';
 
 export function PhotoSlider({images, className}: PhotoSliderProps) {
   const swiperRef = useRef<SwiperClass | null>(null)
@@ -57,6 +58,16 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
 
   const showThumbs = thumbs.length > 0
 
+  const createImageErrorHandler =
+    (fallbackSrc: string) => (event: SyntheticEvent<HTMLImageElement>) => {
+      const img = event.currentTarget;
+      if (!fallbackSrc || img.src === fallbackSrc) {
+        img.onerror = null;
+        return;
+      }
+      img.onerror = null;
+      img.src = fallbackSrc;
+    };
 
   return (
     <div className={clsx(styles.slider, className)}>
@@ -69,16 +80,20 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
           onBeforeInit={handleBeforeInit}
           onSlideChange={handleSlideChange}
         >
-          {images.map((image) => (
-            <SwiperSlide key={image.id}>
-              <img
-                src={image.src}
-                alt={image.alt ?? "Photo"}
-                className={styles.mainImage}
-                loading="lazy"
-              />
-            </SwiperSlide>
-          ))}
+          {images.map((image, index) => {
+            const fallbackSrc = getFallbackImage(index);
+            return (
+              <SwiperSlide key={image.id}>
+                <img
+                  src={image.src}
+                  alt={image.alt ?? "Photo"}
+                  className={styles.mainImage}
+                  loading="lazy"
+                  onError={createImageErrorHandler(fallbackSrc)}
+                />
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
 
         {canNavigate && (
@@ -101,6 +116,7 @@ export function PhotoSlider({images, className}: PhotoSliderProps) {
               hiddenCount={hiddenCount}
               activeIndex={activeIndex}
               onClick={handleThumbClick}
+              fallbackSrc={getFallbackImage(index + 1)}
             />
           ))}
           </div>
