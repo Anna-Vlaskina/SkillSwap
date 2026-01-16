@@ -17,11 +17,11 @@ import { ButtonUI } from '@/shared/ui/button';
 import error404 from '@/shared/assets/images/error-404.png';
 import error500 from '@/shared/assets/images/error-500.png';
 import styles from './SkillPage.module.css';
+import { useAuth } from '@/features/auth/index';
 
 type SkillPageMockState = {
   skillCardData?: SkillCardProps | null;
   mentors?: User[];
-  headerUserId?: HeaderAuthProps['userId'] | null;
   error?: string | null;
   notFound?: boolean;
   isLoading?: boolean;
@@ -34,20 +34,20 @@ export interface SkillPageProps {
 export const SkillPage = ({ mockState }: SkillPageProps) => {
   const { id } = useParams();
   const skillId = Number(id);
+  const { user: currentUser } = useAuth();
 
   const [skillCardData, setSkillCardData] = useState<SkillCardProps | null>(
     mockState?.skillCardData ?? null
   );
   const [mentorUsers, setMentorUsers] = useState<User[]>(mockState?.mentors ?? []);
-  const [headerUserId, setHeaderUserId] = useState<HeaderAuthProps['userId'] | null>(
-    mockState?.headerUserId ?? null
-  );
-
   const [error, setError] = useState<string | null>(mockState?.error ?? null);
   const [notFound, setNotFound] = useState<boolean>(mockState?.notFound ?? false);
   const [isLoading, setIsLoading] = useState<boolean>(mockState?.isLoading ?? false);
 
   const isMocked = Boolean(mockState);
+  
+  // Используем ID текущего пользователя из Redux
+  const headerUserId = currentUser?.id ?? null;
 
   const updateMeta = useCallback((title: string, description?: string) => {
     document.title = title;
@@ -132,9 +132,6 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
         return;
       }
 
-      const currentUser = users[0] ?? author;
-      setHeaderUserId(currentUser.id);
-
       const categories = buildCategoryLabels(skill, categoriesData);
       const images = skill.images.map((src, index) => ({
         id: `${skill.id}-${index}`,
@@ -214,7 +211,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
 
   return (
     <div className={styles.page}>
-      {headerUserId !== null && <HeaderAuth userId={headerUserId} />}
+      <HeaderAuth userId={headerUserId} />
 
       <main className={styles.main} aria-busy={isLoading}>
         <div className={styles.container}>
@@ -258,7 +255,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
                 <UserCardsList
                   key={`skill-users-${skillId}`}
                   loadUsers={loadUsers}
-                  initialLimit={6}
+                  initialLimit={4}
                   showExpandButton={false}
                   listId={`skill-${skillId}`}
                 />
