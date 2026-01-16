@@ -5,17 +5,17 @@ import { mockCategories } from './mock';
 import { CategorySection } from '../CategorySection';
 
 interface AllSkillsDropDownProps {
-  skillsData: any;
+  skillsData?: any[];
 }
 
 const AllSkillsDropDown: React.FC<AllSkillsDropDownProps> = ({ skillsData }) => {
-  const data = skillsData;
+  const data = Array.isArray(skillsData) ? skillsData : mockCategories;
 
   return (
     <div className={styles.dropDownWrapper}>
-      {data.map((category: any) => (
+      {data.map((category: any, index: number) => (
         <CategorySection
-          key={category.id}
+          key={category.id ?? category.title ?? index}
           title={category.title}
           icon={category.icon}
           backgroundColor={category.backgroundColor}

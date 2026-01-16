@@ -1,48 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HeaderForm } from '@/widgets/Layout/Header';
-import { LoginForm } from '@/widgets/LoginForm';
+import { LoginFormContainer } from '@/widgets/LoginForm';
 import { IllustrationBlock } from '@/shared/ui/illustration-block';
 import { Heading } from '@/shared/ui/heading';
-import { useAuth } from '@/features/auth';
 import lightBulbImage from '@/shared/assets/images/light-bulb.png';
 import styles from './LoginPage.module.css';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { login, error, isLoading, isAuthenticated } = useAuth();
-  const [formData, setFormData] = useState<{ email?: string; password?: string }>({
-    email: '',
-    password: '',
-  });
 
-  // Редирект на главную при успешной авторизации
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/');
-    }
-  }, [isAuthenticated, navigate]);
-
-  const handleFormChange = (data: { email?: string; password?: string }) => {
-    setFormData(data);
-  };
-
-  const handleLogin = async () => {
-    if (!formData.email || !formData.password) {
-      return;
-    }
-
-    try {
-      await login({
-        email: formData.email,
-        password: formData.password,
-      });
-      // Редирект произойдет автоматически через useEffect
-    } catch (err) {
-      // Ошибка обрабатывается в useAuth и отображается через error
-    }
-  };
-
+  // Callback-и для навигации
   const handleGoogleLogin = () => {
     // TODO: Реализовать Google OAuth
     console.log('Google login');
@@ -57,6 +25,10 @@ export const LoginPage: React.FC = () => {
     navigate('/registration');
   };
 
+  const handleLoginSuccess = () => {
+    navigate('/'); // Редирект на главную после успешного входа
+  };
+
   const handleLogoClick = () => {
     navigate('/');
   };
@@ -68,7 +40,7 @@ export const LoginPage: React.FC = () => {
   return (
     <div className={styles.page}>
       <HeaderForm onLogoClick={handleLogoClick} onClose={handleClose} />
-      
+
       <div className={styles.content}>
         <div className={styles.header}>
           <Heading level={1} align="center" className={styles.title}>
@@ -78,15 +50,11 @@ export const LoginPage: React.FC = () => {
 
         <div className={styles.layout}>
           <div className={styles.formColumn}>
-            <LoginForm
-              data={formData}
-              onChange={handleFormChange}
+            <LoginFormContainer
               onGoogleLogin={handleGoogleLogin}
               onAppleLogin={handleAppleLogin}
-              onLogin={handleLogin}
               onRegister={handleRegister}
-              errors={error || undefined}
-              isLoading={isLoading}
+              onLoginSuccess={handleLoginSuccess}
             />
           </div>
 

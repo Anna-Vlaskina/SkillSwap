@@ -53,6 +53,9 @@ export interface ThirdStepRegistrationProps {
         image?: string; // objectURL для превью в UI
         imagesBase64?: string; // base64 для сохранения в redux
     };
+    errors?: {
+        canTeach?: string;
+    };
     onChange: (data: Partial<ThirdStepRegistrationProps['data']>) => void;
     onBack?: () => void;
     onSubmit?: () => void;
@@ -60,6 +63,7 @@ export interface ThirdStepRegistrationProps {
 
 export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
   data,
+  errors,
   onChange,
   onBack,
   onSubmit,
@@ -81,6 +85,7 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
           placeholder="Введите название вашего навыка"
           value={data.skillName || ''}
           onChange={val => onChange({ skillName: val })}
+          error={Boolean(errors?.canTeach)}
           fullWidth
         />
       </div>
@@ -113,6 +118,9 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
                     }}
                 />
             </div>
+            {errors?.canTeach && (
+              <span className={styles.errorMessage}>{errors.canTeach}</span>
+            )}
 
       <div className={styles.field}>
         <TextDisplay
@@ -153,6 +161,7 @@ export const ThirdStepRegistration: FC<ThirdStepRegistrationProps> = ({
               variant: 'filled',
               minWidth: '200px',
               disabled: !onSubmit,
+              className: styles.primaryAction,
             }}
           />
         </div>

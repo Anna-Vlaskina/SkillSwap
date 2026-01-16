@@ -4,6 +4,8 @@
   gap: 12px;
   background-color: #ffffff;
   border-radius: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .UserInfo__avatar-wrapper {
@@ -18,13 +20,17 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
+  min-width: 0;
 }
 
 .UserInfo__name {
   margin: 0;
-  font-size: var(--font-size-heading);
+  font-size: var(--font-size-text);
   color: var(--text-color);
   font-weight: var(--font-weight-medium);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .UserInfo__meta {

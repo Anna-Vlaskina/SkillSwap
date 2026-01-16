@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { HeaderAuth } from '@/widgets/Layout/Header';
 import { SkillCardUI } from '@/widgets/SkillCard';
@@ -259,7 +259,7 @@ export const SkillPage = ({ mockState }: SkillPageProps) => {
                   key={`skill-users-${skillId}`}
                   loadUsers={loadUsers}
                   initialLimit={6}
-                  showShowAllButton={false}
+                  showExpandButton={false}
                   listId={`skill-${skillId}`}
                 />
               </section>

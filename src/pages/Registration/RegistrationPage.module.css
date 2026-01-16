@@ -12,3 +12,35 @@
     flex-direction: column;
     align-items: center;
   }
+
+.success {
+  margin-top: 48px;
+  padding: 32px;
+  max-width: 520px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.successTitle {
+  margin: 0 0 12px;
+  font-size: 28px;
+  color: var(--text-color, #253017);
+  font-weight: 600;
+}
+
+.successText {
+  margin: 0 0 24px;
+  color: var(--caption-color, #69735d);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.successActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

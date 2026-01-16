@@ -28,6 +28,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
   const [userData, setUserData] = useState<any>(null);
   const [learnSkills, setLearnSkills] = useState<FormattedSkill[]>([]);
   const [teachSkills, setTeachSkills] = useState<FormattedSkill[]>([]);
+  const [primarySkillId, setPrimarySkillId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,6 +54,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
         }
 
         setUserData(fetchedUser);
+        setPrimarySkillId(canTeachSkills[0]?.id ?? null);
 
         const { categories, subcategories, colorMap } = categoriesData;
 
@@ -158,7 +160,8 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
   }, [user.id]);
 
   const onDetailsClick = () => {
-    navigate(`/user/${user.id}`);
+    if (!primarySkillId) return;
+    navigate(`/skill/${primarySkillId}`);
   };
 
   const handleLikeToggle = () => {
@@ -209,6 +212,7 @@ const UserCard: React.FC<UserCardProps> = ({ user }) => {
         label="Подробнее"
         variant="filled"
         fullWidth
+        disabled={!primarySkillId}
         onClick={onDetailsClick}
       />
     </div>

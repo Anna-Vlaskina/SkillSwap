@@ -1,11 +1,10 @@
-import Filter from '@/features/filters';
+import { BrowserRouter } from 'react-router-dom';
+import { AppRouter } from '@/app/router';
 
 export default function App() {
   return (
-    // <div>
-    //   <h1>SkillSwap</h1>
-    //   <p>Application is running!</p>
-    // </div>
-    <Filter />
+    <BrowserRouter>
+      <AppRouter />
+    </BrowserRouter>
   );
 }
