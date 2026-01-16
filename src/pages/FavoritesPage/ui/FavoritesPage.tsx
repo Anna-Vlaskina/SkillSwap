@@ -119,6 +119,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
 
   return (
     <div className={`${styles.page} ${className || ''}`}>
+
       {activeUser.id ? (
         <HeaderAuth
           userId={activeUser.id}

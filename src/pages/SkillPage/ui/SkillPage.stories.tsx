@@ -126,7 +126,7 @@ export const Default: Story = {
     mockState: {
       skillCardData: mockSkillCard,
       mentors: mockMentors,
-      headerUser: { name: 'Maria', avatar: 'https://i.pravatar.cc/150?img=15' },
+      headerUserId: 1,
     },
   },
 };
@@ -135,7 +135,7 @@ export const ErrorState: Story = {
   args: {
     mockState: {
       error: 'Service is temporarily unavailable.',
-      headerUser: { name: 'Maria', avatar: 'https://i.pravatar.cc/150?img=15' },
+      headerUserId: 1,
     },
   },
 };
@@ -145,7 +145,7 @@ export const EmptyState: Story = {
     mockState: {
       skillCardData: mockSkillCard,
       mentors: [],
-      headerUser: { name: 'Maria', avatar: 'https://i.pravatar.cc/150?img=15' },
+      headerUserId: 1,
     },
   },
 };
